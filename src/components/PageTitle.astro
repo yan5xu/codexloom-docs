@@ -1,0 +1,176 @@
+---
+const { entry } = Astro.locals.starlightRoute;
+const locale = entry.data.locale === "zh-CN" ? "zh-cn" : "en";
+const isChinese = locale === "zh-cn";
+const relativeMarkdownPath =
+  entry.data.logical_path === "/"
+    ? "index.md"
+    : `${entry.data.logical_path.slice(1, -1)}.md`;
+const markdownUrl = `/_markdown/${locale}/${relativeMarkdownPath}`;
+---
+
+<div class="page-title-row">
+  <h1 id="_top">{entry.data.title}</h1>
+  <button
+    type="button"
+    class="copy-page-markdown"
+    data-copy-page-markdown
+    data-markdown-url={markdownUrl}
+    data-label={isChinese ? "复制 Markdown" : "Copy Markdown"}
+    data-success={isChinese ? "已复制" : "Copied"}
+    data-error={isChinese ? "复制失败" : "Copy failed"}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 7.5V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1.5"
+      ></path>
+      <rect x="4" y="7.5" width="12.5" height="12.5" rx="2"></rect>
+    </svg>
+    <span>{isChinese ? "复制 Markdown" : "Copy Markdown"}</span>
+  </button>
+</div>
+
+<p class="copy-page-status" aria-live="polite"></p>
+
+<script>
+  async function writeToClipboard(text: string) {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch {
+        // Fall through for browsers that expose Clipboard API but deny it
+        // because the document does not own focus at the moment of the click.
+      }
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.inset = "0 auto auto -9999px";
+    textarea.style.opacity = "0.01";
+    document.body.append(textarea);
+    textarea.focus();
+    textarea.select();
+
+    const copyCommand = Reflect.get(document, "execCommand");
+    const copied =
+      typeof copyCommand === "function" && copyCommand.call(document, "copy");
+    textarea.remove();
+    if (!copied) throw new Error("Clipboard write failed");
+  }
+
+  document.addEventListener("click", async (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest("[data-copy-page-markdown]");
+    if (!(button instanceof HTMLButtonElement) || button.disabled) return;
+
+    const label = button.querySelector("span");
+    const status = button.closest(".page-title-row")?.nextElementSibling;
+    const originalLabel = button.dataset.label ?? "Copy Markdown";
+    button.disabled = true;
+
+    try {
+      const response = await fetch(button.dataset.markdownUrl ?? "");
+      if (!response.ok)
+        throw new Error(`Markdown request failed: ${response.status}`);
+      await writeToClipboard(await response.text());
+      if (label) label.textContent = button.dataset.success ?? "Copied";
+      if (status) status.textContent = button.dataset.success ?? "Copied";
+    } catch {
+      if (label) label.textContent = button.dataset.error ?? "Copy failed";
+      if (status) status.textContent = button.dataset.error ?? "Copy failed";
+    } finally {
+      window.setTimeout(() => {
+        if (label) label.textContent = originalLabel;
+        if (status) status.textContent = "";
+        button.disabled = false;
+      }, 1800);
+    }
+  });
+</script>
+
+<style>
+  @layer starlight.core {
+    .page-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    h1 {
+      margin-top: 1rem;
+      font-size: var(--sl-text-h1);
+      line-height: var(--sl-line-height-headings);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+
+    .copy-page-markdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex: none;
+      margin-top: 1.15rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      border-radius: 0.55rem;
+      padding: 0.5rem 0.7rem;
+      background: var(--sl-color-bg-nav);
+      color: var(--sl-color-gray-2);
+      font: inherit;
+      font-size: var(--sl-text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-page-markdown:hover {
+      border-color: var(--sl-color-accent);
+      color: var(--sl-color-white);
+    }
+
+    .copy-page-markdown:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+    }
+
+    .copy-page-markdown:disabled {
+      cursor: wait;
+      opacity: 0.75;
+    }
+
+    .copy-page-markdown svg {
+      width: 1rem;
+      height: 1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .copy-page-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 35rem) {
+      .page-title-row {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .copy-page-markdown {
+        align-self: flex-start;
+        margin-top: 0;
+      }
+    }
+  }
+</style>
