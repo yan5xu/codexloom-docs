@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+public/_markdown/
+.DS_Store
+*.swp
+*.log

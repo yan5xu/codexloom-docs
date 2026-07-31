@@ -1,0 +1,9 @@
+dist/
+node_modules/
+.astro/
+pnpm-lock.yaml
+docs/landing-narrative-and-structure-v0.1.md
+content/CONTENT_BASELINE.md
+src/content/docs/en/
+src/content/docs/zh-cn/
+public/_markdown/

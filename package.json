@@ -1,0 +1,39 @@
+{
+  "name": "codexloom-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.1.2",
+  "engines": {
+    "node": ">=24.18.0 <26",
+    "pnpm": "11.1.2"
+  },
+  "scripts": {
+    "dev": "pnpm generate:markdown && astro dev",
+    "start": "pnpm generate:markdown && astro dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "generate:markdown": "node scripts/generate-copy-markdown.mjs",
+    "check:content": "node scripts/check-docs-content.mjs",
+    "check:routing": "node scripts/check-worker-routing.mjs",
+    "check": "pnpm format:check && astro check && pnpm check:content && pnpm check:routing",
+    "check:dist": "node scripts/check-dist.mjs",
+    "build": "pnpm generate:markdown && pnpm check && astro build && pnpm check:dist",
+    "preview": "astro preview",
+    "preview:worker": "wrangler dev"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.2.2",
+    "@astrojs/starlight": "0.41.5",
+    "astro": "7.1.5",
+    "sharp": "0.35.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "prettier": "3.9.6",
+    "prettier-plugin-astro": "0.14.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.114.0",
+    "yaml": "2.8.1"
+  }
+}

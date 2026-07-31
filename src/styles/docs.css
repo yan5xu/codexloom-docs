@@ -1,0 +1,78 @@
+:root {
+  --sl-font:
+    "Inter", "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+  --sl-font-mono:
+    "SFMono-Regular", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --sl-color-accent-low: #f5ddd5;
+  --sl-color-accent: #c65335;
+  --sl-color-accent-high: #7d2e1e;
+  --sl-color-bg: #fbfbf9;
+  --sl-color-bg-nav: color-mix(in oklch, #fefefc, transparent 4%);
+  --sl-color-bg-sidebar: #fbfbf9;
+  --sl-color-hairline: #d8d6cf;
+  --sl-color-text: #20211f;
+  --sl-color-text-accent: oklch(0.52 0.16 35);
+  --sl-color-gray-1: #20211f;
+  --sl-color-gray-2: #363734;
+  --sl-color-gray-3: #5b5c57;
+  --sl-color-gray-4: #8c8c85;
+  --sl-color-gray-5: #d8d6cf;
+  --sl-color-gray-6: #ecebe6;
+  --sl-color-gray-7: #fefefc;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sl-color-accent-low: #3d241d;
+  --sl-color-accent: #ed7b5f;
+  --sl-color-accent-high: #ffc0ae;
+  --sl-color-bg: #151613;
+  --sl-color-bg-nav: color-mix(in oklch, #1b1c18, transparent 3%);
+  --sl-color-bg-sidebar: #181916;
+  --sl-color-bg-inline-code: #292a25;
+  --sl-color-bg-accent: #ffc0ae;
+  --sl-color-hairline-light: #3c3d37;
+  --sl-color-hairline: #2c2d28;
+  --sl-color-hairline-shade: #10110f;
+  --sl-color-text: #c9c8c0;
+  --sl-color-text-accent: #ffc0ae;
+  --sl-color-gray-1: #f1efe8;
+  --sl-color-gray-2: #d6d4cc;
+  --sl-color-gray-3: #aaa9a1;
+  --sl-color-gray-4: #777873;
+  --sl-color-gray-5: #484943;
+  --sl-color-gray-6: #272824;
+  --sl-color-gray-7: #1b1c18;
+  --sl-color-backdrop-overlay: rgb(10 11 9 / 72%);
+}
+
+.site-title {
+  font-family: var(--sl-font-mono);
+  letter-spacing: -0.04em;
+}
+
+.site-title img {
+  width: 1.9rem;
+  height: auto;
+}
+
+.hero {
+  border-block: 1px solid var(--sl-color-hairline);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, #d8d6cf 35%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, #d8d6cf 35%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+}
