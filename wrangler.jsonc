@@ -1,8 +1,14 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "codexloom-docs-preview",
+  "name": "codexloom-docs",
   "compatibility_date": "2026-07-28",
   "main": "./src/worker.mjs",
+  "routes": [
+    {
+      "pattern": "docs.codexloom.ai",
+      "custom_domain": true,
+    },
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
