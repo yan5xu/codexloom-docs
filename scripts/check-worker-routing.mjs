@@ -313,6 +313,30 @@ const markdownCases = [
     "/_markdown/zh-cn/operations/update-and-platform.md",
     "https://docs.codexloom.ai/zh-cn/operations/update-and-platform/",
   ],
+  [
+    "/_markdown/en/troubleshooting.md",
+    "https://docs.codexloom.ai/en/troubleshooting/",
+  ],
+  [
+    "/_markdown/zh-cn/troubleshooting.md",
+    "https://docs.codexloom.ai/zh-cn/troubleshooting/",
+  ],
+  [
+    "/_markdown/en/troubleshooting/agent-and-runtime.md",
+    "https://docs.codexloom.ai/en/troubleshooting/agent-and-runtime/",
+  ],
+  [
+    "/_markdown/zh-cn/troubleshooting/agent-and-runtime.md",
+    "https://docs.codexloom.ai/zh-cn/troubleshooting/agent-and-runtime/",
+  ],
+  [
+    "/_markdown/en/troubleshooting/external.md",
+    "https://docs.codexloom.ai/en/troubleshooting/external/",
+  ],
+  [
+    "/_markdown/zh-cn/troubleshooting/external.md",
+    "https://docs.codexloom.ai/zh-cn/troubleshooting/external/",
+  ],
 ];
 
 for (const [path, canonical] of markdownCases) {

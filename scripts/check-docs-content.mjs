@@ -461,6 +461,48 @@ const expectedPages = new Map([
       batch5b: true,
     },
   ],
+  [
+    "troubleshooting/index.md",
+    {
+      pageId: "troubleshooting.index",
+      navGroup: "troubleshooting",
+      navOrder: 34,
+      sectionCount: 7,
+      codeFenceLines: 4,
+      verifiedAgainst: externalProductBaseline,
+      previous: "operations.update-and-platform",
+      next: "troubleshooting.agent-runtime",
+      batch5c: true,
+    },
+  ],
+  [
+    "troubleshooting/agent-and-runtime.md",
+    {
+      pageId: "troubleshooting.agent-runtime",
+      navGroup: "troubleshooting",
+      navOrder: 35,
+      sectionCount: 9,
+      codeFenceLines: 10,
+      verifiedAgainst: externalProductBaseline,
+      previous: "troubleshooting.index",
+      next: "troubleshooting.external",
+      batch5c: true,
+    },
+  ],
+  [
+    "troubleshooting/external.md",
+    {
+      pageId: "troubleshooting.external",
+      navGroup: "troubleshooting",
+      navOrder: 36,
+      sectionCount: 9,
+      codeFenceLines: 8,
+      verifiedAgainst: externalProductBaseline,
+      previous: "troubleshooting.agent-runtime",
+      next: "reference.glossary",
+      batch5c: true,
+    },
+  ],
 ]);
 
 const frozenHashes = new Map([
@@ -597,6 +639,18 @@ const frozenHashes = new Map([
     "fed5d0a928c3cd3d82c5b4249ff02fa88047f745c5b6fcc12e04e8f04d41f4d9",
   ],
   [
+    "en/troubleshooting/index.md",
+    "b7ccf170a2136f1efe9abbc1dd88445b15a5f9fcb664edf79a5d4b2dd918ecc4",
+  ],
+  [
+    "en/troubleshooting/agent-and-runtime.md",
+    "065784a80b3545891c247b2fa2fd50550f7a7ae6edddc185f42db7fed4f18945",
+  ],
+  [
+    "en/troubleshooting/external.md",
+    "880151010c7f358a06f89109ae46582bee9fc1c47f6523f2689c940de8a89cef",
+  ],
+  [
     "zh-cn/index.md",
     "c40b2cf3ab8408941750486946176e64b4e4346b1c48d8883a389de6b45fba34",
   ],
@@ -728,6 +782,18 @@ const frozenHashes = new Map([
     "zh-cn/operations/update-and-platform.md",
     "c52104b544fa74a05fb03e13fac64fa75306b74fcfc0889493b7fe43c97e9a49",
   ],
+  [
+    "zh-cn/troubleshooting/index.md",
+    "a6de04c6f2c6cd7d1020aa4aa09fb8e9efde783795cef04cee5fca81b84f9ee0",
+  ],
+  [
+    "zh-cn/troubleshooting/agent-and-runtime.md",
+    "3fa79d08700d4ce6433da8cb15041ce2e59e4942da637c86c71c65a2bb5dbb4e",
+  ],
+  [
+    "zh-cn/troubleshooting/external.md",
+    "49172466750cfaa37ee4838890371d104fea433e69a792b02e8ebb49231a65ed",
+  ],
 ]);
 
 async function walk(directory, prefix = "") {
@@ -798,9 +864,7 @@ for (const locale of locales) {
     const codeFenceLines = codeFenceLinesFor(source);
 
     if (!expectedPage || !expectedHash) {
-      errors.push(
-        file + ": not listed in the frozen thirty-three-page baseline",
-      );
+      errors.push(file + ": not listed in the frozen thirty-six-page baseline");
     } else {
       if (actualHash !== expectedHash) {
         errors.push(
@@ -1074,13 +1138,35 @@ for (const [label, pages] of [
         ": Batch 5B must contain 3 pages, 21 section ids, and 18 code fence lines",
     );
   }
+
+  const batch5cPages = [...pages.entries()].filter(
+    ([relative]) => expectedPages.get(relative)?.batch5c,
+  );
+  const batch5cSectionCount = batch5cPages.reduce(
+    (total, [, page]) => total + page.sectionIds.length,
+    0,
+  );
+  const batch5cCodeFenceLines = batch5cPages.reduce(
+    (total, [, page]) => total + page.codeFenceLines,
+    0,
+  );
+  if (
+    batch5cPages.length !== 3 ||
+    batch5cSectionCount !== 25 ||
+    batch5cCodeFenceLines !== 22
+  ) {
+    errors.push(
+      label +
+        ": Batch 5C must contain 3 pages, 25 section ids, and 22 code fence lines",
+    );
+  }
 }
 
 if (
   allPaths.size !== expectedPages.size ||
   frozenHashes.size !== expectedPages.size * locales.length
 ) {
-  errors.push("frozen combined baseline must contain 33 paired pages");
+  errors.push("frozen combined baseline must contain 36 paired pages");
 }
 
 if (errors.length > 0) {
@@ -1091,5 +1177,5 @@ if (errors.length > 0) {
 console.log(
   "Docs content contract OK: " +
     allPaths.size +
-    " paired logical pages, 2 locales; Batch 1 = 5 pages / 38 section ids / 12 code fence lines; Batch 2 = 6 pages / 44 section ids / 18 code fence lines; Batch 3 = 6 pages / 40 section ids / 12 code fence lines; Batch 4 = 6 pages / 41 section ids / 18 code fence lines; Batch 5A = 5 pages / 38 section ids / 24 code fence lines; Batch 5B = 3 pages / 21 section ids / 18 code fence lines per locale.",
+    " paired logical pages, 2 locales; Batch 1 = 5 pages / 38 section ids / 12 code fence lines; Batch 2 = 6 pages / 44 section ids / 18 code fence lines; Batch 3 = 6 pages / 40 section ids / 12 code fence lines; Batch 4 = 6 pages / 41 section ids / 18 code fence lines; Batch 5A = 5 pages / 38 section ids / 24 code fence lines; Batch 5B = 3 pages / 21 section ids / 18 code fence lines; Batch 5C = 3 pages / 25 section ids / 22 code fence lines per locale.",
 );

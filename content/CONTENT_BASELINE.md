@@ -31,9 +31,14 @@
   `e68c19413a359353df7cb90e3560ca259d1d85dbe753003ae347b888cc3c0c0d`
 - Batch 5B product baseline:
   `codexloom@0d835e419388e71e49a44e79bfb8511d26072912`
+- Batch 5C manifest: `art_fe8f3c09b7cd141eeee0ad6d`
+- Manifest SHA-256:
+  `fe8f3c09b7cd141eeee0ad6dfe0da3a26e59137548be8093bbec37783291f71c`
+- Batch 5C product baseline:
+  `codexloom@0d835e419388e71e49a44e79bfb8511d26072912`
 - Installation product baseline:
   `codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7`
-- Combined scope: 33 logical pages, 66 locale files
+- Combined scope: 36 logical pages, 72 locale files
 - Locales: `zh-CN` and `en`, paired one-to-one
 - Assets: none
 
@@ -71,6 +76,25 @@ Artifacts are superseded and must not be mixed into the site.
 | en | `operations.data-and-backup` | `src/content/docs/en/operations/data-and-backup.md` | `art_e8285a4265e018f5adf95845` | `e8285a4265e018f5adf9584579b1325eec3624dfc1c71a0eea7bcd38fc000a6f` |
 | zh-CN | `operations.update-and-platform` | `src/content/docs/zh-cn/operations/update-and-platform.md` | `art_c52104b544fa74a05fb03e13` | `c52104b544fa74a05fb03e13fac64fa75306b74fcfc0889493b7fe43c97e9a49` |
 | en | `operations.update-and-platform` | `src/content/docs/en/operations/update-and-platform.md` | `art_fed5d0a928c3cd3d82c5b424` | `fed5d0a928c3cd3d82c5b4249ff02fa88047f745c5b6fcc12e04e8f04d41f4d9` |
+
+These 6 repository files must remain byte-for-byte equal to their Artifact
+hashes.
+
+## Batch 5C authoritative files
+
+Only the files and Artifacts below belong to Batch 5C. Manifest
+`art_fe8f3c09b7cd141eeee0ad6d` supersedes the invalid-YAML candidate
+`art_07217b355c04bb47335ee098`; no other candidate Artifacts may be mixed into
+the site.
+
+| Locale | page_id | target | Artifact | SHA-256 |
+| --- | --- | --- | --- | --- |
+| zh-CN | `troubleshooting.index` | `src/content/docs/zh-cn/troubleshooting/index.md` | `art_a6de04c6f2c6cd7d1020aa4a` | `a6de04c6f2c6cd7d1020aa4aa09fb8e9efde783795cef04cee5fca81b84f9ee0` |
+| en | `troubleshooting.index` | `src/content/docs/en/troubleshooting/index.md` | `art_b7ccf170a2136f1efe9abbc1` | `b7ccf170a2136f1efe9abbc1dd88445b15a5f9fcb664edf79a5d4b2dd918ecc4` |
+| zh-CN | `troubleshooting.agent-runtime` | `src/content/docs/zh-cn/troubleshooting/agent-and-runtime.md` | `art_3fa79d08700d4ce6433da8cb` | `3fa79d08700d4ce6433da8cb15041ce2e59e4942da637c86c71c65a2bb5dbb4e` |
+| en | `troubleshooting.agent-runtime` | `src/content/docs/en/troubleshooting/agent-and-runtime.md` | `art_065784a80b3545891c247b2f` | `065784a80b3545891c247b2fa2fd50550f7a7ae6edddc185f42db7fed4f18945` |
+| zh-CN | `troubleshooting.external` | `src/content/docs/zh-cn/troubleshooting/external.md` | `art_49172466750cfaa37ee48388` | `49172466750cfaa37ee4838890371d104fea433e69a792b02e8ebb49231a65ed` |
+| en | `troubleshooting.external` | `src/content/docs/en/troubleshooting/external.md` | `art_880151010c7f358a06f89109` | `880151010c7f358a06f89109ae46582bee9fc1c47f6523f2689c940de8a89cef` |
 
 These 6 repository files must remain byte-for-byte equal to their Artifact
 hashes.
@@ -184,7 +208,7 @@ value.
 
 ## Validation contract
 
-- Exactly 33 logical pages and 66 locale files are allowed.
+- Exactly 36 logical pages and 72 locale files are allowed.
 - Every locale pair must share page identity, logical path, navigation order,
   document type, status, product baseline, page relationships, section IDs,
   and code-fence count.
@@ -201,12 +225,14 @@ value.
   locale.
 - Batch 5B is exactly 3 pages, 21 section IDs, and 18 code-fence lines per
   locale.
+- Batch 5C is exactly 3 pages, 25 section IDs, and 22 code-fence lines per
+  locale.
 - Source bodies contain no H1 or private/temporary Artifact references.
 - Static output validates reciprocal locale routes, same-page locale
   switching, internal links and anchors, Pagefind locale page counts,
   sitemap URLs, copyable Markdown, and Markdown canonical headers.
 
-Batch 1 through Batch 5B and the two Chinese installation-page wording patches
+Batch 1 through Batch 5C and the two Chinese installation-page wording patches
 have passed the Chinese wording gate. The exact file hashes above form the
 combined non-production review baseline.
 

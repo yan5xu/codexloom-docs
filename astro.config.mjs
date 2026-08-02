@@ -204,6 +204,23 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: "Troubleshooting",
+          translations: {
+            "zh-cn": "排障",
+          },
+          items: [
+            {
+              slug: "troubleshooting",
+            },
+            {
+              slug: "troubleshooting/agent-and-runtime",
+            },
+            {
+              slug: "troubleshooting/external",
+            },
+          ],
+        },
       ],
       customCss: ["./src/styles/docs.css"],
       components: {

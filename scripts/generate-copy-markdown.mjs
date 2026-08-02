@@ -44,11 +44,11 @@ for (const locale of locales) {
     const file = resolve(localeRoot, relative);
     const source = await readFile(file, "utf8");
     const { data, body } = splitSource(source, file);
-    const output = resolve(
-      outputRoot,
-      locale,
-      relative.replace(/\.mdx?$/, ".md"),
-    );
+    const relativeMarkdownPath =
+      data.logical_path === "/"
+        ? "index.md"
+        : `${data.logical_path.slice(1, -1)}.md`;
+    const output = resolve(outputRoot, locale, relativeMarkdownPath);
     const markdown = `# ${data.title}\n\n${localizeLinks(body.trimStart(), locale).trimEnd()}\n`;
 
     await mkdir(dirname(output), { recursive: true });

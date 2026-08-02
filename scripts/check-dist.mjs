@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readdir, readFile } from "node:fs/promises";
 import { posix, resolve } from "node:path";
+import { parse } from "yaml";
 
 const root = resolve(import.meta.dirname, "..");
 const docsRoot = resolve(root, "src/content/docs/en");
@@ -28,7 +29,17 @@ function logicalPathFor(relative) {
   return "/" + withoutExtension + "/";
 }
 
-const pairedRoutes = (await walk(docsRoot)).map(logicalPathFor);
+function titleFor(source, file) {
+  const match = source.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+  assert.ok(match, `${file}: missing YAML frontmatter`);
+  return parse(match[1]).title;
+}
+
+const sourceFiles = await walk(docsRoot);
+const pairedRoutes = sourceFiles.map(logicalPathFor);
+const sourceByLogicalPath = new Map(
+  sourceFiles.map((relative) => [logicalPathFor(relative), relative]),
+);
 
 async function assertInternalLinks(html, file) {
   const localeRoutes = [
@@ -77,28 +88,33 @@ for (const logicalPath of pairedRoutes) {
   await assertInternalLinks(zh, zhPath);
   assert.doesNotMatch(
     en,
-    /href="\/(?:getting-started|agents|team|continuous-work|results|observe|external|operations)\//,
+    /href="\/(?:getting-started|agents|team|continuous-work|results|observe|external|operations|troubleshooting)\//,
   );
   assert.doesNotMatch(
     zh,
-    /href="\/(?:getting-started|agents|team|continuous-work|results|observe|external|operations)\//,
+    /href="\/(?:getting-started|agents|team|continuous-work|results|observe|external|operations|troubleshooting)\//,
   );
 
-  const sourceRelative =
-    logicalPath === "/" ? "index.md" : logicalPath.slice(1, -1) + ".md";
+  const sourceRelative = sourceByLogicalPath.get(logicalPath);
+  assert.ok(sourceRelative, `missing source mapping for ${logicalPath}`);
   const source = await readFile(resolve(docsRoot, sourceRelative), "utf8");
   const zhSource = await readFile(
     resolve(root, "src/content/docs/zh-cn", sourceRelative),
     "utf8",
   );
-  const enMarkdownUrl = "/_markdown/en/" + sourceRelative;
-  const zhMarkdownUrl = "/_markdown/zh-cn/" + sourceRelative;
+  const relativeMarkdownPath =
+    logicalPath === "/" ? "index.md" : logicalPath.slice(1, -1) + ".md";
+  const enMarkdownUrl = "/_markdown/en/" + relativeMarkdownPath;
+  const zhMarkdownUrl = "/_markdown/zh-cn/" + relativeMarkdownPath;
   const [enMarkdown, zhMarkdown] = await Promise.all([
     readFile(resolve(root, "dist", enMarkdownUrl.slice(1)), "utf8"),
     readFile(resolve(root, "dist", zhMarkdownUrl.slice(1)), "utf8"),
   ]);
-  const enTitle = source.match(/^title:\s*(.+)$/m)?.[1];
-  const zhTitle = zhSource.match(/^title:\s*(.+)$/m)?.[1];
+  const enTitle = titleFor(source, resolve(docsRoot, sourceRelative));
+  const zhTitle = titleFor(
+    zhSource,
+    resolve(root, "src/content/docs/zh-cn", sourceRelative),
+  );
 
   assert.match(en, new RegExp('data-markdown-url="' + enMarkdownUrl + '"'));
   assert.match(zh, new RegExp('data-markdown-url="' + zhMarkdownUrl + '"'));
