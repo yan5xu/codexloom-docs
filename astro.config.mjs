@@ -164,6 +164,29 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: "External",
+          translations: {
+            "zh-cn": "External 接入",
+          },
+          items: [
+            {
+              slug: "external/when-to-integrate",
+            },
+            {
+              slug: "external/conversation-model",
+            },
+            {
+              slug: "external/feishu",
+            },
+            {
+              slug: "external/slack",
+            },
+            {
+              slug: "external/parall",
+            },
+          ],
+        },
       ],
       customCss: ["./src/styles/docs.css"],
       components: {

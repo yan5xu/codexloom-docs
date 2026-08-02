@@ -249,6 +249,46 @@ const markdownCases = [
     "/_markdown/zh-cn/observe/overview.md",
     "https://docs.codexloom.ai/zh-cn/observe/overview/",
   ],
+  [
+    "/_markdown/en/external/when-to-integrate.md",
+    "https://docs.codexloom.ai/en/external/when-to-integrate/",
+  ],
+  [
+    "/_markdown/zh-cn/external/when-to-integrate.md",
+    "https://docs.codexloom.ai/zh-cn/external/when-to-integrate/",
+  ],
+  [
+    "/_markdown/en/external/conversation-model.md",
+    "https://docs.codexloom.ai/en/external/conversation-model/",
+  ],
+  [
+    "/_markdown/zh-cn/external/conversation-model.md",
+    "https://docs.codexloom.ai/zh-cn/external/conversation-model/",
+  ],
+  [
+    "/_markdown/en/external/feishu.md",
+    "https://docs.codexloom.ai/en/external/feishu/",
+  ],
+  [
+    "/_markdown/zh-cn/external/feishu.md",
+    "https://docs.codexloom.ai/zh-cn/external/feishu/",
+  ],
+  [
+    "/_markdown/en/external/slack.md",
+    "https://docs.codexloom.ai/en/external/slack/",
+  ],
+  [
+    "/_markdown/zh-cn/external/slack.md",
+    "https://docs.codexloom.ai/zh-cn/external/slack/",
+  ],
+  [
+    "/_markdown/en/external/parall.md",
+    "https://docs.codexloom.ai/en/external/parall/",
+  ],
+  [
+    "/_markdown/zh-cn/external/parall.md",
+    "https://docs.codexloom.ai/zh-cn/external/parall/",
+  ],
 ];
 
 for (const [path, canonical] of markdownCases) {

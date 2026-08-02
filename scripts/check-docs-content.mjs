@@ -12,6 +12,8 @@ const locales = [
 const errors = [];
 const currentProductBaseline =
   "codexloom@7aeed3a7184aeb62234162a5a997b796348b999f";
+const externalProductBaseline =
+  "codexloom@0d835e419388e71e49a44e79bfb8511d26072912";
 const installationProductBaseline =
   "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7";
 
@@ -347,6 +349,76 @@ const expectedPages = new Map([
       batch4: true,
     },
   ],
+  [
+    "external/when-to-integrate.md",
+    {
+      pageId: "external.when-to-integrate",
+      navGroup: "external",
+      navOrder: 26,
+      sectionCount: 7,
+      codeFenceLines: 0,
+      verifiedAgainst: externalProductBaseline,
+      previous: "observe.overview",
+      next: "external.conversation-model",
+      batch5a: true,
+    },
+  ],
+  [
+    "external/conversation-model.md",
+    {
+      pageId: "external.conversation-model",
+      navGroup: "external",
+      navOrder: 27,
+      sectionCount: 8,
+      codeFenceLines: 8,
+      verifiedAgainst: externalProductBaseline,
+      previous: "external.when-to-integrate",
+      next: "external.feishu",
+      batch5a: true,
+    },
+  ],
+  [
+    "external/feishu.md",
+    {
+      pageId: "external.feishu",
+      navGroup: "external",
+      navOrder: 28,
+      sectionCount: 8,
+      codeFenceLines: 4,
+      verifiedAgainst: externalProductBaseline,
+      previous: "external.conversation-model",
+      next: "external.slack",
+      batch5a: true,
+    },
+  ],
+  [
+    "external/slack.md",
+    {
+      pageId: "external.slack",
+      navGroup: "external",
+      navOrder: 29,
+      sectionCount: 7,
+      codeFenceLines: 4,
+      verifiedAgainst: externalProductBaseline,
+      previous: "external.feishu",
+      next: "external.parall",
+      batch5a: true,
+    },
+  ],
+  [
+    "external/parall.md",
+    {
+      pageId: "external.parall",
+      navGroup: "external",
+      navOrder: 30,
+      sectionCount: 8,
+      codeFenceLines: 8,
+      verifiedAgainst: externalProductBaseline,
+      previous: "external.slack",
+      next: "operations.security-and-remote",
+      batch5a: true,
+    },
+  ],
 ]);
 
 const frozenHashes = new Map([
@@ -451,6 +523,26 @@ const frozenHashes = new Map([
     "a003967e2a1a954b61656a48fdb5bdad702c2b4b3e57a17f2f0d1b1c13283328",
   ],
   [
+    "en/external/when-to-integrate.md",
+    "1934f139e97ef52847867543dc74f8b797c9bca339269ac6a3cf9e3a90009a40",
+  ],
+  [
+    "en/external/conversation-model.md",
+    "0a23662ea0834efb97c1fc167a0b5853e63683ff6fc8802f0c529d17c9c2cc99",
+  ],
+  [
+    "en/external/feishu.md",
+    "b071a4fa2973cf678830694607ebb85d27f18102e9d4abd17d7a6cb6c1fe53a7",
+  ],
+  [
+    "en/external/slack.md",
+    "c3cadb1635bf6a86958500e65dc17c3c4282cd3a32f2aa972be39a54b0d4c16f",
+  ],
+  [
+    "en/external/parall.md",
+    "7187606bd81ca7e10da49b0c82d7b4c8aa6f497d6379e467f6e51ae7ac6db64d",
+  ],
+  [
     "zh-cn/index.md",
     "c40b2cf3ab8408941750486946176e64b4e4346b1c48d8883a389de6b45fba34",
   ],
@@ -550,6 +642,26 @@ const frozenHashes = new Map([
     "zh-cn/observe/overview.md",
     "22429ff08f45ae8165f71ad0fe36284fef97df8aa2c1eeb5039bd0a233a23418",
   ],
+  [
+    "zh-cn/external/when-to-integrate.md",
+    "51a7ad1a672d5a71d0dbdb119ba26ec9b4f80e7b528c7f9e70275f97885203cd",
+  ],
+  [
+    "zh-cn/external/conversation-model.md",
+    "130a33b4fcb3c9b8dae9f319a687db9b9d75236b8c62ff41f863bd40db5a5cd0",
+  ],
+  [
+    "zh-cn/external/feishu.md",
+    "bda9b9cb6912dbdf330d6ea737d79fe46708982f000c20ce8071aac2905a40de",
+  ],
+  [
+    "zh-cn/external/slack.md",
+    "98ebcb2201992f7ca945dcfc785f762db934107808803e8561562f5608f72089",
+  ],
+  [
+    "zh-cn/external/parall.md",
+    "348dce036d67688e040bef99a779fb0924a4a90047f3abf27b9af226cee11a1a",
+  ],
 ]);
 
 async function walk(directory, prefix = "") {
@@ -620,9 +732,7 @@ for (const locale of locales) {
     const codeFenceLines = codeFenceLinesFor(source);
 
     if (!expectedPage || !expectedHash) {
-      errors.push(
-        file + ": not listed in the frozen twenty-five-page baseline",
-      );
+      errors.push(file + ": not listed in the frozen thirty-page baseline");
     } else {
       if (actualHash !== expectedHash) {
         errors.push(
@@ -852,13 +962,35 @@ for (const [label, pages] of [
         ": Batch 4 must contain 6 pages, 41 section ids, and 18 code fence lines",
     );
   }
+
+  const batch5aPages = [...pages.entries()].filter(
+    ([relative]) => expectedPages.get(relative)?.batch5a,
+  );
+  const batch5aSectionCount = batch5aPages.reduce(
+    (total, [, page]) => total + page.sectionIds.length,
+    0,
+  );
+  const batch5aCodeFenceLines = batch5aPages.reduce(
+    (total, [, page]) => total + page.codeFenceLines,
+    0,
+  );
+  if (
+    batch5aPages.length !== 5 ||
+    batch5aSectionCount !== 38 ||
+    batch5aCodeFenceLines !== 24
+  ) {
+    errors.push(
+      label +
+        ": Batch 5A must contain 5 pages, 38 section ids, and 24 code fence lines",
+    );
+  }
 }
 
 if (
   allPaths.size !== expectedPages.size ||
   frozenHashes.size !== expectedPages.size * locales.length
 ) {
-  errors.push("frozen combined baseline must contain 25 paired pages");
+  errors.push("frozen combined baseline must contain 30 paired pages");
 }
 
 if (errors.length > 0) {
@@ -869,5 +1001,5 @@ if (errors.length > 0) {
 console.log(
   "Docs content contract OK: " +
     allPaths.size +
-    " paired logical pages, 2 locales; Batch 1 = 5 pages / 38 section ids / 12 code fence lines; Batch 2 = 6 pages / 44 section ids / 18 code fence lines; Batch 3 = 6 pages / 40 section ids / 12 code fence lines; Batch 4 = 6 pages / 41 section ids / 18 code fence lines per locale.",
+    " paired logical pages, 2 locales; Batch 1 = 5 pages / 38 section ids / 12 code fence lines; Batch 2 = 6 pages / 44 section ids / 18 code fence lines; Batch 3 = 6 pages / 40 section ids / 12 code fence lines; Batch 4 = 6 pages / 41 section ids / 18 code fence lines; Batch 5A = 5 pages / 38 section ids / 24 code fence lines per locale.",
 );

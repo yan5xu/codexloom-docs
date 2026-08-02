@@ -26,7 +26,10 @@ The current review candidate contains:
 - controlling and recovering continuous work;
 - handling files and Artifacts;
 - auditing tool use and results;
-- reading Overview without treating it as a performance score.
+- reading Overview without treating it as a performance score;
+- deciding when External integration is appropriate;
+- understanding Connection, Address, Candidate, and Membership;
+- connecting Feishu/Lark, Slack, and Parall.
 
 The site validates:
 
@@ -43,6 +46,7 @@ The site validates:
 - Batch 2 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
 - Batch 3 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
 - Batch 4 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
+- Batch 5A product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Retained installation facts: yan5xu/codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
 - Site bootstrap: codexloom.ai@d2b240fdaf27523d6c13772b79477259391401d2
 

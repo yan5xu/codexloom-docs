@@ -21,9 +21,14 @@
   `e5e277b35bab705daa815969768359c4a3474fa82635667aa1142d9af585c0ca`
 - Batch 4 product baseline:
   `codexloom@7aeed3a7184aeb62234162a5a997b796348b999f`
+- Batch 5A manifest: `art_3c1ba56521d5f2587d66d431`
+- Manifest SHA-256:
+  `3c1ba56521d5f2587d66d431420190434d9303c539d813b85c3f42e20ca2eaa9`
+- Batch 5A product baseline:
+  `codexloom@0d835e419388e71e49a44e79bfb8511d26072912`
 - Installation product baseline:
   `codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7`
-- Combined scope: 25 logical pages, 50 locale files
+- Combined scope: 30 logical pages, 60 locale files
 - Locales: `zh-CN` and `en`, paired one-to-one
 - Assets: none
 
@@ -69,6 +74,27 @@ Artifacts are superseded and must not be mixed into the site.
 | en | `agents.model-provider` | `src/content/docs/en/agents/model-and-provider.md` | `art_3a253bc53e9bb6d57508859a` | `3a253bc53e9bb6d57508859abba2833120d68c4a683cf0e3e6e3a306c66ac375` |
 
 These 12 repository files must remain byte-for-byte equal to their Artifact
+hashes.
+
+## Batch 5A authoritative files
+
+Only the files and Artifacts below belong to Batch 5A. Earlier candidate
+Artifacts are superseded and must not be mixed into the site.
+
+| Locale | page_id | target | Artifact | SHA-256 |
+| --- | --- | --- | --- | --- |
+| zh-CN | `external.when-to-integrate` | `src/content/docs/zh-cn/external/when-to-integrate.md` | `art_51a7ad1a672d5a71d0dbdb11` | `51a7ad1a672d5a71d0dbdb119ba26ec9b4f80e7b528c7f9e70275f97885203cd` |
+| en | `external.when-to-integrate` | `src/content/docs/en/external/when-to-integrate.md` | `art_1934f139e97ef52847867543` | `1934f139e97ef52847867543dc74f8b797c9bca339269ac6a3cf9e3a90009a40` |
+| zh-CN | `external.conversation-model` | `src/content/docs/zh-cn/external/conversation-model.md` | `art_130a33b4fcb3c9b8dae9f319` | `130a33b4fcb3c9b8dae9f319a687db9b9d75236b8c62ff41f863bd40db5a5cd0` |
+| en | `external.conversation-model` | `src/content/docs/en/external/conversation-model.md` | `art_0a23662ea0834efb97c1fc16` | `0a23662ea0834efb97c1fc167a0b5853e63683ff6fc8802f0c529d17c9c2cc99` |
+| zh-CN | `external.feishu` | `src/content/docs/zh-cn/external/feishu.md` | `art_bda9b9cb6912dbdf330d6ea7` | `bda9b9cb6912dbdf330d6ea737d79fe46708982f000c20ce8071aac2905a40de` |
+| en | `external.feishu` | `src/content/docs/en/external/feishu.md` | `art_b071a4fa2973cf6788306946` | `b071a4fa2973cf678830694607ebb85d27f18102e9d4abd17d7a6cb6c1fe53a7` |
+| zh-CN | `external.slack` | `src/content/docs/zh-cn/external/slack.md` | `art_98ebcb2201992f7ca945dcfc` | `98ebcb2201992f7ca945dcfc785f762db934107808803e8561562f5608f72089` |
+| en | `external.slack` | `src/content/docs/en/external/slack.md` | `art_c3cadb1635bf6a86958500e6` | `c3cadb1635bf6a86958500e65dc17c3c4282cd3a32f2aa972be39a54b0d4c16f` |
+| zh-CN | `external.parall` | `src/content/docs/zh-cn/external/parall.md` | `art_348dce036d67688e040bef99` | `348dce036d67688e040bef99a779fb0924a4a90047f3abf27b9af226cee11a1a` |
+| en | `external.parall` | `src/content/docs/en/external/parall.md` | `art_7187606bd81ca7e10da49b0c` | `7187606bd81ca7e10da49b0c82d7b4c8aa6f497d6379e467f6e51ae7ac6db64d` |
+
+These 10 repository files must remain byte-for-byte equal to their Artifact
 hashes.
 
 ## Batch 4 authoritative files
@@ -136,7 +162,7 @@ value.
 
 ## Validation contract
 
-- Exactly 25 logical pages and 50 locale files are allowed.
+- Exactly 30 logical pages and 60 locale files are allowed.
 - Every locale pair must share page identity, logical path, navigation order,
   document type, status, product baseline, page relationships, section IDs,
   and code-fence count.
@@ -149,12 +175,14 @@ value.
   locale.
 - Batch 4 is exactly 6 pages, 41 section IDs, and 18 code-fence lines per
   locale.
+- Batch 5A is exactly 5 pages, 38 section IDs, and 24 code-fence lines per
+  locale.
 - Source bodies contain no H1 or private/temporary Artifact references.
 - Static output validates reciprocal locale routes, same-page locale
   switching, internal links and anchors, Pagefind locale page counts,
   sitemap URLs, copyable Markdown, and Markdown canonical headers.
 
-Batch 1 through Batch 4 and the two Chinese installation-page wording patches
+Batch 1 through Batch 5A and the two Chinese installation-page wording patches
 have passed the Chinese wording gate. The exact file hashes above form the
 combined non-production review baseline.
 
