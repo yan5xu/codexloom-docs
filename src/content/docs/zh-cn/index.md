@@ -21,9 +21,9 @@ related_page_ids:
 <a id="welcome"></a>
 ## 从跑起来，到第一个真正有用的长期 Agent
 
-CodexLoom 帮你把一次次独立的 Codex 工作，逐渐组织成由多个长期 Agent 组成、可以被 Owner 持续治理的 Agent Team。
+CodexLoom 帮你把一次次独立的 Codex 工作，逐渐组织成一支由多个长期 Agent 组成的 Agent Team，并且可以由 Owner 持续治理。
 
-如果你还没有运行 CodexLoom，先从公开源码构建并核验本地实例。如果已经运行起来，继续选择一项真实重复责任，创建第一个长期 Agent，并用两三轮工作判断持续上下文是否真正产生价值。
+如果你还没有运行 CodexLoom，先从公开源码构建并核验本地实例。如果已经运行起来，就从一项会反复出现的真实责任开始，创建第一个长期 Agent，再用两三轮工作判断持续上下文是否真的产生价值。
 
 <a id="choose-your-path"></a>
 ## 选择你的起点
@@ -40,7 +40,7 @@ CodexLoom 帮你把一次次独立的 Codex 工作，逐渐组织成由多个长
 3. [交给 Agent 第一项真实工作](/getting-started/first-real-work/)
 4. [回到同一个 Agent，并完成第一次复盘](/getting-started/continue-and-review/)
 
-第一次不要设计完整 Team。先让一个边界窄、结果可检查的长期责任在真实工作中成立。
+第一次别急着设计完整的 Team。先让一个边界窄、结果可检查的长期责任，在真实工作中跑通。
 
 <a id="codex-prerequisite"></a>
 ## Codex 是硬前置
@@ -74,7 +74,7 @@ Codex CLI 的具体安装方式、认证入口和版本边界以[安装与启动
 
 CodexLoom 仍处于开发阶段。安装方式、平台支持、默认运行边界和已知限制可能随公开版本变化；请优先阅读页面中的 `verified_against` 和当前限制。
 
-建立 Profile、Organization、Collaboration 或 Conversation Membership，不会自动授予文件、凭证、生产、发布或对外承诺权限。需要 Human 事实、选择、Review 或授权时，Agent 应明确停止并把 Owner 带回过程。
+建立 Profile、Organization、Collaboration 或 Conversation Membership，不会自动授予文件、凭证、生产、发布或对外承诺权限。需要 Human 提供事实、作出选择、Review 或授权时，Agent 应明确停下，把 Owner 带回决策过程。
 
 <a id="license"></a>
 ## 许可证

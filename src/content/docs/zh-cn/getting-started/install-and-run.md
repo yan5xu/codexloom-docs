@@ -64,7 +64,7 @@ node --version
 npm --version
 ```
 
-Node.js 需要满足当前构建依赖的有效下限：`^20.19.0 || >=22.12.0`。也就是说，Node 20 至少使用 20.19.0；Node 22 至少使用 22.12.0。更新的兼容版本也可以使用。
+Node.js 版本需要满足当前构建依赖的下限：`^20.19.0 || >=22.12.0`。也就是 Node 20 至少要用 20.19.0，Node 22 至少要用 22.12.0；更新的兼容版本也可以。
 
 按 OpenAI 官方 npm 入口安装 Codex CLI：
 
@@ -130,7 +130,7 @@ git rev-parse HEAD
 218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
 ```
 
-这里使用 detached checkout，是为了让构建结果与本教程的核验基线一致。以后如改为跟随最新 `main`，请记录 `git rev-parse HEAD` 的实际结果，不要继续假定自己运行的是本页版本。
+这里使用 detached checkout，是为了让构建结果和本教程的核验基线一致。以后如果改成跟随最新 `main`，请以 `git rev-parse HEAD` 的实际结果为准，不要再假定自己运行的是本页版本。
 
 <a id="build"></a>
 ## 4. 构建 CodexLoom
@@ -175,7 +175,7 @@ bin/loom
 
 也可以使用环境变量 `CODEX_LOOM_PORT` 和 `CODEX_LOOM_DATA`。
 
-> 安全提醒：普通模式实际监听所有网络接口。不要把 4870 端口直接暴露到公网、局域网或 tunnel；当前 HTTP API 没有统一认证。日志中出现 `localhost` 不等于服务只监听本机。
+> 安全提醒：普通模式实际监听所有网络接口。不要把 4870 端口直接暴露到公网、局域网或隧道（tunnel）；当前 HTTP API 没有统一认证。日志中出现 `localhost` 不等于服务只监听本机。
 
 <a id="verify"></a>
 ## 6. 验证运行实例
@@ -231,7 +231,7 @@ CODEX_LOOM_URL=http://127.0.0.1:14870 ./bin/loom doctor
 codex login status
 ```
 
-这一步和 health 检查回答不同问题：health 证明 CodexLoom 进程与 store 已打开；`codex login status` 证明 Codex Runtime 有可用认证。两者都通过，仍不代表某次 Agent Turn 或业务结果一定正确。
+这一步和前面的健康检查回答的是不同问题：健康检查证明 CodexLoom 进程和本地存储已打开；`codex login status` 证明 Codex Runtime 有可用登录。两者都通过，也不代表某次 Agent Turn 或业务结果一定正确。
 
 <a id="stop-and-restart"></a>
 ## 7. 停止和重新启动

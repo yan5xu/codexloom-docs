@@ -11,7 +11,22 @@ The current review candidate contains:
 - what problem CodexLoom solves;
 - creating a first long-lived Agent;
 - giving that Agent its first real job;
-- returning to the same Agent for a first continuity review.
+- returning to the same Agent for a first continuity review;
+- understanding long-lived Agents and Profiles;
+- choosing a working directory and runtime boundaries;
+- understanding Thread context and compaction;
+- routing durable knowledge;
+- choosing and switching models and Providers;
+- deciding when to add a second Agent;
+- choosing Organization or Collaboration;
+- completing a first governed collaboration;
+- using Message, Topic, and Needs You;
+- understanding the Owner's role in a minimal Team;
+- using Goals, Schedules, and Triggers;
+- controlling and recovering continuous work;
+- handling files and Artifacts;
+- auditing tool use and results;
+- reading Overview without treating it as a performance score.
 
 The site validates:
 
@@ -25,6 +40,9 @@ The site validates:
 ## Baselines
 
 - Batch 1 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
+- Batch 2 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
+- Batch 3 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
+- Batch 4 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
 - Retained installation facts: yan5xu/codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
 - Site bootstrap: codexloom.ai@d2b240fdaf27523d6c13772b79477259391401d2
 

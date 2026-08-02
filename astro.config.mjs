@@ -70,6 +70,100 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: "Agents",
+          translations: {
+            "zh-cn": "长期 Agent",
+          },
+          items: [
+            {
+              slug: "agents/long-lived-agent",
+            },
+            {
+              slug: "agents/profile",
+            },
+            {
+              slug: "agents/workspace-and-runtime",
+            },
+            {
+              slug: "agents/thread-and-context",
+            },
+            {
+              slug: "agents/durable-knowledge",
+            },
+            {
+              slug: "agents/model-and-provider",
+            },
+          ],
+        },
+        {
+          label: "Agent Team",
+          translations: {
+            "zh-cn": "最小 Team",
+          },
+          items: [
+            {
+              slug: "team/add-a-second-agent",
+            },
+            {
+              slug: "team/organization-and-collaboration",
+            },
+            {
+              slug: "team/first-collaboration",
+            },
+            {
+              slug: "team/messages-and-topics",
+            },
+            {
+              slug: "team/needs-you",
+            },
+            {
+              slug: "team/owner-role",
+            },
+          ],
+        },
+        {
+          label: "Continuous work",
+          translations: {
+            "zh-cn": "持续工作",
+          },
+          items: [
+            {
+              slug: "continuous-work/goals",
+            },
+            {
+              slug: "continuous-work/schedules-and-triggers",
+            },
+            {
+              slug: "continuous-work/control-and-recovery",
+            },
+          ],
+        },
+        {
+          label: "Results",
+          translations: {
+            "zh-cn": "结果与证据",
+          },
+          items: [
+            {
+              slug: "results/files-and-artifacts",
+            },
+            {
+              slug: "results/audit-tools-and-results",
+            },
+          ],
+        },
+        {
+          label: "Observe",
+          translations: {
+            "zh-cn": "观察与调整",
+          },
+          items: [
+            {
+              slug: "observe/overview",
+            },
+          ],
+        },
       ],
       customCss: ["./src/styles/docs.css"],
       components: {

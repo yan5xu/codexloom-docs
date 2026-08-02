@@ -117,7 +117,7 @@ git rev-parse HEAD
 make build
 ```
 
-常见前门包括：
+常见原因包括：
 
 - 无法访问 GitHub、npm registry 或 Go module source；
 - Node 低于当前 Vite 的 engine 下限；
@@ -177,7 +177,7 @@ curl -i http://127.0.0.1:4870/api/health
 - curl 正常但浏览器异常：确认浏览器访问的是同一端口，再尝试无缓存刷新；
 - 使用了非默认端口：浏览器、curl 和 `CODEX_LOOM_URL` 必须全部指向同一端口。
 
-关闭浏览器不会停止 Hub。反过来，页面曾经打开也不能证明当前进程仍在运行。
+关闭浏览器不会停止 Hub。另外，页面曾经打开过，也不代表当前进程仍在运行。
 
 <a id="version-does-not-match"></a>
 ## 运行版本与构建版本不一致

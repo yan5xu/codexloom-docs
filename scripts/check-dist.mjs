@@ -75,8 +75,14 @@ for (const logicalPath of pairedRoutes) {
   assert.match(zh, new RegExp('value="/en' + logicalPath + '"'));
   await assertInternalLinks(en, enPath);
   await assertInternalLinks(zh, zhPath);
-  assert.doesNotMatch(en, /href="\/getting-started\//);
-  assert.doesNotMatch(zh, /href="\/getting-started\//);
+  assert.doesNotMatch(
+    en,
+    /href="\/(?:getting-started|agents|team|continuous-work|results|observe)\//,
+  );
+  assert.doesNotMatch(
+    zh,
+    /href="\/(?:getting-started|agents|team|continuous-work|results|observe)\//,
+  );
 
   const sourceRelative =
     logicalPath === "/" ? "index.md" : logicalPath.slice(1, -1) + ".md";

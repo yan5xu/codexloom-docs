@@ -107,6 +107,246 @@ const expectedPages = new Map([
       batch1: true,
     },
   ],
+  [
+    "agents/long-lived-agent.md",
+    {
+      pageId: "agents.long-lived-agent",
+      navOrder: 8,
+      sectionCount: 6,
+      codeFenceLines: 2,
+      verifiedAgainst: currentProductBaseline,
+      previous: "start.continue-and-review",
+      next: "agents.profile",
+      batch2: true,
+    },
+  ],
+  [
+    "agents/profile.md",
+    {
+      pageId: "agents.profile",
+      navOrder: 9,
+      sectionCount: 8,
+      codeFenceLines: 2,
+      verifiedAgainst: currentProductBaseline,
+      previous: "agents.long-lived-agent",
+      next: "agents.workspace-and-runtime",
+      batch2: true,
+    },
+  ],
+  [
+    "agents/workspace-and-runtime.md",
+    {
+      pageId: "agents.workspace-and-runtime",
+      navOrder: 10,
+      sectionCount: 8,
+      codeFenceLines: 6,
+      verifiedAgainst: currentProductBaseline,
+      previous: "agents.profile",
+      next: "agents.thread-and-context",
+      batch2: true,
+    },
+  ],
+  [
+    "agents/thread-and-context.md",
+    {
+      pageId: "agents.thread-and-context",
+      navOrder: 11,
+      sectionCount: 6,
+      codeFenceLines: 2,
+      verifiedAgainst: currentProductBaseline,
+      previous: "agents.workspace-and-runtime",
+      next: "agents.durable-knowledge",
+      batch2: true,
+    },
+  ],
+  [
+    "agents/durable-knowledge.md",
+    {
+      pageId: "agents.durable-knowledge",
+      navOrder: 12,
+      sectionCount: 8,
+      codeFenceLines: 2,
+      verifiedAgainst: currentProductBaseline,
+      previous: "agents.thread-and-context",
+      next: "agents.model-provider",
+      batch2: true,
+    },
+  ],
+  [
+    "agents/model-and-provider.md",
+    {
+      pageId: "agents.model-provider",
+      navOrder: 13,
+      sectionCount: 8,
+      codeFenceLines: 4,
+      verifiedAgainst: currentProductBaseline,
+      previous: "agents.durable-knowledge",
+      next: "team.add-second-agent",
+      batch2: true,
+    },
+  ],
+  [
+    "team/add-a-second-agent.md",
+    {
+      pageId: "team.add-second-agent",
+      navOrder: 14,
+      sectionCount: 6,
+      codeFenceLines: 0,
+      verifiedAgainst: currentProductBaseline,
+      previous: "agents.model-provider",
+      next: "team.organization-and-collaboration",
+      batch3: true,
+    },
+  ],
+  [
+    "team/organization-and-collaboration.md",
+    {
+      pageId: "team.organization-and-collaboration",
+      navOrder: 15,
+      sectionCount: 6,
+      codeFenceLines: 6,
+      verifiedAgainst: currentProductBaseline,
+      previous: "team.add-second-agent",
+      next: "team.first-collaboration",
+      batch3: true,
+    },
+  ],
+  [
+    "team/first-collaboration.md",
+    {
+      pageId: "team.first-collaboration",
+      navOrder: 16,
+      sectionCount: 6,
+      codeFenceLines: 4,
+      verifiedAgainst: currentProductBaseline,
+      previous: "team.organization-and-collaboration",
+      next: "team.messages-and-topics",
+      batch3: true,
+    },
+  ],
+  [
+    "team/messages-and-topics.md",
+    {
+      pageId: "team.messages-and-topics",
+      navOrder: 17,
+      sectionCount: 7,
+      codeFenceLines: 2,
+      verifiedAgainst: currentProductBaseline,
+      previous: "team.first-collaboration",
+      next: "team.needs-you",
+      batch3: true,
+    },
+  ],
+  [
+    "team/needs-you.md",
+    {
+      pageId: "team.needs-you",
+      navOrder: 18,
+      sectionCount: 9,
+      codeFenceLines: 0,
+      verifiedAgainst: currentProductBaseline,
+      previous: "team.messages-and-topics",
+      next: "team.owner-role",
+      batch3: true,
+    },
+  ],
+  [
+    "team/owner-role.md",
+    {
+      pageId: "team.owner-role",
+      navOrder: 19,
+      sectionCount: 6,
+      codeFenceLines: 0,
+      verifiedAgainst: currentProductBaseline,
+      previous: "team.needs-you",
+      next: "continuous-work.goals",
+      batch3: true,
+    },
+  ],
+  [
+    "continuous-work/goals.md",
+    {
+      pageId: "continuous-work.goals",
+      navGroup: "continuous-work",
+      navOrder: 20,
+      sectionCount: 7,
+      codeFenceLines: 2,
+      verifiedAgainst: currentProductBaseline,
+      previous: "team.owner-role",
+      next: "continuous-work.schedules-and-triggers",
+      batch4: true,
+    },
+  ],
+  [
+    "continuous-work/schedules-and-triggers.md",
+    {
+      pageId: "continuous-work.schedules-and-triggers",
+      navGroup: "continuous-work",
+      navOrder: 21,
+      sectionCount: 7,
+      codeFenceLines: 2,
+      verifiedAgainst: currentProductBaseline,
+      previous: "continuous-work.goals",
+      next: "continuous-work.control-and-recovery",
+      batch4: true,
+    },
+  ],
+  [
+    "continuous-work/control-and-recovery.md",
+    {
+      pageId: "continuous-work.control-and-recovery",
+      navGroup: "continuous-work",
+      navOrder: 22,
+      sectionCount: 7,
+      codeFenceLines: 6,
+      verifiedAgainst: currentProductBaseline,
+      previous: "continuous-work.schedules-and-triggers",
+      next: "results.files-and-artifacts",
+      batch4: true,
+    },
+  ],
+  [
+    "results/files-and-artifacts.md",
+    {
+      pageId: "results.files-and-artifacts",
+      navGroup: "results",
+      navOrder: 23,
+      sectionCount: 7,
+      codeFenceLines: 4,
+      verifiedAgainst: currentProductBaseline,
+      previous: "continuous-work.control-and-recovery",
+      next: "results.audit-work",
+      batch4: true,
+    },
+  ],
+  [
+    "results/audit-tools-and-results.md",
+    {
+      pageId: "results.audit-work",
+      navGroup: "results",
+      navOrder: 24,
+      sectionCount: 7,
+      codeFenceLines: 4,
+      verifiedAgainst: currentProductBaseline,
+      previous: "results.files-and-artifacts",
+      next: "observe.overview",
+      batch4: true,
+    },
+  ],
+  [
+    "observe/overview.md",
+    {
+      pageId: "observe.overview",
+      navGroup: "observe",
+      navOrder: 25,
+      sectionCount: 6,
+      codeFenceLines: 0,
+      verifiedAgainst: currentProductBaseline,
+      previous: "results.audit-work",
+      next: "external.when-to-integrate",
+      batch4: true,
+    },
+  ],
 ]);
 
 const frozenHashes = new Map([
@@ -139,32 +379,176 @@ const frozenHashes = new Map([
     "2ad8b67f3d317515c1609460b99552c240038ed66493baa9b3ec5b2ae2a0f842",
   ],
   [
+    "en/agents/long-lived-agent.md",
+    "02f163708820111f7189f152dee76f247695ed7c6aeaeb92d1d25bf5b840b885",
+  ],
+  [
+    "en/agents/profile.md",
+    "90344db0c0526b3029d44fbf166f7f9f41e670274243b84874e4fd407be24110",
+  ],
+  [
+    "en/agents/workspace-and-runtime.md",
+    "6300652007d770dcd8544b1310e3cad06059506674747cf9d5c9515ef4981ad1",
+  ],
+  [
+    "en/agents/thread-and-context.md",
+    "41acc1e8875fac51272cfcbff5c05a88ffe68eae7058b27db1206544c778a3c6",
+  ],
+  [
+    "en/agents/durable-knowledge.md",
+    "78283a76f4719e98601911b1a2aaccb1789e4a62b99c608147b14e5b7d8cda02",
+  ],
+  [
+    "en/agents/model-and-provider.md",
+    "3a253bc53e9bb6d57508859abba2833120d68c4a683cf0e3e6e3a306c66ac375",
+  ],
+  [
+    "en/team/add-a-second-agent.md",
+    "16e3d1d1a913b93ccfe2def2e49dd221c321931b4ee9661ef5ec049d4c633459",
+  ],
+  [
+    "en/team/organization-and-collaboration.md",
+    "6f3a52ce77d9f338179280596f3864efea24a398e920f4fbeec83a9f1455b803",
+  ],
+  [
+    "en/team/first-collaboration.md",
+    "bd0b57bce71827e3407e1a3f0f3fd59f23e5847aa914996c71725b9399f88637",
+  ],
+  [
+    "en/team/messages-and-topics.md",
+    "3cec24408709b314cb94533967683ed856d02f6159dce7cb0c4a5ee3a9def435",
+  ],
+  [
+    "en/team/needs-you.md",
+    "575ce38a4ee6770a2e5de042fed5513efcc26a09b83e2c9fb5d1cd81af8c26ac",
+  ],
+  [
+    "en/team/owner-role.md",
+    "30e61170b153cbefa4403707672f39c984ce8586d254d8908425e0363f3e1504",
+  ],
+  [
+    "en/continuous-work/goals.md",
+    "dd8b507516e9c3c160780ba3933477a7e4da81b9ee0a9b6e3c5554c69743ac75",
+  ],
+  [
+    "en/continuous-work/schedules-and-triggers.md",
+    "173aa70e9fb287d9991d9a614d4c8b6b508efc15146b14baf1f9c54aadf9a735",
+  ],
+  [
+    "en/continuous-work/control-and-recovery.md",
+    "898bb5d0f0f18c908ec9a28c6e0c209099f2e338444173fe3193a0a72553e784",
+  ],
+  [
+    "en/results/files-and-artifacts.md",
+    "f6c5fe4e3aec6042f44a95f85df5d66e4a3ae090d36b9f2b4c8456cad3fb3355",
+  ],
+  [
+    "en/results/audit-tools-and-results.md",
+    "9725e5cf87c6ca91b0a017f75dde6aaa1f91cdd9d74820ed9fb1ee034bfb0326",
+  ],
+  [
+    "en/observe/overview.md",
+    "a003967e2a1a954b61656a48fdb5bdad702c2b4b3e57a17f2f0d1b1c13283328",
+  ],
+  [
     "zh-cn/index.md",
-    "74c21c7b844a8d73836c88b0f078e5b494400a485d10a98c811b7f9b864f6945",
+    "c40b2cf3ab8408941750486946176e64b4e4346b1c48d8883a389de6b45fba34",
   ],
   [
     "zh-cn/getting-started/install-and-run.md",
-    "edc7833c71450acf436951c4113b6fe31bf800ead611a082f655be0761ba61b1",
+    "6107600eec7d05eb3dcaacfd19726aced813c67b5b640452dd634e668131b6b4",
   ],
   [
     "zh-cn/getting-started/troubleshooting.md",
-    "86189cf01c0e2ef92d6af3a3bb93487fb020265d3d2cc39b2e4322d39d42f4a9",
+    "a23afd88045d7074139b3062d3d8a2953e72001a694f6c5008e974f9b762e010",
   ],
   [
     "zh-cn/getting-started/what-is-codexloom.md",
-    "d6fead1156b9c90289ff654b41b4d1622084397626f081527faf5f5be9c8be1c",
+    "7653be85a53f31228def5b6753c9aea7bafa4f001aa155416da1ec7efd821575",
   ],
   [
     "zh-cn/getting-started/create-first-agent.md",
-    "3c3e7f3010a91e2436f4ba468f47cab19018b9d297634945a0c41e8720bcf4ae",
+    "abac692ebb6897dd47650297b2e74840bfdd5d6fbe0037d964cc3be3d9d80ac4",
   ],
   [
     "zh-cn/getting-started/first-real-work.md",
-    "9e2132a1c6042882f5467925274c9df974fcf5f8f7ee2502f02b887db39449a4",
+    "3f9ce6b86502ca86111335df045341b57e4a31f1f73249de2907a2db1a1e3899",
   ],
   [
     "zh-cn/getting-started/continue-and-review.md",
     "d8e4af59441207309697d40a6ad3b3d4374dfa168c42bf48de3673b2d1794201",
+  ],
+  [
+    "zh-cn/agents/long-lived-agent.md",
+    "81a2890a491a142d4e824b060e8faa40c6d3ccdb2be0e642f639031ebfae006e",
+  ],
+  [
+    "zh-cn/agents/profile.md",
+    "bf5f7831fb4b192f613aebacadebbac1f1d28d8e28842f4fb27d957f51b17eba",
+  ],
+  [
+    "zh-cn/agents/workspace-and-runtime.md",
+    "fb86ea0e428bb978eb6291bb2c570e6684273f07bc6c27b0433ebe2bc3d92cfc",
+  ],
+  [
+    "zh-cn/agents/thread-and-context.md",
+    "762779f0752c97270389a07132ed7e0fa4dc629c3337bf25b50a6ab9b7df71e5",
+  ],
+  [
+    "zh-cn/agents/durable-knowledge.md",
+    "81f1485cfb12fed5c76f4d7e8a31052b2fb61d05f3f2e64f0ff3ce5d19c96e6d",
+  ],
+  [
+    "zh-cn/agents/model-and-provider.md",
+    "2ed67b5d4c193b6dcad8bc916a42f975cad4e7053e7328c259ef6e4483f565a2",
+  ],
+  [
+    "zh-cn/team/add-a-second-agent.md",
+    "21bc09b4c0a50eef5d89985a65969c87754abb9c59bf994fd92600e1a5f3a470",
+  ],
+  [
+    "zh-cn/team/organization-and-collaboration.md",
+    "f34f45425d564369bcd672f3c272a4ce3d2dddb178973ad88d85314a5a64ba8e",
+  ],
+  [
+    "zh-cn/team/first-collaboration.md",
+    "330d72112ce6f33d3f193973636e7a82dcf8274287c697944919a9c72a6a54b9",
+  ],
+  [
+    "zh-cn/team/messages-and-topics.md",
+    "dcbdfb1e03c1b10b850b71b917fd91acc367a07c1ba3c934ad04a747221b97b5",
+  ],
+  [
+    "zh-cn/team/needs-you.md",
+    "5fb051b3cf8a987c34792d61c7193348dc6923330a28af4fcc2e745a9e7ef694",
+  ],
+  [
+    "zh-cn/team/owner-role.md",
+    "f9f528e07a82400846f0d7b55406b6264677846a147b823c2a992b793d39c7f5",
+  ],
+  [
+    "zh-cn/continuous-work/goals.md",
+    "28d4f5d56c0d08ff97ac44383eeee02e42242f585439d8cdedbeb3d88d4784c6",
+  ],
+  [
+    "zh-cn/continuous-work/schedules-and-triggers.md",
+    "602791239061eb3fa6518ea1992a228ed3d0bae8d83729b77765d65a527386dc",
+  ],
+  [
+    "zh-cn/continuous-work/control-and-recovery.md",
+    "545658128da2078cccd9a3122028c5fcf548145b0790a378f455a1e237a1cfef",
+  ],
+  [
+    "zh-cn/results/files-and-artifacts.md",
+    "e05721222077d1abd6a9fd61aa2609ae5aa50f8b70f70ee8fc6e565ee4d1803b",
+  ],
+  [
+    "zh-cn/results/audit-tools-and-results.md",
+    "818fec28a7b975b7205d4444dedcacf5d8712af8f412389537049282d3c09ac2",
+  ],
+  [
+    "zh-cn/observe/overview.md",
+    "22429ff08f45ae8165f71ad0fe36284fef97df8aa2c1eeb5039bd0a233a23418",
   ],
 ]);
 
@@ -236,7 +620,9 @@ for (const locale of locales) {
     const codeFenceLines = codeFenceLinesFor(source);
 
     if (!expectedPage || !expectedHash) {
-      errors.push(file + ": not listed in the frozen seven-page baseline");
+      errors.push(
+        file + ": not listed in the frozen twenty-five-page baseline",
+      );
     } else {
       if (actualHash !== expectedHash) {
         errors.push(
@@ -246,8 +632,15 @@ for (const locale of locales) {
       if (frontmatter.page_id !== expectedPage.pageId) {
         errors.push(file + ": page_id differs from frozen page map");
       }
-      if (frontmatter.nav_group !== "getting-started") {
-        errors.push(file + ": nav_group must be getting-started");
+      const expectedNavGroup =
+        expectedPage.navGroup ??
+        (expectedPage.batch3
+          ? "team"
+          : expectedPage.batch2
+            ? "agents"
+            : "getting-started");
+      if (frontmatter.nav_group !== expectedNavGroup) {
+        errors.push(file + ": nav_group must be " + expectedNavGroup);
       }
       if (frontmatter.nav_order !== expectedPage.navOrder) {
         errors.push(file + ": nav_order differs from frozen page map");
@@ -393,13 +786,79 @@ for (const [label, pages] of [
         ": Batch 1 must contain 5 pages, 38 section ids, and 12 code fence lines",
     );
   }
+
+  const batch2Pages = [...pages.entries()].filter(
+    ([relative]) => expectedPages.get(relative)?.batch2,
+  );
+  const batch2SectionCount = batch2Pages.reduce(
+    (total, [, page]) => total + page.sectionIds.length,
+    0,
+  );
+  const batch2CodeFenceLines = batch2Pages.reduce(
+    (total, [, page]) => total + page.codeFenceLines,
+    0,
+  );
+  if (
+    batch2Pages.length !== 6 ||
+    batch2SectionCount !== 44 ||
+    batch2CodeFenceLines !== 18
+  ) {
+    errors.push(
+      label +
+        ": Batch 2 must contain 6 pages, 44 section ids, and 18 code fence lines",
+    );
+  }
+
+  const batch3Pages = [...pages.entries()].filter(
+    ([relative]) => expectedPages.get(relative)?.batch3,
+  );
+  const batch3SectionCount = batch3Pages.reduce(
+    (total, [, page]) => total + page.sectionIds.length,
+    0,
+  );
+  const batch3CodeFenceLines = batch3Pages.reduce(
+    (total, [, page]) => total + page.codeFenceLines,
+    0,
+  );
+  if (
+    batch3Pages.length !== 6 ||
+    batch3SectionCount !== 40 ||
+    batch3CodeFenceLines !== 12
+  ) {
+    errors.push(
+      label +
+        ": Batch 3 must contain 6 pages, 40 section ids, and 12 code fence lines",
+    );
+  }
+
+  const batch4Pages = [...pages.entries()].filter(
+    ([relative]) => expectedPages.get(relative)?.batch4,
+  );
+  const batch4SectionCount = batch4Pages.reduce(
+    (total, [, page]) => total + page.sectionIds.length,
+    0,
+  );
+  const batch4CodeFenceLines = batch4Pages.reduce(
+    (total, [, page]) => total + page.codeFenceLines,
+    0,
+  );
+  if (
+    batch4Pages.length !== 6 ||
+    batch4SectionCount !== 41 ||
+    batch4CodeFenceLines !== 18
+  ) {
+    errors.push(
+      label +
+        ": Batch 4 must contain 6 pages, 41 section ids, and 18 code fence lines",
+    );
+  }
 }
 
 if (
   allPaths.size !== expectedPages.size ||
   frozenHashes.size !== expectedPages.size * locales.length
 ) {
-  errors.push("frozen combined baseline must contain 7 paired pages");
+  errors.push("frozen combined baseline must contain 25 paired pages");
 }
 
 if (errors.length > 0) {
@@ -410,5 +869,5 @@ if (errors.length > 0) {
 console.log(
   "Docs content contract OK: " +
     allPaths.size +
-    " paired logical pages, 2 locales; Batch 1 = 5 pages / 38 section ids / 12 code fence lines per locale.",
+    " paired logical pages, 2 locales; Batch 1 = 5 pages / 38 section ids / 12 code fence lines; Batch 2 = 6 pages / 44 section ids / 18 code fence lines; Batch 3 = 6 pages / 40 section ids / 12 code fence lines; Batch 4 = 6 pages / 41 section ids / 18 code fence lines per locale.",
 );
