@@ -57,7 +57,7 @@ The site validates:
 - Batch 5B product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Batch 5C product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Batch 5D product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Retained installation facts: yan5xu/codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+- Installation facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Site bootstrap: codexloom.ai@d2b240fdaf27523d6c13772b79477259391401d2
 
 The authoritative locale files and their SHA-256 values are recorded in

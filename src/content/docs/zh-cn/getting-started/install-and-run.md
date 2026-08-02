@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 2
 doc_type: tutorial
 status: experimental
-verified_against: "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7"
-last_reviewed: "2026-07-31"
+verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
+last_reviewed: "2026-08-02"
 prerequisites:
   - macOS arm64
   - Git
@@ -43,10 +43,9 @@ related_page_ids:
 <a id="current-support"></a>
 ## 当前支持边界
 
-本教程已在 macOS arm64 上以全新 clone 完整验证。
+macOS arm64 已在本机实测；本教程当前基线 0d835e419388e71e49a44e79bfb8511d26072912 尚未重新记录一次全新 clone 的端到端验证。
 
-- Linux 和其他 macOS 架构：代码具备部分可移植性，但目前没有端到端 CI、完整安装说明或正式支持合同；
-- Native Windows 和 WSL：目前没有公开支持合同；
+- 其他 macOS 架构、Linux、WSL 与 Native Windows：目前均未验证，也没有公开支持合同；
 - 安装方式：当前只有源码构建，没有稳定 release、预编译二进制、Homebrew 包或官方安装器；
 - 硬件：当前没有最低或推荐配置。
 
@@ -120,14 +119,14 @@ codex login status
 ```sh
 git clone https://github.com/yan5xu/codexloom.git
 cd codexloom
-git checkout --detach 218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+git checkout --detach 0d835e419388e71e49a44e79bfb8511d26072912
 git rev-parse HEAD
 ```
 
 最后一条命令应输出：
 
 ```text
-218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+0d835e419388e71e49a44e79bfb8511d26072912
 ```
 
 这里使用 detached checkout，是为了让构建结果和本教程的核验基线一致。以后如果改成跟随最新 `main`，请以 `git rev-parse HEAD` 的实际结果为准，不要再假定自己运行的是本页版本。
@@ -203,7 +202,7 @@ curl -fsS http://127.0.0.1:4870/api/version
 
 - `/api/health` 返回 HTTP 200，并包含 `"ok": true`；
 - `/api/version` 中的版本为 `0.1.0-dev`；
-- commit 与 checkout／build 的 `218dc4bf5c95...` 一致；
+- commit 与 checkout／build 的 `0d835e419388...` 一致；
 - `dataDir` 是你预期使用的目录；
 - `pid`、`startedAt`、`os` 和 `arch` 与当前进程和环境一致。
 

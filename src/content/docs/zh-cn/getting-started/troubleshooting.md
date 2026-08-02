@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 3
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7"
-last_reviewed: "2026-07-31"
+verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
+last_reviewed: "2026-08-02"
 previous_page_id: install.build-and-run
 next_page_id: start.what-is-codexloom
 related_page_ids:
@@ -108,7 +108,7 @@ git rev-parse HEAD
 本页核验的 commit 是：
 
 ```text
-218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+0d835e419388e71e49a44e79bfb8511d26072912
 ```
 
 然后重新运行：

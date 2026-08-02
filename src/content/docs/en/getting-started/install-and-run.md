@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 2
 doc_type: tutorial
 status: experimental
-verified_against: "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7"
-last_reviewed: "2026-07-31"
+verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
+last_reviewed: "2026-08-02"
 prerequisites:
   - macOS arm64
   - Git
@@ -43,10 +43,9 @@ When you finish, you will have a locally accessible CodexLoom instance whose ver
 <a id="current-support"></a>
 ## Current support boundary
 
-This tutorial has been fully verified from a clean clone on macOS arm64.
+macOS arm64 has been tested on a local machine; the tutorial's current baseline 0d835e419388e71e49a44e79bfb8511d26072912 does not yet have an end-to-end verification recorded from a fresh clone.
 
-- Linux and other macOS architectures: parts of the code are portable, but there is no end-to-end CI, complete installation guide, or formal support contract yet.
-- Native Windows and WSL: there is currently no public support contract.
+- Other macOS architectures, Linux, WSL, and Native Windows: all remain unverified and have no public support contract.
 - Installation: source build only. There is no stable release, prebuilt binary, Homebrew package, or official installer.
 - Hardware: there is no minimum or recommended hardware specification yet.
 
@@ -120,14 +119,14 @@ Clone the public repository and check out the revision verified for this tutoria
 ```sh
 git clone https://github.com/yan5xu/codexloom.git
 cd codexloom
-git checkout --detach 218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+git checkout --detach 0d835e419388e71e49a44e79bfb8511d26072912
 git rev-parse HEAD
 ```
 
 The final command should output:
 
 ```text
-218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+0d835e419388e71e49a44e79bfb8511d26072912
 ```
 
 This tutorial uses a detached checkout so that the build matches its verified baseline. If you later choose to follow the latest `main`, record the actual result of `git rev-parse HEAD` and do not assume you are still running the version documented here.
@@ -203,7 +202,7 @@ Check that:
 
 - `/api/health` returns HTTP 200 and includes `"ok": true`.
 - `/api/version` reports version `0.1.0-dev`.
-- The commit matches the checked-out and built `218dc4bf5c95...` revision.
+- The commit matches the checked-out and built `0d835e419388...` revision.
 - `dataDir` is the directory you intend to use.
 - `pid`, `startedAt`, `os`, and `arch` match the current process and environment.
 

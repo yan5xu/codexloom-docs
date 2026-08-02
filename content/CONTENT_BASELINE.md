@@ -42,7 +42,7 @@
 - Batch 5D product baseline:
   `codexloom@0d835e419388e71e49a44e79bfb8511d26072912`
 - Installation product baseline:
-  `codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7`
+  `codexloom@0d835e419388e71e49a44e79bfb8511d26072912`
 - Combined scope: 40 logical pages, 80 locale files
 - Locales: `zh-CN` and `en`, paired one-to-one
 - Assets: none
@@ -213,22 +213,21 @@ Artifacts are superseded and must not be mixed into the site.
 These 12 repository files must remain byte-for-byte equal to their Artifact
 hashes.
 
-## Retained installation pages
+## Final installation files
 
-The build-and-run and troubleshooting bodies remain from the installation V1
-freeze. Batch 1 adds only reciprocal `next_page_id` metadata so the combined
-seven-page journey is explicit.
+The build-and-run and installation troubleshooting pages were reverified
+against current public main and reviewed in both languages. Only the files and
+Artifacts below form the final installation baseline.
 
-| Locale | page_id | current integrated SHA-256 |
-| --- | --- | --- |
-| zh-CN | `install.build-and-run` | `6107600eec7d05eb3dcaacfd19726aced813c67b5b640452dd634e668131b6b4` |
-| en | `install.build-and-run` | `ab382e73dcc33f28a431943681e7f86f47d385b00a1b332f849f88ff73018107` |
-| zh-CN | `install.troubleshooting` | `a23afd88045d7074139b3062d3d8a2953e72001a694f6c5008e974f9b762e010` |
-| en | `install.troubleshooting` | `69ddf14fdbb7dbaa746b2c2fe0a9d3ca0ac8ee346ff03ac2d425849b1a7b26a8` |
+| Locale | page_id | target | Artifact | SHA-256 |
+| --- | --- | --- | --- | --- |
+| zh-CN | `install.build-and-run` | `src/content/docs/zh-cn/getting-started/install-and-run.md` | `art_badce8115a7df9e3885ba27f` | `badce8115a7df9e3885ba27f87f6c5d64e5da470ad082039a0dea206f73655c4` |
+| en | `install.build-and-run` | `src/content/docs/en/getting-started/install-and-run.md` | `art_92c10fc494b40448fce05cf7` | `92c10fc494b40448fce05cf70a4155f339e0cfc588f012d7152a299a7b342a95` |
+| zh-CN | `install.troubleshooting` | `src/content/docs/zh-cn/getting-started/troubleshooting.md` | `art_3347057688a2676509168e99` | `3347057688a2676509168e99234256f9250f801b4574b01eff4d6d5e56c7af9e` |
+| en | `install.troubleshooting` | `src/content/docs/en/getting-started/troubleshooting.md` | `art_e2be9c6c056f0b0e065ff924` | `e2be9c6c056f0b0e065ff924ab9b0d7ca5d88e7b085f9abeeaa8a5bb259fe89d` |
 
-These pages still declare the older installation fact baseline. Their product
-facts must be separately reverified before a later content update changes that
-value.
+These four repository files must remain byte-for-byte equal to their Artifact
+hashes.
 
 ## Validation contract
 
@@ -258,9 +257,9 @@ value.
   switching, internal links and anchors, Pagefind locale page counts,
   sitemap URLs, copyable Markdown, and Markdown canonical headers.
 
-Batch 1 through Batch 5D and the two Chinese installation-page wording patches
-have passed the Chinese wording gate. The exact file hashes above form the
-combined non-production review baseline.
+Batch 1 through Batch 5D and the four final installation files have passed the
+Chinese wording and bilingual review gates. The exact file hashes above form
+the combined non-production review baseline.
 
 This baseline authorizes an isolated review candidate only. It does not
 authorize merge, production deployment, DNS, custom-domain, credential, or

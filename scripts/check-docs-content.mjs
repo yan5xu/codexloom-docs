@@ -15,7 +15,7 @@ const currentProductBaseline =
 const externalProductBaseline =
   "codexloom@0d835e419388e71e49a44e79bfb8511d26072912";
 const installationProductBaseline =
-  "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7";
+  "codexloom@0d835e419388e71e49a44e79bfb8511d26072912";
 
 const expectedPages = new Map([
   [
@@ -568,11 +568,11 @@ const frozenHashes = new Map([
   ],
   [
     "en/getting-started/install-and-run.md",
-    "ab382e73dcc33f28a431943681e7f86f47d385b00a1b332f849f88ff73018107",
+    "92c10fc494b40448fce05cf70a4155f339e0cfc588f012d7152a299a7b342a95",
   ],
   [
     "en/getting-started/troubleshooting.md",
-    "69ddf14fdbb7dbaa746b2c2fe0a9d3ca0ac8ee346ff03ac2d425849b1a7b26a8",
+    "e2be9c6c056f0b0e065ff924ab9b0d7ca5d88e7b085f9abeeaa8a5bb259fe89d",
   ],
   [
     "en/getting-started/what-is-codexloom.md",
@@ -728,11 +728,11 @@ const frozenHashes = new Map([
   ],
   [
     "zh-cn/getting-started/install-and-run.md",
-    "6107600eec7d05eb3dcaacfd19726aced813c67b5b640452dd634e668131b6b4",
+    "badce8115a7df9e3885ba27f87f6c5d64e5da470ad082039a0dea206f73655c4",
   ],
   [
     "zh-cn/getting-started/troubleshooting.md",
-    "a23afd88045d7074139b3062d3d8a2953e72001a694f6c5008e974f9b762e010",
+    "3347057688a2676509168e99234256f9250f801b4574b01eff4d6d5e56c7af9e",
   ],
   [
     "zh-cn/getting-started/what-is-codexloom.md",
