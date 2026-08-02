@@ -21,6 +21,7 @@ prerequisites:
   - "Codex CLI (clean run used 0.144.1; the repository does not pin a minimum version)"
   - ChatGPT sign-in
 previous_page_id: docs.index
+next_page_id: install.troubleshooting
 related_page_ids:
   - install.troubleshooting
 ---
@@ -284,4 +285,3 @@ You can consider the V1 installation goal complete when all of these are true:
 - `./bin/loom doctor` confirms that the CLI and running service match.
 
 If any check fails, go to [Troubleshoot installation and startup](/getting-started/troubleshooting/) and start with the layer where the failure occurred.
-

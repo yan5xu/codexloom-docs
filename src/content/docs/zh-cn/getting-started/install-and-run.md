@@ -21,6 +21,7 @@ prerequisites:
   - "Codex CLI（clean-run 使用 0.144.1；仓库未固定最低版本）"
   - ChatGPT 登录
 previous_page_id: docs.index
+next_page_id: install.troubleshooting
 related_page_ids:
   - install.troubleshooting
 ---

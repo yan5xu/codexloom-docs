@@ -56,6 +56,18 @@ export default defineConfig({
             {
               slug: "getting-started/troubleshooting",
             },
+            {
+              slug: "getting-started/what-is-codexloom",
+            },
+            {
+              slug: "getting-started/create-first-agent",
+            },
+            {
+              slug: "getting-started/first-real-work",
+            },
+            {
+              slug: "getting-started/continue-and-review",
+            },
           ],
         },
       ],

@@ -4,67 +4,88 @@ locale: en
 logical_path: /
 title: CodexLoom Documentation
 nav_title: Docs home
-description: Build CodexLoom from source, start it, and verify that the local instance is running correctly.
+description: Install and run CodexLoom, create your first long-lived Agent, validate continuous ownership with real work, and then grow into a governable Agent Team.
 nav_group: getting-started
 nav_order: 1
 doc_type: concept
 status: experimental
-verified_against: "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7"
-last_reviewed: "2026-07-31"
+verified_against: "codexloom@7aeed3a7184aeb62234162a5a997b796348b999f"
+last_reviewed: "2026-08-02"
 next_page_id: install.build-and-run
 related_page_ids:
   - install.troubleshooting
+  - start.what-is-codexloom
+  - start.create-first-agent
 ---
 
 <a id="welcome"></a>
-## Get CodexLoom running first
+## From a running instance to your first useful long-lived Agent
 
-The first version of these docs has one goal: help you build and start CodexLoom from public source on your computer, then verify with clear evidence that you are running the expected version.
+CodexLoom helps you gradually organize separate pieces of Codex work into an Agent Team made of long-lived Agents that an Owner can continuously govern.
 
-[Install and start CodexLoom](/getting-started/install-and-run/)
+If you are not running CodexLoom yet, build it from the public source and verify the local instance first. If it is already running, choose one real recurring responsibility, create your first long-lived Agent, and use two or three rounds of work to decide whether continuity creates real value.
 
-<a id="install-codex-first"></a>
-## Install and sign in to Codex first
+<a id="choose-your-path"></a>
+## Choose your starting point
 
-CodexLoom does not include or replace Codex. Before installing CodexLoom, install the Codex CLI and sign in with your ChatGPT identity:
+### You have not installed CodexLoom
+
+1. [Build and run CodexLoom from source](/getting-started/install-and-run/)
+2. If you cannot complete the path, open [Installation and startup troubleshooting](/getting-started/troubleshooting/)
+
+### CodexLoom is already running
+
+1. [Understand what problem CodexLoom solves](/getting-started/what-is-codexloom/)
+2. [Create your first long-lived Agent](/getting-started/create-first-agent/)
+3. [Give the Agent its first real job](/getting-started/first-real-work/)
+4. [Return to the same Agent and run your first review](/getting-started/continue-and-review/)
+
+Do not design the complete Team first. Start by proving one narrow, reviewable long-term responsibility through real work.
+
+<a id="codex-prerequisite"></a>
+## Codex is a hard prerequisite
+
+CodexLoom does not include or replace Codex. Before installing CodexLoom, install the Codex CLI and complete a supported authentication flow.
+
+The current installation guide asks you to verify:
 
 ```sh
-npm i -g @openai/codex
 codex --version
-codex login
 codex login status
 ```
 
-The final command must show that you are signed in. The V1 path does not require an OpenAI API key.
+Use the current [build and run guide](/getting-started/install-and-run/) as the source for the verified Codex installation method, authentication path, and version boundary.
 
-<a id="current-scope"></a>
-## What these docs currently cover
+<a id="how-to-read"></a>
+## How this documentation labels information
 
-- Build CodexLoom from public source.
-- Start the Hub and WebUI.
-- Check health, the running version, and the data directory.
-- Stop and restart it normally.
-- Troubleshoot common installation and startup problems.
+To avoid presenting advice as product capability, the documentation distinguishes:
 
-If the main tutorial does not complete successfully, go to [Troubleshoot installation and startup](/getting-started/troubleshooting/).
+- **Current product facts**: tied to an exact public version and supported by code, APIs, tests, or runtime evidence;
+- **Owner-facing methods**: confirmed methods for defining long-term ownership, establishing relationships, and reviewing an Agent Team;
+- **Recommendations**: safer starting points in common cases, not rules for every business;
+- **Business choices**: decisions that still require an Owner who understands the actual business;
+- **Current limitations**: capabilities that are unsupported, lack a public contract, or cannot be inferred from available evidence.
 
-<a id="before-you-start"></a>
-## Current release status
+Each page records its fact baseline and review date. A completed page, a zero exit code, a completed Turn, or a provider receipt does not automatically prove that a business result is correct.
 
-CodexLoom is currently at `0.1.0-dev`. There is no stable release, prebuilt binary, or official installer yet, so the V1 docs use a source build.
+<a id="current-product-boundary"></a>
+## Current product and safety boundaries
 
-End-to-end development testing currently covers macOS on arm64. Linux and other macOS architectures do not yet have a formal support commitment. Native Windows and WSL do not have a public support contract either.
+CodexLoom is still in development. Installation, platform support, runtime defaults, and known limitations may change with the public version. Check each page's `verified_against` value and current limitations.
 
-Original CodexLoom source is available under the [Elastic License 2.0](https://github.com/yan5xu/codexloom/blob/main/LICENSE). It is source-available software, not open source under the OSI definition. Third-party components remain subject to their own licenses.
+Creating a Profile, Organization, Collaboration, or Conversation Membership does not automatically grant file, credential, production, publishing, or external-commitment authority. When work needs a Human fact, choice, Review, or authorization, the Agent should stop explicitly and bring the Owner back into the process.
 
-<a id="not-yet-covered"></a>
-## What comes later
+<a id="license"></a>
+## License
 
-Guides for creating your first long-running Agent, Profiles, Agent Teams, Topics, Overview, and External are not covered in V1 of these docs. Once the installation docs are stable, we will add one small task-complete section at a time based on real user questions instead of publishing a large documentation library all at once.
+Original CodexLoom source code is available under the [Elastic License 2.0](https://github.com/yan5xu/codexloom/blob/main/LICENSE). It is source-available software, not open source as defined by the OSI. Third-party components remain subject to their own licenses.
 
-<a id="community-and-source"></a>
+This summary does not replace the legal text in the repository's `LICENSE` and `NOTICE` files.
+
+<a id="source-and-feedback"></a>
 ## Source and feedback
 
-- [CodexLoom public repository](https://github.com/yan5xu/codexloom)
-- [Report an issue](https://github.com/yan5xu/codexloom/issues)
+- [Public CodexLoom repository](https://github.com/yan5xu/codexloom)
+- [Report a product issue](https://github.com/yan5xu/codexloom/issues)
 - [CodexLoom website](https://codexloom.ai/)

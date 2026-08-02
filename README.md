@@ -1,13 +1,17 @@
 # CodexLoom Docs
 
-This isolated branch contains the technical foundation and frozen installation
-content for docs.codexloom.ai.
+This repository contains the technical foundation and frozen bilingual content
+for docs.codexloom.ai.
 
-The current V1 scope is intentionally small:
+The current review candidate contains:
 
 - docs home;
 - build and run CodexLoom from source;
-- installation and startup troubleshooting.
+- installation and startup troubleshooting;
+- what problem CodexLoom solves;
+- creating a first long-lived Agent;
+- giving that Agent its first real job;
+- returning to the same Agent for a first continuity review.
 
 The site validates:
 
@@ -15,14 +19,16 @@ The site validates:
 - localized navigation and built-in Pagefind search;
 - a typed content contract for page identity and product baselines;
 - static output suitable for Cloudflare Workers Static Assets;
-- a preview Worker with no production custom-domain routes.
+- copyable whole-page Markdown with HTML canonicals;
+- Cloudflare Worker routing and response-policy checks.
 
 ## Baselines
 
-- Product facts: yan5xu/codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+- Batch 1 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
+- Retained installation facts: yan5xu/codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
 - Site bootstrap: codexloom.ai@d2b240fdaf27523d6c13772b79477259391401d2
 
-The six authoritative locale files and their SHA-256 values are recorded in
+The authoritative locale files and their SHA-256 values are recorded in
 [`content/CONTENT_BASELINE.md`](content/CONTENT_BASELINE.md). Content checks fail
 if a page differs from that frozen baseline or if the English and Chinese page
 contracts diverge.
@@ -36,4 +42,6 @@ pnpm preview
 pnpm preview:worker
 ```
 
-Production deployment, docs.codexloom.ai DNS, and custom-domain routing remain separately authorized actions.
+Merge and production deployment remain separately authorized actions. The
+existing docs.codexloom.ai DNS and custom-domain route are production state and
+are not changed by this review branch.

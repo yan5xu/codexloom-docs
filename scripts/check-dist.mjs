@@ -30,6 +30,31 @@ function logicalPathFor(relative) {
 
 const pairedRoutes = (await walk(docsRoot)).map(logicalPathFor);
 
+async function assertInternalLinks(html, file) {
+  const localeRoutes = [
+    ...html.matchAll(/href="(\/(?:en|zh-cn)\/[^"#?]*)/g),
+  ].map((match) => match[1]);
+
+  for (const route of localeRoutes) {
+    assert.ok(
+      route.endsWith("/"),
+      `${file}: internal route lacks trailing slash`,
+    );
+    await access(resolve(root, "dist", route.slice(1), "index.html"));
+  }
+
+  const fragments = [...html.matchAll(/href="#([a-zA-Z0-9_-]+)"/g)].map(
+    (match) => match[1],
+  );
+  for (const fragment of fragments) {
+    assert.match(
+      html,
+      new RegExp(`id="${fragment}"`),
+      `${file}: missing same-page anchor #${fragment}`,
+    );
+  }
+}
+
 for (const logicalPath of pairedRoutes) {
   const suffix =
     logicalPath === "/" ? "index.html" : logicalPath.slice(1) + "index.html";
@@ -48,6 +73,10 @@ for (const logicalPath of pairedRoutes) {
   assert.match(zh, new RegExp('hreflang="en" href="' + enUrl + '"'));
   assert.match(en, new RegExp('value="/zh-cn' + logicalPath + '"'));
   assert.match(zh, new RegExp('value="/en' + logicalPath + '"'));
+  await assertInternalLinks(en, enPath);
+  await assertInternalLinks(zh, zhPath);
+  assert.doesNotMatch(en, /href="\/getting-started\//);
+  assert.doesNotMatch(zh, /href="\/getting-started\//);
 
   const sourceRelative =
     logicalPath === "/" ? "index.md" : logicalPath.slice(1, -1) + ".md";
@@ -105,7 +134,37 @@ assert.match(
 );
 
 await access(resolve(root, "dist/pagefind/pagefind.js"));
-await access(resolve(root, "dist/sitemap-index.xml"));
+const pagefindEntry = JSON.parse(
+  await readFile(resolve(root, "dist/pagefind/pagefind-entry.json"), "utf8"),
+);
+assert.equal(pagefindEntry.languages.en.page_count, pairedRoutes.length);
+assert.equal(pagefindEntry.languages["zh-cn"].page_count, pairedRoutes.length);
+const sitemapIndex = await readFile(
+  resolve(root, "dist/sitemap-index.xml"),
+  "utf8",
+);
+const sitemap = await readFile(resolve(root, "dist/sitemap-0.xml"), "utf8");
+assert.match(sitemapIndex, /https:\/\/docs\.codexloom\.ai\/sitemap-0\.xml/);
+assert.equal(
+  [...sitemap.matchAll(/<loc>/g)].length,
+  pairedRoutes.length * 2,
+  "sitemap must contain exactly one loc per locale route",
+);
+assert.doesNotMatch(sitemap, /\/_markdown\//);
+for (const logicalPath of pairedRoutes) {
+  assert.match(
+    sitemap,
+    new RegExp(
+      `<loc>https://docs\\.codexloom\\.ai/en${logicalPath.replaceAll("/", "\\/")}<\\/loc>`,
+    ),
+  );
+  assert.match(
+    sitemap,
+    new RegExp(
+      `<loc>https://docs\\.codexloom\\.ai/zh-cn${logicalPath.replaceAll("/", "\\/")}<\\/loc>`,
+    ),
+  );
+}
 
 console.log(
   "Built docs contract OK: " +

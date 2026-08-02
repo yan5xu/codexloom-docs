@@ -73,6 +73,38 @@ const markdownCases = [
     "/_markdown/zh-cn/getting-started/troubleshooting.md",
     "https://docs.codexloom.ai/zh-cn/getting-started/troubleshooting/",
   ],
+  [
+    "/_markdown/en/getting-started/what-is-codexloom.md",
+    "https://docs.codexloom.ai/en/getting-started/what-is-codexloom/",
+  ],
+  [
+    "/_markdown/zh-cn/getting-started/what-is-codexloom.md",
+    "https://docs.codexloom.ai/zh-cn/getting-started/what-is-codexloom/",
+  ],
+  [
+    "/_markdown/en/getting-started/create-first-agent.md",
+    "https://docs.codexloom.ai/en/getting-started/create-first-agent/",
+  ],
+  [
+    "/_markdown/zh-cn/getting-started/create-first-agent.md",
+    "https://docs.codexloom.ai/zh-cn/getting-started/create-first-agent/",
+  ],
+  [
+    "/_markdown/en/getting-started/first-real-work.md",
+    "https://docs.codexloom.ai/en/getting-started/first-real-work/",
+  ],
+  [
+    "/_markdown/zh-cn/getting-started/first-real-work.md",
+    "https://docs.codexloom.ai/zh-cn/getting-started/first-real-work/",
+  ],
+  [
+    "/_markdown/en/getting-started/continue-and-review.md",
+    "https://docs.codexloom.ai/en/getting-started/continue-and-review/",
+  ],
+  [
+    "/_markdown/zh-cn/getting-started/continue-and-review.md",
+    "https://docs.codexloom.ai/zh-cn/getting-started/continue-and-review/",
+  ],
 ];
 
 for (const [path, canonical] of markdownCases) {
