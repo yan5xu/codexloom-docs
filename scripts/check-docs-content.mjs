@@ -503,6 +503,62 @@ const expectedPages = new Map([
       batch5c: true,
     },
   ],
+  [
+    "reference/glossary.md",
+    {
+      pageId: "reference.glossary",
+      navGroup: "reference",
+      navOrder: 37,
+      sectionCount: 7,
+      codeFenceLines: 0,
+      verifiedAgainst: externalProductBaseline,
+      previous: "troubleshooting.external",
+      next: "reference.cli",
+      batch5d: true,
+    },
+  ],
+  [
+    "reference/cli.md",
+    {
+      pageId: "reference.cli",
+      navGroup: "reference",
+      navOrder: 38,
+      sectionCount: 11,
+      codeFenceLines: 28,
+      verifiedAgainst: externalProductBaseline,
+      previous: "reference.glossary",
+      next: "reference.current-limitations",
+      batch5d: true,
+    },
+  ],
+  [
+    "reference/current-limitations.md",
+    {
+      pageId: "reference.current-limitations",
+      navGroup: "reference",
+      navOrder: 39,
+      sectionCount: 10,
+      codeFenceLines: 0,
+      verifiedAgainst: externalProductBaseline,
+      previous: "reference.cli",
+      next: "reference.faq",
+      batch5d: true,
+    },
+  ],
+  [
+    "reference/faq.md",
+    {
+      pageId: "reference.faq",
+      navGroup: "reference",
+      navOrder: 40,
+      sectionCount: 15,
+      codeFenceLines: 6,
+      verifiedAgainst: externalProductBaseline,
+      previous: "reference.current-limitations",
+      next: null,
+      batch5d: true,
+    },
+  ],
 ]);
 
 const frozenHashes = new Map([
@@ -651,6 +707,22 @@ const frozenHashes = new Map([
     "880151010c7f358a06f89109ae46582bee9fc1c47f6523f2689c940de8a89cef",
   ],
   [
+    "en/reference/glossary.md",
+    "d276c0bf00d1685ca720efa26e9b830aef26b811db82886e612e88d98b782542",
+  ],
+  [
+    "en/reference/cli.md",
+    "acf4f5de5f628b80d6c14c82a5802d25125d6da6f25df9f142099f163cd45146",
+  ],
+  [
+    "en/reference/current-limitations.md",
+    "dc43080ed7335478281edefe11bd15b6d597565dd7e3b2e0eb5d9013c6bc28a3",
+  ],
+  [
+    "en/reference/faq.md",
+    "4884e25983693a2af2bba6a088d0199d529879826c550309a35432fa0d0727b3",
+  ],
+  [
     "zh-cn/index.md",
     "c40b2cf3ab8408941750486946176e64b4e4346b1c48d8883a389de6b45fba34",
   ],
@@ -794,6 +866,22 @@ const frozenHashes = new Map([
     "zh-cn/troubleshooting/external.md",
     "49172466750cfaa37ee4838890371d104fea433e69a792b02e8ebb49231a65ed",
   ],
+  [
+    "zh-cn/reference/glossary.md",
+    "5a3c6ffb1e3c5b8e10d9f7d14137bc740a40171c3b0e54f5e1d642ef619dd779",
+  ],
+  [
+    "zh-cn/reference/cli.md",
+    "40b356d73051e2ea926891e3bf3e56244263d7957c590c906d88ca28ca2babdf",
+  ],
+  [
+    "zh-cn/reference/current-limitations.md",
+    "29cc71cc0275a77e71b086dcd7be91d87c28e1a0fa656dc035c86ba2d9136953",
+  ],
+  [
+    "zh-cn/reference/faq.md",
+    "7c24129b38ff5f39ee56a959f03a356709101cb167bea64c718e6c5618f44298",
+  ],
 ]);
 
 async function walk(directory, prefix = "") {
@@ -864,7 +952,7 @@ for (const locale of locales) {
     const codeFenceLines = codeFenceLinesFor(source);
 
     if (!expectedPage || !expectedHash) {
-      errors.push(file + ": not listed in the frozen thirty-six-page baseline");
+      errors.push(file + ": not listed in the frozen forty-page baseline");
     } else {
       if (actualHash !== expectedHash) {
         errors.push(
@@ -1160,13 +1248,35 @@ for (const [label, pages] of [
         ": Batch 5C must contain 3 pages, 25 section ids, and 22 code fence lines",
     );
   }
+
+  const batch5dPages = [...pages.entries()].filter(
+    ([relative]) => expectedPages.get(relative)?.batch5d,
+  );
+  const batch5dSectionCount = batch5dPages.reduce(
+    (total, [, page]) => total + page.sectionIds.length,
+    0,
+  );
+  const batch5dCodeFenceLines = batch5dPages.reduce(
+    (total, [, page]) => total + page.codeFenceLines,
+    0,
+  );
+  if (
+    batch5dPages.length !== 4 ||
+    batch5dSectionCount !== 43 ||
+    batch5dCodeFenceLines !== 34
+  ) {
+    errors.push(
+      label +
+        ": Batch 5D must contain 4 pages, 43 section ids, and 34 code fence lines",
+    );
+  }
 }
 
 if (
   allPaths.size !== expectedPages.size ||
   frozenHashes.size !== expectedPages.size * locales.length
 ) {
-  errors.push("frozen combined baseline must contain 36 paired pages");
+  errors.push("frozen combined baseline must contain 40 paired pages");
 }
 
 if (errors.length > 0) {
@@ -1177,5 +1287,5 @@ if (errors.length > 0) {
 console.log(
   "Docs content contract OK: " +
     allPaths.size +
-    " paired logical pages, 2 locales; Batch 1 = 5 pages / 38 section ids / 12 code fence lines; Batch 2 = 6 pages / 44 section ids / 18 code fence lines; Batch 3 = 6 pages / 40 section ids / 12 code fence lines; Batch 4 = 6 pages / 41 section ids / 18 code fence lines; Batch 5A = 5 pages / 38 section ids / 24 code fence lines; Batch 5B = 3 pages / 21 section ids / 18 code fence lines; Batch 5C = 3 pages / 25 section ids / 22 code fence lines per locale.",
+    " paired logical pages, 2 locales; Batch 1 = 5 pages / 38 section ids / 12 code fence lines; Batch 2 = 6 pages / 44 section ids / 18 code fence lines; Batch 3 = 6 pages / 40 section ids / 12 code fence lines; Batch 4 = 6 pages / 41 section ids / 18 code fence lines; Batch 5A = 5 pages / 38 section ids / 24 code fence lines; Batch 5B = 3 pages / 21 section ids / 18 code fence lines; Batch 5C = 3 pages / 25 section ids / 22 code fence lines; Batch 5D = 4 pages / 43 section ids / 34 code fence lines per locale.",
 );

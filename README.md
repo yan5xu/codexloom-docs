@@ -34,7 +34,9 @@ The current review candidate contains:
 - backing up and rehearsing recovery across Loom and Codex data boundaries;
 - updating from source with a canary and graceful restart while keeping platform claims precise;
 - locating failures by layer before changing state;
-- troubleshooting Agent/Runtime and External delivery paths with safe evidence.
+- troubleshooting Agent/Runtime and External delivery paths with safe evidence;
+- using a bilingual glossary and CLI quick reference;
+- reviewing current limitations and frequently asked questions.
 
 The site validates:
 
@@ -54,6 +56,7 @@ The site validates:
 - Batch 5A product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Batch 5B product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Batch 5C product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
+- Batch 5D product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Retained installation facts: yan5xu/codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
 - Site bootstrap: codexloom.ai@d2b240fdaf27523d6c13772b79477259391401d2
 

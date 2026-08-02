@@ -221,6 +221,26 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: "Reference",
+          translations: {
+            "zh-cn": "参考",
+          },
+          items: [
+            {
+              slug: "reference/glossary",
+            },
+            {
+              slug: "reference/cli",
+            },
+            {
+              slug: "reference/current-limitations",
+            },
+            {
+              slug: "reference/faq",
+            },
+          ],
+        },
       ],
       customCss: ["./src/styles/docs.css"],
       components: {

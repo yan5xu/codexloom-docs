@@ -26,6 +26,7 @@ export const collections = {
           "troubleshooting",
           "security",
           "operations",
+          "faq",
         ]),
         status: z.enum(["fixture", "stable", "experimental", "deprecated"]),
         verified_against: z.string().min(1),

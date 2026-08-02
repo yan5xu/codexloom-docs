@@ -337,6 +337,38 @@ const markdownCases = [
     "/_markdown/zh-cn/troubleshooting/external.md",
     "https://docs.codexloom.ai/zh-cn/troubleshooting/external/",
   ],
+  [
+    "/_markdown/en/reference/glossary.md",
+    "https://docs.codexloom.ai/en/reference/glossary/",
+  ],
+  [
+    "/_markdown/zh-cn/reference/glossary.md",
+    "https://docs.codexloom.ai/zh-cn/reference/glossary/",
+  ],
+  [
+    "/_markdown/en/reference/cli.md",
+    "https://docs.codexloom.ai/en/reference/cli/",
+  ],
+  [
+    "/_markdown/zh-cn/reference/cli.md",
+    "https://docs.codexloom.ai/zh-cn/reference/cli/",
+  ],
+  [
+    "/_markdown/en/reference/current-limitations.md",
+    "https://docs.codexloom.ai/en/reference/current-limitations/",
+  ],
+  [
+    "/_markdown/zh-cn/reference/current-limitations.md",
+    "https://docs.codexloom.ai/zh-cn/reference/current-limitations/",
+  ],
+  [
+    "/_markdown/en/reference/faq.md",
+    "https://docs.codexloom.ai/en/reference/faq/",
+  ],
+  [
+    "/_markdown/zh-cn/reference/faq.md",
+    "https://docs.codexloom.ai/zh-cn/reference/faq/",
+  ],
 ];
 
 for (const [path, canonical] of markdownCases) {

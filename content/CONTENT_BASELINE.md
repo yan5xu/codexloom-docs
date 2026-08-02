@@ -36,9 +36,14 @@
   `fe8f3c09b7cd141eeee0ad6dfe0da3a26e59137548be8093bbec37783291f71c`
 - Batch 5C product baseline:
   `codexloom@0d835e419388e71e49a44e79bfb8511d26072912`
+- Batch 5D manifest: `art_8f54e6b3d8adaa7f0c92e988`
+- Manifest SHA-256:
+  `8f54e6b3d8adaa7f0c92e98856d5fa9c6c41169aa8e1c89aaa0bf570d0ff5711`
+- Batch 5D product baseline:
+  `codexloom@0d835e419388e71e49a44e79bfb8511d26072912`
 - Installation product baseline:
   `codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7`
-- Combined scope: 36 logical pages, 72 locale files
+- Combined scope: 40 logical pages, 80 locale files
 - Locales: `zh-CN` and `en`, paired one-to-one
 - Assets: none
 
@@ -78,6 +83,25 @@ Artifacts are superseded and must not be mixed into the site.
 | en | `operations.update-and-platform` | `src/content/docs/en/operations/update-and-platform.md` | `art_fed5d0a928c3cd3d82c5b424` | `fed5d0a928c3cd3d82c5b4249ff02fa88047f745c5b6fcc12e04e8f04d41f4d9` |
 
 These 6 repository files must remain byte-for-byte equal to their Artifact
+hashes.
+
+## Batch 5D authoritative files
+
+Only the files and Artifacts below belong to Batch 5D. Earlier candidate
+Artifacts are superseded and must not be mixed into the site.
+
+| Locale | page_id | target | Artifact | SHA-256 |
+| --- | --- | --- | --- | --- |
+| zh-CN | `reference.glossary` | `src/content/docs/zh-cn/reference/glossary.md` | `art_5a3c6ffb1e3c5b8e10d9f7d1` | `5a3c6ffb1e3c5b8e10d9f7d14137bc740a40171c3b0e54f5e1d642ef619dd779` |
+| en | `reference.glossary` | `src/content/docs/en/reference/glossary.md` | `art_d276c0bf00d1685ca720efa2` | `d276c0bf00d1685ca720efa26e9b830aef26b811db82886e612e88d98b782542` |
+| zh-CN | `reference.cli` | `src/content/docs/zh-cn/reference/cli.md` | `art_40b356d73051e2ea926891e3` | `40b356d73051e2ea926891e3bf3e56244263d7957c590c906d88ca28ca2babdf` |
+| en | `reference.cli` | `src/content/docs/en/reference/cli.md` | `art_acf4f5de5f628b80d6c14c82` | `acf4f5de5f628b80d6c14c82a5802d25125d6da6f25df9f142099f163cd45146` |
+| zh-CN | `reference.current-limitations` | `src/content/docs/zh-cn/reference/current-limitations.md` | `art_29cc71cc0275a77e71b086dc` | `29cc71cc0275a77e71b086dcd7be91d87c28e1a0fa656dc035c86ba2d9136953` |
+| en | `reference.current-limitations` | `src/content/docs/en/reference/current-limitations.md` | `art_dc43080ed7335478281edefe` | `dc43080ed7335478281edefe11bd15b6d597565dd7e3b2e0eb5d9013c6bc28a3` |
+| zh-CN | `reference.faq` | `src/content/docs/zh-cn/reference/faq.md` | `art_7c24129b38ff5f39ee56a959` | `7c24129b38ff5f39ee56a959f03a356709101cb167bea64c718e6c5618f44298` |
+| en | `reference.faq` | `src/content/docs/en/reference/faq.md` | `art_4884e25983693a2af2bba6a0` | `4884e25983693a2af2bba6a088d0199d529879826c550309a35432fa0d0727b3` |
+
+These 8 repository files must remain byte-for-byte equal to their Artifact
 hashes.
 
 ## Batch 5C authoritative files
@@ -208,7 +232,7 @@ value.
 
 ## Validation contract
 
-- Exactly 36 logical pages and 72 locale files are allowed.
+- Exactly 40 logical pages and 80 locale files are allowed.
 - Every locale pair must share page identity, logical path, navigation order,
   document type, status, product baseline, page relationships, section IDs,
   and code-fence count.
@@ -227,12 +251,14 @@ value.
   locale.
 - Batch 5C is exactly 3 pages, 25 section IDs, and 22 code-fence lines per
   locale.
+- Batch 5D is exactly 4 pages, 43 section IDs, and 34 code-fence lines per
+  locale.
 - Source bodies contain no H1 or private/temporary Artifact references.
 - Static output validates reciprocal locale routes, same-page locale
   switching, internal links and anchors, Pagefind locale page counts,
   sitemap URLs, copyable Markdown, and Markdown canonical headers.
 
-Batch 1 through Batch 5C and the two Chinese installation-page wording patches
+Batch 1 through Batch 5D and the two Chinese installation-page wording patches
 have passed the Chinese wording gate. The exact file hashes above form the
 combined non-production review baseline.
 
