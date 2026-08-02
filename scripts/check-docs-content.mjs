@@ -11,7 +11,7 @@ const locales = [
 ];
 const errors = [];
 const currentProductBaseline =
-  "codexloom@7aeed3a7184aeb62234162a5a997b796348b999f";
+  "codexloom@0d835e419388e71e49a44e79bfb8511d26072912";
 const externalProductBaseline =
   "codexloom@0d835e419388e71e49a44e79bfb8511d26072912";
 const installationProductBaseline =
@@ -564,7 +564,7 @@ const expectedPages = new Map([
 const frozenHashes = new Map([
   [
     "en/index.md",
-    "1c5eaf880e805f6d146ca5fe5b3b258c0ce6514821ed0c3ddd40998a2487fb22",
+    "906336f2a0a3db17809afcce5b741a1522dbb238b895c318fc6e53afe2aee1df",
   ],
   [
     "en/getting-started/install-and-run.md",
@@ -576,91 +576,91 @@ const frozenHashes = new Map([
   ],
   [
     "en/getting-started/what-is-codexloom.md",
-    "95662f10961d8e59c192d1b82dedec713cd90ef41d975b194d139874e22d8b8e",
+    "415f69b0a81717ecf2d928fc0a46feb8a98f5fb39314602113da75d70a193619",
   ],
   [
     "en/getting-started/create-first-agent.md",
-    "9b519ec30c815972a6c0ef02ac56436b6e4a6ed7ac34df8df2ac2ef4465b61e1",
+    "4da5761f86cdd75aa43d9f5e6103eb6f151fadb94667c6862795b28ce93c7ecf",
   ],
   [
     "en/getting-started/first-real-work.md",
-    "c55bc54efc3a80b4bd9cf5c605b8c81e5952a38cf28a33e2056912b1e567225e",
+    "a6e62e8c2f809f3388e7fdcb322c8292e7deabff5e53b2108d9df2cecd76ae02",
   ],
   [
     "en/getting-started/continue-and-review.md",
-    "2ad8b67f3d317515c1609460b99552c240038ed66493baa9b3ec5b2ae2a0f842",
+    "0224175eb124ffc15fff069fac568eb38e606aabcce9208905fdbfb5faee5bb3",
   ],
   [
     "en/agents/long-lived-agent.md",
-    "02f163708820111f7189f152dee76f247695ed7c6aeaeb92d1d25bf5b840b885",
+    "c66e29548feb2dfb9fa606693befd7f4933bc8cdf33d2985a905581d11072d10",
   ],
   [
     "en/agents/profile.md",
-    "90344db0c0526b3029d44fbf166f7f9f41e670274243b84874e4fd407be24110",
+    "371e4c46a6070b702a7ac0da458c8e2893058f181606a5b07ca1ace9446e8d60",
   ],
   [
     "en/agents/workspace-and-runtime.md",
-    "6300652007d770dcd8544b1310e3cad06059506674747cf9d5c9515ef4981ad1",
+    "c115b281764411fd7c631d172efba81479055db7538822df53d8c69c9c6c2eea",
   ],
   [
     "en/agents/thread-and-context.md",
-    "41acc1e8875fac51272cfcbff5c05a88ffe68eae7058b27db1206544c778a3c6",
+    "9d2a86bea09cd81ea493bf12f9807aeada7bec1a5da0748680f71cf65772a813",
   ],
   [
     "en/agents/durable-knowledge.md",
-    "78283a76f4719e98601911b1a2aaccb1789e4a62b99c608147b14e5b7d8cda02",
+    "f456c4ef17761c2a39b20b37457335a4ada2861e4c6c2881a5e01901b5476718",
   ],
   [
     "en/agents/model-and-provider.md",
-    "3a253bc53e9bb6d57508859abba2833120d68c4a683cf0e3e6e3a306c66ac375",
+    "29f4b0b543238860a653f9aca7a1891683c1e8266f833ad8aca508a7e3f57172",
   ],
   [
     "en/team/add-a-second-agent.md",
-    "16e3d1d1a913b93ccfe2def2e49dd221c321931b4ee9661ef5ec049d4c633459",
+    "eaaf9999159ccfb068629ac3b88111b47e9d5ff7e1a021d7bf59a8a3e88e9368",
   ],
   [
     "en/team/organization-and-collaboration.md",
-    "6f3a52ce77d9f338179280596f3864efea24a398e920f4fbeec83a9f1455b803",
+    "cd572a2e3c146db7730dcfcaee58ce0b05f0c27834c4b57b41aaab55ccaa9a8f",
   ],
   [
     "en/team/first-collaboration.md",
-    "bd0b57bce71827e3407e1a3f0f3fd59f23e5847aa914996c71725b9399f88637",
+    "e8a46bd9d40e09e1e525f242b5b1185f1039095a0a79797c940bdd7780d51a90",
   ],
   [
     "en/team/messages-and-topics.md",
-    "3cec24408709b314cb94533967683ed856d02f6159dce7cb0c4a5ee3a9def435",
+    "4e0cd64115216c4a640f09c5933750f77cfd2edf620cb7f39e65e21e0e80e33b",
   ],
   [
     "en/team/needs-you.md",
-    "575ce38a4ee6770a2e5de042fed5513efcc26a09b83e2c9fb5d1cd81af8c26ac",
+    "93b8a34251fe75066701c6b653ab316f8c4a75f482af7403c7c7952294fca6a5",
   ],
   [
     "en/team/owner-role.md",
-    "30e61170b153cbefa4403707672f39c984ce8586d254d8908425e0363f3e1504",
+    "8a37a7af7dc114873a0ab08f507f5e70f1d7e7ed123354f1ff18be12168f31b0",
   ],
   [
     "en/continuous-work/goals.md",
-    "dd8b507516e9c3c160780ba3933477a7e4da81b9ee0a9b6e3c5554c69743ac75",
+    "79773d258c9940978eba299af8d566c593fd905ba501c29f1aec34ee485a9382",
   ],
   [
     "en/continuous-work/schedules-and-triggers.md",
-    "173aa70e9fb287d9991d9a614d4c8b6b508efc15146b14baf1f9c54aadf9a735",
+    "5b5b6f96b66de9e5b1af17a390789a013d63afdacafe415af4b64d468eab9795",
   ],
   [
     "en/continuous-work/control-and-recovery.md",
-    "898bb5d0f0f18c908ec9a28c6e0c209099f2e338444173fe3193a0a72553e784",
+    "6c3d883857b435416edf431f0ea24990693eeb37191543bfd2b7c04f3afcd0ff",
   ],
   [
     "en/results/files-and-artifacts.md",
-    "f6c5fe4e3aec6042f44a95f85df5d66e4a3ae090d36b9f2b4c8456cad3fb3355",
+    "b3e331eb85be93c070e7f737c9e68fd83ad035509b024460a40040c8717408ce",
   ],
   [
     "en/results/audit-tools-and-results.md",
-    "9725e5cf87c6ca91b0a017f75dde6aaa1f91cdd9d74820ed9fb1ee034bfb0326",
+    "934c4c0d0d1c1ede40ba53ae224a832778008abcddf7677decc257237354479c",
   ],
   [
     "en/observe/overview.md",
-    "a003967e2a1a954b61656a48fdb5bdad702c2b4b3e57a17f2f0d1b1c13283328",
+    "c4f30dcff549df9731ee16be73e52bfbccfc84a85c7a3113a9edc6cc889fff40",
   ],
   [
     "en/external/when-to-integrate.md",
@@ -724,7 +724,7 @@ const frozenHashes = new Map([
   ],
   [
     "zh-cn/index.md",
-    "c40b2cf3ab8408941750486946176e64b4e4346b1c48d8883a389de6b45fba34",
+    "eec0411e0e4bed336c0e39397281fb2c983db6468aee47e47a9d0626c8a74d28",
   ],
   [
     "zh-cn/getting-started/install-and-run.md",
@@ -736,91 +736,91 @@ const frozenHashes = new Map([
   ],
   [
     "zh-cn/getting-started/what-is-codexloom.md",
-    "7653be85a53f31228def5b6753c9aea7bafa4f001aa155416da1ec7efd821575",
+    "e275ea7cfe4a72bbd7a0c799f603355b0d0496b5df253197c60ae772b6cbaf54",
   ],
   [
     "zh-cn/getting-started/create-first-agent.md",
-    "abac692ebb6897dd47650297b2e74840bfdd5d6fbe0037d964cc3be3d9d80ac4",
+    "2f896f7be8ccd87ad30f5b59e24de2f581cffb87c1f7680aeb5a7ec491769deb",
   ],
   [
     "zh-cn/getting-started/first-real-work.md",
-    "3f9ce6b86502ca86111335df045341b57e4a31f1f73249de2907a2db1a1e3899",
+    "6c1fc73691de967bb10c34f074ada2a3b7f33f2d5fd0a623e3d332bbd15f34a0",
   ],
   [
     "zh-cn/getting-started/continue-and-review.md",
-    "d8e4af59441207309697d40a6ad3b3d4374dfa168c42bf48de3673b2d1794201",
+    "d5a35d4c199e2b906ba6f72529c82dfb2aaafd42fe4ce87a7306e30700c363c4",
   ],
   [
     "zh-cn/agents/long-lived-agent.md",
-    "81a2890a491a142d4e824b060e8faa40c6d3ccdb2be0e642f639031ebfae006e",
+    "8d764ec48c160af1897c0ea0ecd462c58372ccb8663a4eadd4e7b04e26a687ef",
   ],
   [
     "zh-cn/agents/profile.md",
-    "bf5f7831fb4b192f613aebacadebbac1f1d28d8e28842f4fb27d957f51b17eba",
+    "42ce5b982b93b4743603015cc58362969fb749434dfe27f88122563e77918319",
   ],
   [
     "zh-cn/agents/workspace-and-runtime.md",
-    "fb86ea0e428bb978eb6291bb2c570e6684273f07bc6c27b0433ebe2bc3d92cfc",
+    "db3d51559720185b024467ee067d63a60ac516f26d56230fc8a29160eeabf099",
   ],
   [
     "zh-cn/agents/thread-and-context.md",
-    "762779f0752c97270389a07132ed7e0fa4dc629c3337bf25b50a6ab9b7df71e5",
+    "613669481c8ed0db2fdedea53c8dfddc6d6bfed834f777ccae00d0db4f8aad1c",
   ],
   [
     "zh-cn/agents/durable-knowledge.md",
-    "81f1485cfb12fed5c76f4d7e8a31052b2fb61d05f3f2e64f0ff3ce5d19c96e6d",
+    "326205bd566348411dd562a49e3f245e3d77435d87ef935e8a0179c6f17d7a8b",
   ],
   [
     "zh-cn/agents/model-and-provider.md",
-    "2ed67b5d4c193b6dcad8bc916a42f975cad4e7053e7328c259ef6e4483f565a2",
+    "dfef2ee49c6f512a94d7ba4f7fa797b879586010e0901d4c010291904c8110df",
   ],
   [
     "zh-cn/team/add-a-second-agent.md",
-    "21bc09b4c0a50eef5d89985a65969c87754abb9c59bf994fd92600e1a5f3a470",
+    "7b8e0210c8557821331adc854cbbb32cb87f5dc4e9867dd6322c086e48400488",
   ],
   [
     "zh-cn/team/organization-and-collaboration.md",
-    "f34f45425d564369bcd672f3c272a4ce3d2dddb178973ad88d85314a5a64ba8e",
+    "dfab2bcefd80698d446a1d91de6f49e80f7973717d23b4437a3e73d4ba36636b",
   ],
   [
     "zh-cn/team/first-collaboration.md",
-    "330d72112ce6f33d3f193973636e7a82dcf8274287c697944919a9c72a6a54b9",
+    "bc35d04bcca7b6891650bc8ce9d1caf563111c7f5677578cead64774b629a1c7",
   ],
   [
     "zh-cn/team/messages-and-topics.md",
-    "dcbdfb1e03c1b10b850b71b917fd91acc367a07c1ba3c934ad04a747221b97b5",
+    "dd59306294f93ab9c1b9f1c37f60eeaf2237ea109b030044212d119f181f47cd",
   ],
   [
     "zh-cn/team/needs-you.md",
-    "5fb051b3cf8a987c34792d61c7193348dc6923330a28af4fcc2e745a9e7ef694",
+    "2507faa41cd4a90e5e745ecc63c0890d0384ebb9e19412ae18dfc9476d4ffe62",
   ],
   [
     "zh-cn/team/owner-role.md",
-    "f9f528e07a82400846f0d7b55406b6264677846a147b823c2a992b793d39c7f5",
+    "5eab48d87db4d7f79f3470bf377c9ad29d6eb42b44c349fec405a243e907121f",
   ],
   [
     "zh-cn/continuous-work/goals.md",
-    "28d4f5d56c0d08ff97ac44383eeee02e42242f585439d8cdedbeb3d88d4784c6",
+    "400d331f52629533cd2669cb8b66fb20dab79a0cb2f5c2cbc8f1db400f13b739",
   ],
   [
     "zh-cn/continuous-work/schedules-and-triggers.md",
-    "602791239061eb3fa6518ea1992a228ed3d0bae8d83729b77765d65a527386dc",
+    "b8dfdee83a5a49c117ea5a1b70e5ee45ca8794a90d8b6a0f2303781196b414e3",
   ],
   [
     "zh-cn/continuous-work/control-and-recovery.md",
-    "545658128da2078cccd9a3122028c5fcf548145b0790a378f455a1e237a1cfef",
+    "8ffbdbe754001cfb26263df60c9617c2e80d776aab67fec4fa53350e9488a13b",
   ],
   [
     "zh-cn/results/files-and-artifacts.md",
-    "e05721222077d1abd6a9fd61aa2609ae5aa50f8b70f70ee8fc6e565ee4d1803b",
+    "ba006b8727475bc1c99a177d59cdeaf7123292cc0e8c3c3e3d515e951e8e0cb3",
   ],
   [
     "zh-cn/results/audit-tools-and-results.md",
-    "818fec28a7b975b7205d4444dedcacf5d8712af8f412389537049282d3c09ac2",
+    "25d30fc02aeacc6616035139d10d0ce4df2c6cf11eef438983364c1612b08c95",
   ],
   [
     "zh-cn/observe/overview.md",
-    "22429ff08f45ae8165f71ad0fe36284fef97df8aa2c1eeb5039bd0a233a23418",
+    "9352bab52e5d1f4a5c0b48658e6e8469f81a5bd8a9ccac633edafd7d2166f4e6",
   ],
   [
     "zh-cn/external/when-to-integrate.md",

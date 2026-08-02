@@ -9,7 +9,7 @@ nav_group: agents
 nav_order: 11
 doc_type: concept
 status: experimental
-verified_against: "codexloom@7aeed3a7184aeb62234162a5a997b796348b999f"
+verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
 last_reviewed: "2026-08-02"
 previous_page_id: agents.workspace-and-runtime
 next_page_id: agents.durable-knowledge

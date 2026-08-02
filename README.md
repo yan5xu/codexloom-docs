@@ -49,10 +49,10 @@ The site validates:
 
 ## Baselines
 
-- Batch 1 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
-- Batch 2 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
-- Batch 3 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
-- Batch 4 product facts: yan5xu/codexloom@7aeed3a7184aeb62234162a5a997b796348b999f
+- Batch 1 product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
+- Batch 2 product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
+- Batch 3 product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
+- Batch 4 product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Batch 5A product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Batch 5B product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
 - Batch 5C product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
