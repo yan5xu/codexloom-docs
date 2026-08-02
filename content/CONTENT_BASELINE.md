@@ -26,9 +26,14 @@
   `3c1ba56521d5f2587d66d431420190434d9303c539d813b85c3f42e20ca2eaa9`
 - Batch 5A product baseline:
   `codexloom@0d835e419388e71e49a44e79bfb8511d26072912`
+- Batch 5B manifest: `art_e68c19413a359353df7cb90e`
+- Manifest SHA-256:
+  `e68c19413a359353df7cb90e3560ca259d1d85dbe753003ae347b888cc3c0c0d`
+- Batch 5B product baseline:
+  `codexloom@0d835e419388e71e49a44e79bfb8511d26072912`
 - Installation product baseline:
   `codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7`
-- Combined scope: 30 logical pages, 60 locale files
+- Combined scope: 33 logical pages, 66 locale files
 - Locales: `zh-CN` and `en`, paired one-to-one
 - Assets: none
 
@@ -51,6 +56,23 @@ Artifacts are superseded and must not be mixed into the site.
 | en | `start.continue-and-review` | `src/content/docs/en/getting-started/continue-and-review.md` | `art_2ad8b67f3d317515c1609460` | `2ad8b67f3d317515c1609460b99552c240038ed66493baa9b3ec5b2ae2a0f842` |
 
 These 10 repository files must remain byte-for-byte equal to their Artifact
+hashes.
+
+## Batch 5B authoritative files
+
+Only the files and Artifacts below belong to Batch 5B. Earlier candidate
+Artifacts are superseded and must not be mixed into the site.
+
+| Locale | page_id | target | Artifact | SHA-256 |
+| --- | --- | --- | --- | --- |
+| zh-CN | `operations.security-and-remote` | `src/content/docs/zh-cn/operations/security-and-remote.md` | `art_f757a58c7f3fd5ffd3145e44` | `f757a58c7f3fd5ffd3145e44e5e72f0b99154059cb33111e9966acbc6fe45272` |
+| en | `operations.security-and-remote` | `src/content/docs/en/operations/security-and-remote.md` | `art_9f13d5c841e15333a39627c1` | `9f13d5c841e15333a39627c1454a710f236efa5cde8ca8f6369a5dbd72fbcce2` |
+| zh-CN | `operations.data-and-backup` | `src/content/docs/zh-cn/operations/data-and-backup.md` | `art_e4f28e2b383bc8473edeec00` | `e4f28e2b383bc8473edeec001a00e944067d6c5b787771a5ff48c40ad6963117` |
+| en | `operations.data-and-backup` | `src/content/docs/en/operations/data-and-backup.md` | `art_e8285a4265e018f5adf95845` | `e8285a4265e018f5adf9584579b1325eec3624dfc1c71a0eea7bcd38fc000a6f` |
+| zh-CN | `operations.update-and-platform` | `src/content/docs/zh-cn/operations/update-and-platform.md` | `art_c52104b544fa74a05fb03e13` | `c52104b544fa74a05fb03e13fac64fa75306b74fcfc0889493b7fe43c97e9a49` |
+| en | `operations.update-and-platform` | `src/content/docs/en/operations/update-and-platform.md` | `art_fed5d0a928c3cd3d82c5b424` | `fed5d0a928c3cd3d82c5b4249ff02fa88047f745c5b6fcc12e04e8f04d41f4d9` |
+
+These 6 repository files must remain byte-for-byte equal to their Artifact
 hashes.
 
 ## Batch 2 authoritative files
@@ -162,7 +184,7 @@ value.
 
 ## Validation contract
 
-- Exactly 30 logical pages and 60 locale files are allowed.
+- Exactly 33 logical pages and 66 locale files are allowed.
 - Every locale pair must share page identity, logical path, navigation order,
   document type, status, product baseline, page relationships, section IDs,
   and code-fence count.
@@ -177,12 +199,14 @@ value.
   locale.
 - Batch 5A is exactly 5 pages, 38 section IDs, and 24 code-fence lines per
   locale.
+- Batch 5B is exactly 3 pages, 21 section IDs, and 18 code-fence lines per
+  locale.
 - Source bodies contain no H1 or private/temporary Artifact references.
 - Static output validates reciprocal locale routes, same-page locale
   switching, internal links and anchors, Pagefind locale page counts,
   sitemap URLs, copyable Markdown, and Markdown canonical headers.
 
-Batch 1 through Batch 5A and the two Chinese installation-page wording patches
+Batch 1 through Batch 5B and the two Chinese installation-page wording patches
 have passed the Chinese wording gate. The exact file hashes above form the
 combined non-production review baseline.
 

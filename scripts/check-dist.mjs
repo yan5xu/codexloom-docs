@@ -77,11 +77,11 @@ for (const logicalPath of pairedRoutes) {
   await assertInternalLinks(zh, zhPath);
   assert.doesNotMatch(
     en,
-    /href="\/(?:getting-started|agents|team|continuous-work|results|observe|external)\//,
+    /href="\/(?:getting-started|agents|team|continuous-work|results|observe|external|operations)\//,
   );
   assert.doesNotMatch(
     zh,
-    /href="\/(?:getting-started|agents|team|continuous-work|results|observe|external)\//,
+    /href="\/(?:getting-started|agents|team|continuous-work|results|observe|external|operations)\//,
   );
 
   const sourceRelative =

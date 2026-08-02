@@ -187,6 +187,23 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: "Operations",
+          translations: {
+            "zh-cn": "安全与运维",
+          },
+          items: [
+            {
+              slug: "operations/security-and-remote",
+            },
+            {
+              slug: "operations/data-and-backup",
+            },
+            {
+              slug: "operations/update-and-platform",
+            },
+          ],
+        },
       ],
       customCss: ["./src/styles/docs.css"],
       components: {

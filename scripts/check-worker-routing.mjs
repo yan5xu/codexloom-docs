@@ -289,6 +289,30 @@ const markdownCases = [
     "/_markdown/zh-cn/external/parall.md",
     "https://docs.codexloom.ai/zh-cn/external/parall/",
   ],
+  [
+    "/_markdown/en/operations/security-and-remote.md",
+    "https://docs.codexloom.ai/en/operations/security-and-remote/",
+  ],
+  [
+    "/_markdown/zh-cn/operations/security-and-remote.md",
+    "https://docs.codexloom.ai/zh-cn/operations/security-and-remote/",
+  ],
+  [
+    "/_markdown/en/operations/data-and-backup.md",
+    "https://docs.codexloom.ai/en/operations/data-and-backup/",
+  ],
+  [
+    "/_markdown/zh-cn/operations/data-and-backup.md",
+    "https://docs.codexloom.ai/zh-cn/operations/data-and-backup/",
+  ],
+  [
+    "/_markdown/en/operations/update-and-platform.md",
+    "https://docs.codexloom.ai/en/operations/update-and-platform/",
+  ],
+  [
+    "/_markdown/zh-cn/operations/update-and-platform.md",
+    "https://docs.codexloom.ai/zh-cn/operations/update-and-platform/",
+  ],
 ];
 
 for (const [path, canonical] of markdownCases) {
