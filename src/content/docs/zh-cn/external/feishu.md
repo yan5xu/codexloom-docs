@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 28
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.conversation-model
 next_page_id: external.slack
 related_page_ids:
@@ -42,9 +42,9 @@ related_page_ids:
 CodexLoom 使用长连接接收事件，不要求为 Bot 暴露公网域名或 webhook。只有发送能力的自定义群机器人 webhook，不能替代双向应用机器人。
 
 <a id="add-integration"></a>
-## 在 CodexLoom 添加 Integration
+## 在 CodexLoom 添加 External integration
 
-在 WebUI 打开 **Integrations → Add integration → Feishu/Lark**：
+在 WebUI 打开 **External → Add integration → Feishu/Lark**：
 
 1. 输入 App ID 和 App Secret；
 2. 等待身份与连接检查通过；
@@ -52,9 +52,9 @@ CodexLoom 使用长连接接收事件，不要求为 Bot 暴露公网域名或 w
 4. 选择测试群，或先只启用私聊；
 5. 为目标 Conversation 写 purpose、role 与 guidance；
 6. 先保存为暂停状态，复核规则后再启用；
-7. 确认 Connection 状态为 online/connected。
+7. 确认 Connection 状态为 `connected`；`enabled`／`archived` 是独立状态。
 
-App Secret 应进入操作系统 Keychain 等受保护的凭据存储，不应写入 Thread、文档、截图或普通配置文件。
+当前 onboarding 把 App Secret 写入操作系统 Keychain，并让 Connection 只保存 opaque `credentialRef`。不要把 Secret 写入 Thread、文档、截图或普通配置文件；`managed:<credential-id>` 仍是 #42 的已接受方向，不是当前能力。
 
 <a id="group-boundary"></a>
 ## 群消息边界
@@ -105,6 +105,8 @@ Gateway 收到可处理消息后会形成 Inbox；处理结束后再按最终 re
 ```
 
 图片会作为原生 image message，其他附件作为原生 file message。发送前检查收件人、Conversation、文件版本、敏感内容与实际授权。需要在同一个飞书 thread 中追加回复时，必须使用受治理 Membership，并提供对应 message ID 与 thread ID。
+
+这是出站附件能力。群入站 image message 当前只保留并暴露 `image_key`，没有受管二进制下载给 Agent。
 
 <a id="verify"></a>
 ## 状态检查

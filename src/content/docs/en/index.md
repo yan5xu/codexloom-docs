@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 1
 doc_type: concept
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 next_page_id: install.build-and-run
 related_page_ids:
   - install.troubleshooting
@@ -47,7 +47,7 @@ Do not design the complete Team first. Start by proving one narrow, reviewable l
 
 CodexLoom does not include or replace Codex. Before installing CodexLoom, install the Codex CLI and complete a supported authentication flow.
 
-The current installation guide asks you to verify:
+For the default OpenAI path, the current installation guide asks you to verify:
 
 ```sh
 codex --version
@@ -55,6 +55,8 @@ codex login status
 ```
 
 Use the current [build and run guide](/getting-started/install-and-run/) as the source for the verified Codex installation method, authentication path, and version boundary.
+
+If you choose a custom Provider that does not require OpenAI authentication, the actual Turn needs that Provider's own credential but does not require a second OpenAI sign-in. The Codex CLI and app-server remain runtime dependencies.
 
 <a id="how-to-read"></a>
 ## How this documentation labels information

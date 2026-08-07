@@ -9,8 +9,8 @@ nav_group: continuous-work
 nav_order: 21
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: continuous-work.goals
 next_page_id: continuous-work.control-and-recovery
 related_page_ids:
@@ -93,3 +93,5 @@ Trigger 应绑定具体 provider 对象与目标变化，而不是模糊的“�
 
 - 即使没有外部事件，到了这个时间仍应运行吗？是：Schedule。
 - 只有明确外部事实变化后，继续才有意义吗？是：Trigger。
+
+Trigger 已进入当前 main 与 running。当前 adapter 只支持 GitHub PR／workflow-run polling；GitHub 在这里是已交付的 Trigger provider，不应与 External messaging adapter 清单混为一谈。Trigger 是一次性持久等待条件：事件只要求重新回源核验，不代表结果已满足；它不自动改变 Goal，也不向无关 active Turn steer。

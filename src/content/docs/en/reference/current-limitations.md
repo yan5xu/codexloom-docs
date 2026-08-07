@@ -9,8 +9,8 @@ nav_group: reference
 nav_order: 39
 doc_type: reference
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: reference.cli
 next_page_id: reference.faq
 related_page_ids:
@@ -55,6 +55,8 @@ Source compilation, platform code in dependencies, or third-party support for a 
 - there is no automatic mechanism that rewrites Thread experience into a Skill;
 - `turn completed`, command exit 0, an Artifact, or a provider receipt cannot independently prove business correctness;
 - one shared CodexHost shares Codex login, installation, and local permission boundaries.
+- Agent names must still match `[a-zA-Z0-9_-]+`; Chinese names are unsupported (#23 OPEN);
+- there is no per-Agent MCP-server binding or isolation, and no bulk import/adopt command for local Codex CLI Threads created before installation.
 
 <a id="team"></a>
 ## Team and collaboration
@@ -63,7 +65,8 @@ Source compilation, platform code in dependencies, or third-party support for a 
 - a Team does not become autonomous when Relationships exist; the Owner still owns direction, boundaries, real authorization, and true conflicts;
 - Message required requires a causal reply, not agreement by the receiver;
 - a Topic is a thin shared coordination object and does not own an Agent's full professional process or execution lifecycle;
-- certain empty-Relationship or member-only data can still cause a Collaboration UI rendering issue; do not claim it is fixed until the fix exists in the version in use.
+- a member-only Collaboration Group is a valid current projection; the corresponding null-edge crash is fixed in this page's baseline.
+- a silent stall does not create Needs You automatically; explicit `loom ask-user` is the reliable path (#47 OPEN). Codex tool approval uses another pending-approval queue.
 
 <a id="continuous"></a>
 ## Goal, Schedule, and Trigger
@@ -78,12 +81,15 @@ Source compilation, platform code in dependencies, or third-party support for a 
 <a id="external"></a>
 ## External
 
-- Current user documentation covers Feishu/Lark, Slack, and Parall; do not infer that other platforms are supported;
+- Current External messaging adapters are Feishu/Lark, Slack, and Parall. There is no Microsoft Teams messaging adapter. GitHub as a Trigger provider is a separate delivered capability;
 - a Candidate is only discovery; Membership creation defaults to enabled, so set false explicitly to review it while paused;
 - a group message needs a structured mention or explicit dispatch; typing `@name` does not count;
 - Connections, Addresses, and Memberships cannot elevate Sandbox, Approval, or local file permissions;
 - Gateway/provider behavior cannot replace the platform's final delivery guarantee; receipt, reading, and ack do not prove read or business correctness;
 - the repository's current Slack manifest omits `files:write`; attachment support requires adding the scope manually and reinstalling the App.
+- inbound Feishu group image messages currently expose only `image_key`; there is no governed binary download for the Agent, while outbound attachments are a separate capability.
+- Connections currently support only `env:`/`keychain:` credential references. `managed:<credential-id>` and #42 migration/rollback are not in current main.
+- there is no multi-Hub federation or direct cross-Hub Agent collaboration.
 
 <a id="backup"></a>
 ## Data, backup, and recovery
@@ -93,6 +99,7 @@ Source compilation, platform code in dependencies, or third-party support for a 
 - recovery must account for Loom data, Codex sessions, Artifacts, and external ledgers together;
 - if a provider succeeded after an older snapshot, external side effects may not be safely replayable;
 - production recovery is a high-risk action that requires an isolated drill and explicit Operator authorization.
+- an ordinary backup recursively includes normal dataDir files and copies Codex `config.toml`, so it may contain secrets. The planned #42 `credentials/**` exclusion would not scrub arbitrary files or configuration.
 
 <a id="metrics"></a>
 ## Overview and metrics

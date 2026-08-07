@@ -9,8 +9,8 @@ nav_group: reference
 nav_order: 38
 doc_type: reference
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: reference.glossary
 next_page_id: reference.current-limitations
 related_page_ids:
@@ -81,12 +81,16 @@ A Provider switch is not an interruption-free hot switch. Put the Agent, Approva
 ./bin/loom thread history research --count 10
 ./bin/loom turn get TURN_ID --json
 ./bin/loom thread interrupt research
+./bin/loom compact research
+./bin/loom thread compact research
 
 ./bin/loom artifact publish --from research \
   --file /absolute/path/result.pdf
 ```
 
 `thread watch` only observes; exiting the watcher does not stop the Turn. interrupt does not roll back prior side effects. Artifact publish publishes to the managed Thread, not to the public or an external platform.
+
+`loom compact <agent>` is the primary CLI entry and `loom thread compact <agent>` is a compatibility alias; use `/compact` inside the Agent Thread. Compaction runs only between Turns and refuses an active Turn, pending approval, active Goal, or provider-switch state.
 
 Approval:
 
@@ -192,6 +196,13 @@ Goals, Schedules, and Triggers only sustain or resume work. Read current authori
 ```sh
 ./bin/loom integration list
 ./bin/loom integration status CONNECTION_ID
+./bin/loom integration archive ADDRESS_ID --dry-run --expected-version N --confirm ADDRESS_ID
+./bin/loom integration restore ADDRESS_ID --dry-run --expected-version N --confirm ADDRESS_ID
+./bin/loom integration delete-address ADDRESS_ID --dry-run --expected-version N --confirm ADDRESS_ID
+./bin/loom integration transfer ADDRESS_ID --to-agent TARGET_AGENT --dry-run --expected-version N --confirm ADDRESS_ID
+./bin/loom integration rollback-transfer OPERATION_ID --dry-run --expected-version N --confirm OPERATION_ID
+./bin/loom integration operations ADDRESS_ID
+./bin/loom integration operation OPERATION_ID
 
 ./bin/loom conversation discover research --all
 ./bin/loom conversation list research
@@ -214,6 +225,8 @@ Reply to an Inbox:
 ```
 
 A proactive send must use an enabled Membership that allows proactive outbound messages. You cannot bypass governance by passing a provider conversation ID directly.
+
+Address archive, restore, delete, and transfer do not have one kind of reversibility. Archive preserves identity and a snapshot; restore returns only to the corresponding pre-archive state; delete-address is a terminal tombstone with no restore; transfer retains the same Address ID and associated state. rollback-transfer works only when preflight finds no target-side new activity, no version drift, and the other safety conditions. Run `--dry-run` first, then use the exact expected version and confirmation value.
 
 <a id="operations"></a>
 ## Remote, backup, and recovery checks

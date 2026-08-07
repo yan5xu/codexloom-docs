@@ -9,8 +9,8 @@ nav_group: agents
 nav_order: 10
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: agents.profile
 next_page_id: agents.thread-and-context
 related_page_ids:
@@ -99,3 +99,5 @@ Runtime 配置不会替你判断业务结果是否正确。安全边界与结果
 当前公开用户路径没有一键、无损迁移既有 Agent 工作目录与 primary Thread 的承诺。刚创建且没有重要工作时，可以在正确目录重新创建；已有重要历史时，应先保留原 Agent 与证据，再制定显式迁移与验收方案。
 
 不要直接移动目录后假设后续 resume、文件引用和工作历史都会自动恢复。
+
+当前没有 per-Agent MCP server 的绑定或隔离入口。MCP 与 CodexHost 仍属于共享 Runtime 边界；不要把不同 cwd 或不同 Agent 名称解释成独立 MCP 安全域。

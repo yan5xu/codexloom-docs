@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 30
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.slack
 next_page_id: operations.security-and-remote
 related_page_ids:
@@ -120,3 +120,5 @@ provider receipt、reading 或 ack 都不能代替内容 Review、真实授权�
 - 受管读取只覆盖当前白名单中的 Parall chats/messages 读操作；
 - 一个外部身份、一个 Address 与一个长期 Agent 的绑定需要保持可追溯；
 - 不同组织或隐私域使用不同 Agent，不要只依赖 allowlist 隔离。
+
+当前 onboarding 把 Parall key 写入 Keychain，Gateway 仍通过普通环境变量把 secret 交给 Node；Connection 只保存 opaque `credentialRef`。`managed:<credential-id>` 文件 backend 是 #42 的已接受方向，不是 current main。状态只使用 `disconnected | connecting | connected | degraded`；`enabled`／`archived` 另行表示。

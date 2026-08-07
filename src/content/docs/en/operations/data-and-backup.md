@@ -9,8 +9,8 @@ nav_group: operations
 nav_order: 32
 doc_type: operations
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: operations.security-and-remote
 next_page_id: operations.update-and-platform
 related_page_ids:
@@ -43,6 +43,8 @@ Canonical snapshots are stored at:
 A snapshot should contain Loom business data, Codex sessions for currently visible Agents, a manifest, and relevant configuration when present. Reconstructable SSE event cache is not included.
 
 A completed backup command does not mean the snapshot has passed recovery verification.
+
+An ordinary backup is not “secret-free.” The current implementation does not dereference Integration `keychain:` or `env:` credential references to read their secrets, but it recursively archives ordinary files under dataDir and also copies Codex `config.toml`. A secret file placed under dataDir or a literal custom-Provider credential in `config.toml` can therefore enter the snapshot. Treat the backup itself as owner-only sensitive data. The proposed #42 `credentials/**` exclusion is not implemented and would not scrub `config.toml` or arbitrary user files.
 
 <a id="retention"></a>
 ## Understand retention
@@ -111,3 +113,4 @@ Preserve the source snapshot, a copy of the target directory, exact versions, an
 - Artifacts, Loom state, and Codex rollouts must be understood together;
 - when a provider succeeded after an older snapshot, external side effects may not be safely replayable;
 - backup success is not business recovery success.
+- an ordinary backup may contain secrets from dataDir or Codex configuration and must be stored and transferred under restricted access.

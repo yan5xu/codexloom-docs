@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 30
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.slack
 next_page_id: operations.security-and-remote
 related_page_ids:
@@ -120,3 +120,5 @@ Do not call the Parall API directly, give the Agent key to an Agent or write it 
 - governed reads cover only the currently allowlisted Parall chats/messages read operations;
 - the binding among one external identity, one Address, and one long-lived Agent must remain traceable;
 - use different Agents for different organizations or privacy domains instead of relying only on allowlists.
+
+Current onboarding writes the Parall key to Keychain, while the Gateway still passes the secret to Node through ordinary environment variables; the Connection stores only an opaque `credentialRef`. The `managed:<credential-id>` file backend is an accepted #42 direction, not current main. Connection state uses only `disconnected | connecting | connected | degraded`; `enabled` and `archived` are separate.

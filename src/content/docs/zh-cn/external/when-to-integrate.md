@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 26
 doc_type: concept
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: observe.overview
 next_page_id: external.conversation-model
 related_page_ids:
@@ -75,7 +75,7 @@ Conversation Membership 能限制一个会话的用途、触发和回复行为�
 
 至少确认：
 
-- Connection 在线，Address 绑定到预期 Agent；
+- Connection 精确状态为 `connected`，Address 绑定到预期 Agent；`enabled`／`archived` 另行核验；
 - 目标 Conversation 有已启用且版本正确的 Membership；
 - 一条符合触发规则的测试消息进入正确 Inbox；
 - Agent 在预期 Thread 中处理；
@@ -89,3 +89,5 @@ provider receipt 只证明平台返回了发送结果，不证明对方已读、
 ## 下一步
 
 先理解 Connection、Address、Candidate 与 Membership 的分工，再按平台完成飞书、Slack 或 Parall 接入。
+
+当前 External messaging adapters 是 Feishu／Lark、Slack 与 Parall；Microsoft Teams messaging adapter 尚未实现。GitHub 是另一条已经交付的 Trigger provider，不因 messaging adapter 清单只有三项而消失。WebUI 导航和用户动作使用 **External → Add integration**；领域对象和 CLI／API 仍使用 Integration、Connection、Address 与 Conversation Membership。

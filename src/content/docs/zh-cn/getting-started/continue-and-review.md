@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 7
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: start.first-real-work
 next_page_id: agents.long-lived-agent
 related_page_ids:
@@ -138,3 +138,5 @@ Owner 仍然需要作业务判断、Review 和授权，并不代表 Agent 没有
 | 初步结论 | 继续 / 修订后继续 / 降为 Task 或 Skill |
 
 两三轮复盘的目的不是给 Agent 打分，而是检验：持续责任和上下文，是否真的比每次从零开始更有价值。
+
+当前 WebUI 的 Agent 目录按名称稳定 A–Z 排序并支持搜索，Agent Tab 也会定位到当前 Agent。名称只是可变的人类入口；确认连续性时仍应回读稳定 Agent ID、primary Thread、Profile 版本与实际工作证据。

@@ -9,8 +9,8 @@ nav_group: agents
 nav_order: 10
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: agents.profile
 next_page_id: agents.thread-and-context
 related_page_ids:
@@ -99,3 +99,5 @@ Check the Agent's `cwd`, Sandbox, approval policy, and primary Thread. A zero ex
 The current public user path does not promise one-click, lossless migration of an existing Agent's working directory and primary Thread. For a new Agent without important work, recreate it in the right directory. For an Agent with important history, preserve the original Agent and evidence, then plan an explicit migration and acceptance check.
 
 Do not move the directory and assume resume behavior, file references, and work history will recover automatically.
+
+There is currently no per-Agent MCP-server binding or isolation entry point. MCP and CodexHost remain shared Runtime boundaries; different working directories or Agent names do not create separate MCP security domains.

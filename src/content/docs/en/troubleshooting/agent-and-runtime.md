@@ -9,8 +9,8 @@ nav_group: troubleshooting
 nav_order: 35
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: troubleshooting.index
 next_page_id: troubleshooting.external
 related_page_ids:
@@ -109,3 +109,10 @@ Reread important facts from the authoritative source. Put stable responsibility 
 ## If recovery still fails
 
 Preserve Agent ID, threadId, turnId, status timeline, Approval/Goal, Provider/model, a redacted short error, the minimum file diff, and recovery attempts. Do not delete the Agent, clear the data directory, or create another Agent with the same name to hide the issue.
+
+<a id="current-runtime-corrections"></a>
+## Current Runtime corrections
+
+- A custom-Provider model ID is an opaque, case-sensitive value. Loom projects a local configuration failure only for a non-managed custom Provider whose explicit no-channel or model-not-found error exactly cites the current model ID.
+- A thread/inject_items or thread/resume timeout is an indeterminate effect, not proof of failure. The same CodexHost generation fails that Thread closed; after a cold rebuild, recovery proceeds once through the original Message ID while preserving Topic, source Turn, and reply lineage.
+- A silent stall does not create Needs You automatically. Codex tool approval uses a separate pending-approval path.

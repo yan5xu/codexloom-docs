@@ -9,8 +9,8 @@ nav_group: team
 nav_order: 15
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: team.add-second-agent
 next_page_id: team.first-collaboration
 related_page_ids:
@@ -92,3 +92,5 @@ The current Organization model rejects cycles and allows at most one direct pare
 - declaring both relationship types for the same pair just to cover everything.
 
 If neither relationship can be stated clearly, observe real Tasks before declaring a durable Relationship.
+
+A member-only Collaboration Group is a valid current projection; a member without an explicit pairwise edge must not crash the Team view. The Group still expresses only a durable collaboration interface and does not automatically create Organization, forced routing, or permission.

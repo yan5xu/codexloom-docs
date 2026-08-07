@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 29
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.feishu
 next_page_id: external.parall
 related_page_ids:
@@ -42,9 +42,9 @@ One Slack App identity binds to one Agent. The same Agent can enter multiple cha
 The current repository manifest does not include `files:write`. To send attachments, add that Bot scope manually in Slack and reinstall the App in the Workspace. Reinstall after every later scope addition as well; an old token does not gain new permissions automatically. CodexLoom uses Socket Mode and does not require a public domain or webhook.
 
 <a id="add-integration"></a>
-## Add the Integration in CodexLoom
+## Add the External integration in CodexLoom
 
-In the WebUI, open **Integrations → Add integration → Slack**:
+In the WebUI, open **External → Add integration → Slack**:
 
 1. Enter the Bot token and App token;
 2. wait for Bot, Workspace, Socket Mode, and scope checks to pass;
@@ -52,9 +52,9 @@ In the WebUI, open **Integrations → Add integration → Slack**:
 4. select a test channel the Bot has joined, or create a DM-only connection first;
 5. state the channel purpose, Agent role, and guidance;
 6. review the Membership before explicitly enabling it;
-7. confirm that the Connection is online/connected.
+7. confirm that the Connection is `connected`; `enabled` and `archived` are separate states.
 
-Tokens belong in protected credential storage such as the operating-system Keychain, not in Threads, documents, screenshots, configuration files, or process arguments.
+Current onboarding writes the tokens to the operating-system Keychain; the Slack Gateway still passes the secret to Node through ordinary environment variables. The Connection stores only an opaque `credentialRef`. Do not place tokens in Threads, documents, screenshots, configuration files, or process arguments. The managed-file backend is not in current main.
 
 <a id="channel-boundary"></a>
 ## Channel-message boundaries

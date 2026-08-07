@@ -9,8 +9,8 @@ nav_group: reference
 nav_order: 40
 doc_type: faq
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: reference.current-limitations
 related_page_ids:
   - docs.index
@@ -29,7 +29,7 @@ related_page_ids:
 
 必须。CodexLoom 建立在 Codex CLI / app-server 之上，不包含或替代 Codex。
 
-首版支持路径是安装 Codex CLI、使用 ChatGPT 身份登录，并确认：
+默认 OpenAI 支持路径是安装 Codex CLI、使用 ChatGPT 身份登录，并确认：
 
 ```sh
 codex --version
@@ -37,6 +37,8 @@ codex login status
 ```
 
 CodexLoom 文档不会要求你把 OpenAI API key 交给 CodexLoom。
+
+选择 `requires_openai_auth=false` 的 custom Provider 时，实际 Turn 使用该 Provider 自己的凭据，不需要另一份 OpenAI 登录；Codex CLI／app-server 仍是硬依赖。创建对话框只列已配置且凭据就绪的 Provider。
 
 <a id="installer"></a>
 ## 有可以直接下载的客户端或安装包吗？
@@ -114,12 +116,16 @@ CodexLoom 的 Team 是 Agent 与 Relationship 的投影，不是一个独立容�
 
 Provider 绑定属于 Agent 的 primary Thread，不是每个 Turn 独立选择。切换不是透明热切换；要等 Agent、Approval、Goal 与投递安全停下，并用小型可 Review 任务验收。
 
+custom Provider model ID 保持 opaque 且大小写敏感；只有非受管 custom Provider 的明确 no-channel／model-not-found、并精确引用当前 model ID，才被投影为本地配置错误。custom → OpenAI 会 cold-resume 同一 Thread，但兼容处理可能清空不兼容 reasoning item 的 plaintext content，因此不要承诺完整 reasoning history 一字不变。
+
 <a id="group-bot"></a>
 ## 可以用 CodexLoom 做群问答机器人吗？
 
 可以作为一个 External 使用场景，但先要有一个边界清楚的长期 Agent，再配置平台 Connection、Agent Address 和每个群/channel 的 Conversation Membership。
 
 首次只开放一个测试群，使用结构化 mention、`reply_only` 和最小权限。不要让内部高权限 Agent 同时进入公开群；群机器人也不能绕过 Sandbox、Approval、凭据与外发授权。
+
+当前 External messaging adapters 是飞书/Lark、Slack 与 Parall；Microsoft Teams messaging adapter 未实现。GitHub 是另一个已交付的 Trigger provider，不属于这个 messaging adapter 清单。
 
 <a id="cost"></a>
 ## 怎样控制 Token 或模型成本？

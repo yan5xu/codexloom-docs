@@ -9,8 +9,8 @@ nav_group: agents
 nav_order: 11
 doc_type: concept
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: agents.workspace-and-runtime
 next_page_id: agents.durable-knowledge
 related_page_ids:
@@ -79,3 +79,8 @@ CodexLoom 在新的真实 Turn 中重新提供当前 Agent 的稳定身份与持
 只有职责真正拆分、需要刻意隔离，或原 Thread 已无法恢复时，才规划新的 Agent／Thread，并做显式交接和验收。
 
 责任、方法、事实资产与一次性过程应该分别放在哪里，见下一页[Profile、Skill、文档与 Thread](/agents/durable-knowledge/)。
+
+<a id="manual-compaction"></a>
+## 手动压缩与迁移边界
+
+主要入口是对目标 Agent 发送 `/compact`，或运行 `loom compact <agent>`；CLI reference 还记录兼容 alias `loom thread compact <agent>`。压缩只在 Turn 之间执行，并拒绝 active Turn、pending approval、active Goal 和 provider-switch state。当前没有安装前本机 Codex CLI Thread 的批量 import／adopt 命令；即时 remote resume 不等于批量迁移。

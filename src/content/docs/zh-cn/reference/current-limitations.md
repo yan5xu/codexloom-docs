@@ -9,8 +9,8 @@ nav_group: reference
 nav_order: 39
 doc_type: reference
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: reference.cli
 next_page_id: reference.faq
 related_page_ids:
@@ -55,6 +55,8 @@ related_page_ids:
 - 当前没有自动把 Thread 经验改写成 Skill 的机制；
 - `turn completed`、命令 exit 0、Artifact 或 provider receipt 都不能单独证明业务正确；
 - 同一个共享 CodexHost 共享 Codex 登录、安装与本地权限边界。
+- Agent name 仍需匹配 `[a-zA-Z0-9_-]+`，中文名称不支持（#23 OPEN）；
+- 当前没有 per-Agent MCP server 绑定／隔离，也没有安装前本机 Codex CLI Thread 的批量 import／adopt。
 
 <a id="team"></a>
 ## Team 与协作
@@ -63,7 +65,8 @@ related_page_ids:
 - Team 不会建立关系后自动自治，Owner 仍负责方向、边界、真实授权与真正冲突；
 - Message required 只要求因果回复，不要求接收方同意；
 - Topic 是薄共享协调对象，不拥有 Agent 的完整专业过程或执行生命周期；
-- 当前 Collaboration UI 的特定空关系/member-only 数据可能出现渲染问题；在确认修复进入所用版本前，不得写成已修复。
+- member-only Collaboration Group 是当前有效投影；对应 null-edge 崩溃已在本页基线修复。
+- 静默阻塞不会自动创建 Needs You，只有显式 `loom ask-user` 可靠（#47 OPEN）；Codex tool approval 使用另一条 pending-approval 队列。
 
 <a id="continuous"></a>
 ## Goal、Schedule 与 Trigger
@@ -78,12 +81,15 @@ related_page_ids:
 <a id="external"></a>
 ## External
 
-- 当前用户文档覆盖飞书/Lark、Slack 与 Parall；不应推断其他平台已支持；
+- 当前 External messaging adapters 为飞书/Lark、Slack 与 Parall；Microsoft Teams messaging adapter 未实现；GitHub 作为 Trigger provider 是另一条已交付能力；
 - Candidate 只是发现，Membership 默认创建即 enabled，若要先 Review 必须显式设为 false；
 - 群消息需要结构化 mention 或明确 dispatch，手写 `@名字` 不算；
 - Connection/Address/Membership 不会提升 Sandbox、Approval 或本地文件权限；
 - Gateway/provider 无法替代平台端最终投递保证；receipt、reading、ack 不证明已读或业务正确；
 - Slack 仓库 manifest 当前不含 `files:write`，需要附件时要手动补 scope 并重装 App。
+- 飞书群入站 image message 当前只暴露 `image_key`，没有受管二进制下载给 Agent；出站附件是另一项能力。
+- Connection 当前只支持 `env:`／`keychain:` credentialRef；`managed:<credential-id>` 与 #42 migrate／rollback 尚未进入 current main。
+- 当前没有多 Hub federation 或跨 Hub Agent 直连协作。
 
 <a id="backup"></a>
 ## 数据、备份与恢复
@@ -93,6 +99,7 @@ related_page_ids:
 - 恢复必须同时理解 Loom data、Codex sessions、Artifact 和外部 ledger；
 - provider 已成功但快照较旧时，外部副作用可能无法安全重放；
 - 生产恢复属于高风险动作，需要隔离演练与 Operator 明确授权。
+- 普通 backup 会递归包含 dataDir 普通文件并复制 Codex `config.toml`，因此可能含 secret；#42 计划排除 `credentials/**` 也不会自动清洗任意文件或 config。
 
 <a id="metrics"></a>
 ## Overview 与指标

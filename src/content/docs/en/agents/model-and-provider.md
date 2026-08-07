@@ -9,8 +9,8 @@ nav_group: agents
 nav_order: 13
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: agents.durable-knowledge
 next_page_id: team.add-second-agent
 related_page_ids:
@@ -94,3 +94,8 @@ Use the current Provider state, model catalog, and product documentation as the 
 5. gradually restore the normal workload.
 
 Do not declare success from only a zero exit code, Provider verification, or a selected UI value.
+
+<a id="routing-and-history"></a>
+## Routing errors and history compatibility
+
+Loom's no-channel or model-not-found configuration projection applies only to a non-managed custom Provider, and the Provider error must exactly cite the current case-sensitive model ID. Managed and builtin Providers retain the original error. Switching from a custom Provider back to OpenAI restarts the shared CodexHost and cold-resumes the same primary Thread. For OpenAI compatibility, the Runtime may clear plaintext content from incompatible reasoning items after writing a rollback backup. The precise promise is “the same Thread and the rest of its compatible history,” not “complete reasoning history remains byte-for-byte unchanged.”

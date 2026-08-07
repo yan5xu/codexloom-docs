@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 26
 doc_type: concept
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: observe.overview
 next_page_id: external.conversation-model
 related_page_ids:
@@ -75,7 +75,7 @@ Do not start by enabling every group, opening every DM, or allowing proactive me
 
 Confirm at least that:
 
-- the Connection is online and the Address is bound to the intended Agent;
+- the exact Connection state is `connected`, the Address is bound to the intended Agent, and `enabled`/`archived` is checked separately;
 - the target Conversation has an enabled Membership at the expected version;
 - a test message that matches the trigger rule enters the correct Inbox;
 - the Agent handles it in the expected Thread;
@@ -89,3 +89,5 @@ A provider receipt proves only that the platform returned a send result. It does
 ## Next step
 
 Understand the roles of Connection, Address, Candidate, and Membership before configuring Feishu, Slack, or Parall.
+
+The current External messaging adapters are Feishu/Lark, Slack, and Parall; there is no Microsoft Teams messaging adapter yet. GitHub is a separate delivered Trigger provider and does not disappear because the messaging-adapter list has three entries. Use **External → Add integration** for WebUI navigation and user actions; the domain model and CLI/API still use Integration, Connection, Address, and Conversation Membership.

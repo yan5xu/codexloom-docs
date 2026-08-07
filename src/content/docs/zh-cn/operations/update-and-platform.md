@@ -9,8 +9,8 @@ nav_group: operations
 nav_order: 33
 doc_type: operations
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: operations.data-and-backup
 next_page_id: troubleshooting.index
 related_page_ids:
@@ -95,11 +95,13 @@ Canary 使用隔离数据快照和端口。至少检查启动、health/version�
 - `restart required` 不再出现；
 - dataDir、Agent 数量和 Thread history 正确；
 - WebUI 使用当前嵌入资产；
-- managed Gateway 恢复 connected；
+- 对每个 enabled managed Gateway 回读精确 Connection 状态、lastError、provider receipt 与 Inbox／Outbox；只有真实回到 `connected` 才接受，不把“进程已拉起”或 restart 成功当成可用；
 - Schedule、Trigger、Message、Inbox/Outbox 没有异常重复或丢失；
 - 一项低风险业务 smoke 通过。
 
 health ok、版本匹配和进程启动都不能单独证明全部业务正确。
+
+Gateway 状态是部署实例事实，不是某个 commit 的固有属性。更新前后都要带 observed_at 重新回读；若仍 `disconnected` 或 `degraded`，保留 incident 与 rollback 入口，不能承诺 restart 后必然 connected。
 
 <a id="rollback"></a>
 ## 回滚

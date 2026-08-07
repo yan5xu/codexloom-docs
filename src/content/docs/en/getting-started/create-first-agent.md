@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 5
 doc_type: tutorial
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: start.what-is-codexloom
 next_page_id: start.first-real-work
 related_page_ids:
@@ -202,3 +202,11 @@ Create a narrow “AI product watch Agent”:
 - **Scope**: verify public sources, record changes and uncertainty, and maintain follow-up questions; do not purchase, publish externally, or present rumors as findings.
 
 It does not need to cover the whole industry. The next page gives it one real job and uses the result to test whether the long-term responsibility works.
+
+<a id="current-create-contract"></a>
+## Current create contract
+
+- The WebUI lists only Providers that are configured and credential-ready. It prefers OpenAI; if OpenAI cannot create an Agent, it selects the first creatable Provider.
+- An empty OpenAI model means the Codex default. A custom Provider needs an explicit model, and the UI defaults to the first catalog item. Omitting the DeepSeek model resolves to the current sole `deepseek-v4-flash` entry.
+- Agent names must match `[a-zA-Z0-9_-]+`; Chinese names are not currently supported.
+- The WebUI requires an absolute cwd; the CLI normalizes its input to an absolute path. The Hub does not expose a separate “existing and absolute” schema preflight, so an unusable cwd can make creation fail when the Codex Thread starts.

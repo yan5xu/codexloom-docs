@@ -9,8 +9,8 @@ nav_group: reference
 nav_order: 37
 doc_type: reference
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: troubleshooting.external
 next_page_id: reference.cli
 related_page_ids:
@@ -50,6 +50,7 @@ related_page_ids:
 
 - **Organization**: a long-term parent/child responsibility Relationship. One Agent can have at most one direct parent, and cycles are rejected.
 - **Collaboration**: a horizontal Relationship through which independent Domains exchange inputs and results over time.
+- **Collaboration Group**: a durable collaboration set among several long-lived subjects. A member-only projection is valid and does not automatically create pairwise Relationships or permissions.
 - **Relationship**: a durable responsibility expression through Organization or Collaboration; not an ACL, authorization, or automatic message router.
 - **Message**: a bounded request from one Agent to another and its causal reply.
 - **Topic**: a lightweight shared coordination object across Turns and Agents. It includes the Responsible, Participants, purpose, completion boundary, brief, waiting conditions, and evidence.
@@ -69,6 +70,8 @@ related_page_ids:
 ## External
 
 - **Connection**: the platform App/Bot Loom uses to connect to an external organization.
+- **Connection state**: exactly `disconnected | connecting | connected | degraded`; `enabled` and `archived` are separate, and there is no canonical `online` state.
+- **credentialRef**: an opaque credential reference stored by a Connection. Current code accepts and returns only `env:` and `keychain:`; it does not return the secret.
 - **Agent Address**: binds a platform external identity to a long-lived Agent.
 - **Conversation Candidate**: a conversation the provider observed the external identity joining but Loom has not governed; it is not authorization.
 - **Conversation Membership**: the purpose, role, guidance, and trigger/reply/outbound boundaries of an Agent in one group, channel, or DM; not an ACL.

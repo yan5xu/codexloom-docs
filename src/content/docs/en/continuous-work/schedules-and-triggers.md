@@ -9,8 +9,8 @@ nav_group: continuous-work
 nav_order: 21
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: continuous-work.goals
 next_page_id: continuous-work.control-and-recovery
 related_page_ids:
@@ -93,3 +93,5 @@ If a provider does not yet support a Trigger, use a low-frequency, time-bounded 
 
 - Should the work run at this time even if no external event occurred? If yes, use a Schedule.
 - Does continuing only matter after a specific external fact changes? If yes, use a Trigger.
+
+Trigger is now present in current main and the running build. The current adapter supports only GitHub PR and workflow-run polling; GitHub is a delivered Trigger provider here and must not be confused with the External messaging-adapter list. A Trigger is a one-shot durable waiting condition: an event asks the Agent to re-read the authoritative source and does not prove the result is satisfied. A Trigger neither changes a Goal automatically nor steers an unrelated active Turn.

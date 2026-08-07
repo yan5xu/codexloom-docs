@@ -9,8 +9,8 @@ nav_group: operations
 nav_order: 32
 doc_type: operations
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: operations.security-and-remote
 next_page_id: operations.update-and-platform
 related_page_ids:
@@ -43,6 +43,8 @@ Codex 登录、Thread rollout 与 Runtime 历史属于 Codex 数据边界，通�
 快照应包含 Loom 业务数据、当前可见 Agent 对应的 Codex sessions、manifest，以及存在时的相关配置；可重建的 SSE event cache 不进入快照。
 
 备份命令完成不代表快照已经通过恢复验证。
+
+普通 backup 不是 “secret-free”。当前实现不会沿 Integration 的 `keychain:`／`env:` credentialRef 去读取对应 secret，但会递归归档 dataDir 下的普通文件，并额外复制 Codex `config.toml`。用户放进 dataDir 的 secret 文件，或 custom Provider 写进 `config.toml` 的 literal credential，都可能进入快照；备份本身必须按 owner-only 敏感数据保护。#42 提出的 `credentials/**` 排除尚未实现，也不会自动清洗 `config.toml` 或任意用户文件。
 
 <a id="retention"></a>
 ## 理解保留策略
@@ -111,3 +113,4 @@ tar -xzf /absolute/path/to/codex-loom-backup.tar.gz \
 - Artifact、Loom state 与 Codex rollout 需要一起理解；
 - provider 已成功但快照较旧时，无法保证外部副作用可安全重放；
 - 备份成功不是业务恢复成功。
+- 普通备份可能包含 dataDir 或 Codex config 中的 secret，必须受限保存和传输。

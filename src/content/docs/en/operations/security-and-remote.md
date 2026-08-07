@@ -9,8 +9,8 @@ nav_group: operations
 nav_order: 31
 doc_type: security
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.parall
 next_page_id: operations.data-and-backup
 related_page_ids:
@@ -45,12 +45,14 @@ Different accounts, file-trust domains, or data boundaries need separate CodexLo
 ## Credentials stay inside protected runtime boundaries
 
 - Keep Codex login in the Codex Runtime;
-- store Integration tokens, App Secrets, and Agent keys in Keychain, environment variables, or a restricted env file;
+- current Connections accept and return only opaque `env:` and `keychain:` credential references; onboarding uses Keychain, while Slack and Parall Gateways still pass secrets to Node through ordinary environment variables;
 - do not put credentials in Profiles, Membership guidance, Threads, Artifacts, screenshots, or bug reports;
 - `CODEX_LOOM_ADMIN_TOKEN` and Connector tokens protect only their corresponding administrative or Gateway operations; they do not give the ordinary Hub complete user authentication;
 - after a leak, revoke or rotate the credential before cleaning up document and log copies.
 
 Membership, trust domain, and allow/block settings are governance information, not encryption, a remote ACL, or secret storage.
+
+`managed:<credential-id>`, managed-by-default onboarding, pipe/FD delivery, and per-Connection migrate/rollback are accepted #42 directions that are not in current main. An ordinary backup may also include secrets stored under dataDir or in Codex `config.toml`; protect it as owner-only sensitive data. There is also no per-Agent MCP-server isolation or multi-Hub federation today.
 
 <a id="remote"></a>
 ## Remote is an experimental Codex capability

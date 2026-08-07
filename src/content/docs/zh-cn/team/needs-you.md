@@ -9,8 +9,8 @@ nav_group: team
 nav_order: 18
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: team.messages-and-topics
 next_page_id: team.owner-role
 related_page_ids:
@@ -90,3 +90,5 @@ Owner 不应成为 Agent 之间的知识中转站。
 3. 能否清楚说明回答具体阻塞哪一步？
 
 三个答案都是“是”，才是清楚的 Needs You。
+
+Needs You 由 Agent 显式调用 loom ask-user 创建；静默阻塞不会自动生成。Codex tool approval 使用单独的 pending-approval 路径，也不会自动创建 Needs You。因此，“当前没有 Needs You”既不能证明没有待批动作，也不能单独证明系统健康。

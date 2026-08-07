@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 1
 doc_type: concept
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 next_page_id: install.build-and-run
 related_page_ids:
   - install.troubleshooting
@@ -47,7 +47,7 @@ CodexLoom 帮你把一次次独立的 Codex 工作，逐渐组织成一支由多
 
 CodexLoom 不包含、也不替代 Codex。安装 CodexLoom 前，需要先安装 Codex CLI，并完成受支持的认证。
 
-当前安装教程会带你检查：
+如果使用默认 OpenAI 路径，当前安装教程会带你检查：
 
 ```sh
 codex --version
@@ -55,6 +55,8 @@ codex login status
 ```
 
 Codex CLI 的具体安装方式、认证入口和版本边界以[安装与启动教程](/getting-started/install-and-run/)当前核验内容为准。
+
+选择不要求 OpenAI 认证的 custom Provider 时，实际 Turn 需要该 Provider 自己的凭据，但不需要再提供一份 OpenAI 登录。Codex CLI／app-server 仍是运行依赖。
 
 <a id="how-to-read"></a>
 ## 文档中的几类信息

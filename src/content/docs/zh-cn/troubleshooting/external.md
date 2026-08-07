@@ -9,8 +9,8 @@ nav_group: troubleshooting
 nav_order: 36
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: troubleshooting.agent-runtime
 next_page_id: reference.glossary
 related_page_ids:
@@ -113,3 +113,10 @@ Loom 会对受管 claim 使用 lease 与 attempt fencing，但 provider 没有�
 提供 Connection ID、Address ID、Membership ID/version、Inbox/Outbox ID、Agent/Turn ID、平台 Conversation/thread 的稳定 ID、时间、去敏 last error 与期望/实际结果。
 
 移除 token、App Secret、Agent key、消息私密正文、成员身份和无关 Conversation。凭据可能泄漏时先轮换，再继续排障。
+
+<a id="live-observation"></a>
+## 当前部署实例观察
+
+截至 `2026-08-07T04:06:36Z`（Asia/Shanghai `2026-08-07 12:06:36+08:00`），本部署实例运行 bf7c201：enabled Lark／Slack／Parall Connections 为 `disconnected`，lastError 为 `connector command stream closed`；GitHub Connections 为 `connected`，#41 与 #42 仍 OPEN。launchd 的反复拉起不等于 provider delivery 可用。这是该实例在 observed_at 时的 live observation，不是 bf7c201 的版本固有行为；内容冻结和生产发布前都必须再回读，若 #42 已合入、运行或 Gateway 已恢复，就更新或移除本段。
+
+当前 backend 仍是 `env:`／`keychain:`。不要把 restart／kickstart 当作必然恢复，也不要建议绕过受管路径或默认要求重新输入 secret；`managed:<credential-id>` 仍是尚未生效的 #42 方向。

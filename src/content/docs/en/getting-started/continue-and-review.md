@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 7
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: start.first-real-work
 next_page_id: agents.long-lived-agent
 related_page_ids:
@@ -138,3 +138,5 @@ This is not a failure. Learning that work does not need a long-term identity is 
 | Preliminary decision | Continue / revise and continue / return to Task or Skill |
 
 The purpose of a two- or three-round review is not to score the Agent. It is to test whether ongoing ownership and context create more value than starting from zero each time.
+
+The current WebUI keeps the Agent directory in stable A–Z name order, supports search, and scrolls the Agent tab to the current Agent. A name is only a mutable human-facing entry point; verify continuity with the stable Agent ID, primary Thread, Profile version, and actual work evidence.

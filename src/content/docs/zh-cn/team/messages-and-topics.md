@@ -9,8 +9,8 @@ nav_group: team
 nav_order: 17
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: team.first-collaboration
 next_page_id: team.needs-you
 related_page_ids:
@@ -89,3 +89,5 @@ Topic 建立后，仍使用带 `--topic TOPIC_ID` 的 Message 向参与者发出
 ## 一句话记忆
 
 > 只需要“问谁、要什么、回什么”，用 Message。需要“谁负责整件事、当前到哪、等什么、何时算完成”，用 Topic。
+
+Topic 已进入当前 main 与 running。它是薄共享协调记录：一个 Responsible、限定 Participants、purpose／completion boundary、versioned brief、waiting、evidence 与 activity；不拥有 Agent execution lifecycle，也不替代 Thread、Goal 或项目系统。Topic resolved 不级联关闭 Message、Goal、Trigger 或 Needs You。

@@ -9,8 +9,8 @@ nav_group: team
 nav_order: 15
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: team.add-second-agent
 next_page_id: team.first-collaboration
 related_page_ids:
@@ -92,3 +92,5 @@ Collaboration：
 - 为同一对 Agent 同时声明两种关系，只求“都写上”。
 
 两种关系都写不清时，先通过真实 Task 观察，不急着声明长期关系。
+
+当前 member-only Collaboration Group 是合法投影；成员没有显式 pairwise edge 时不应导致 Team 视图崩溃。Group 仍只表达持久协作接口，不自动产生 Organization、强制路由或权限。

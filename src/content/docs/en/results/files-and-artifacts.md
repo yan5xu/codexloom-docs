@@ -9,8 +9,8 @@ nav_group: results
 nav_order: 23
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: continuous-work.control-and-recovery
 next_page_id: results.audit-work
 related_page_ids:
@@ -92,3 +92,5 @@ Prefer a redacted copy. Do not directly attach `.env`, SSH keys, cloud credentia
 Artifact ownership and checksum provide integrity and logical-ownership checks. They are not a remote ACL or an encrypted vault. The ordinary Hub API currently has no unified authentication, so do not expose port 4870 to an untrusted network.
 
 File-count, size, type, and provider limits can change with the current product contract. Check the page version and provider rules before sending.
+
+For inbound Feishu/Lark group image messages, the current path stores and exposes only the image_key; it does not provide the Agent with a managed binary download. Governed outbound attachments are a separate delivered capability, and neither direction implies the other.

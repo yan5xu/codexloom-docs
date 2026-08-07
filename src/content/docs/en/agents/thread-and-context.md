@@ -9,8 +9,8 @@ nav_group: agents
 nav_order: 11
 doc_type: concept
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: agents.workspace-and-runtime
 next_page_id: agents.durable-knowledge
 related_page_ids:
@@ -79,3 +79,8 @@ These entries help inspect the Agent, primary Thread, recent history, and durabl
 Create a new Agent or Thread only when responsibility truly splits, intentional isolation is needed, or the original Thread cannot recover, and perform an explicit handoff and acceptance check.
 
 For where to place responsibility, methods, facts, and one-time process, continue to [Profile, Skill, documents, and Thread](/agents/durable-knowledge/).
+
+<a id="manual-compaction"></a>
+## Manual compaction and migration boundary
+
+The primary entries are `/compact` for the target Agent and `loom compact <agent>`; the CLI reference also records the compatibility alias `loom thread compact <agent>`. Compaction runs only between Turns and refuses an active Turn, pending approval, active Goal, or provider-switch state. There is currently no bulk import or adopt command for local Codex CLI Threads created before installation; immediate remote resume is not a bulk migration path.

@@ -9,8 +9,8 @@ nav_group: results
 nav_order: 23
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: continuous-work.control-and-recovery
 next_page_id: results.audit-work
 related_page_ids:
@@ -92,3 +92,5 @@ Artifact publish、Turn completed 或本地 staging 都不能证明文件已外�
 Artifact ownership 与 checksum 是完整性和逻辑所有权检查，不是远程 ACL 或加密保险箱。当前普通 Hub API 没有统一认证，不要把 4870 暴露到不受信网络。
 
 文件数量、大小、类型与 provider 限制会随当前产品合同变化；发送前查看当页版本与 provider 规则。
+
+Feishu／Lark 群入站 image message 当前只保存并暴露 image_key，没有受管二进制下载给 Agent。出站受管附件是另一项已经交付的能力；两种方向不能互相推导。

@@ -9,8 +9,8 @@ nav_group: continuous-work
 nav_order: 22
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: continuous-work.schedules-and-triggers
 next_page_id: results.files-and-artifacts
 related_page_ids:
@@ -90,3 +90,5 @@ Inspect all of the following:
 5. after interrupting, wait for the terminal event;
 6. inspect history, files, Message/Inbox/Outbox, and current provider state;
 7. choose retry, Web Continue, or a new continuation according to the source.
+
+When a mutable Thread RPC such as thread/resume or thread/inject_items times out, the timeout proves only that the local caller did not receive a terminal response; it does not prove the remote effect did not occur. The current Runtime fails that Thread closed for the same CodexHost generation. After a cold rebuild it resumes through the original Message ID, Topic, source Turn, and reply path, avoiding a duplicate root, repeated context, or an action against a successor Turn. Without a safe fence, stop at indeterminate and reconcile before retrying.

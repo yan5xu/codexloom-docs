@@ -9,8 +9,8 @@ nav_group: observe
 nav_order: 25
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: results.audit-work
 next_page_id: external.when-to-integrate
 related_page_ids:
@@ -75,3 +75,5 @@ Capacity 把两类事实放在一起：Thread 实际执行了多久，以及工�
 5. 结合 Domain 边界、真实事故和 Owner 成本，决定是否修方法、调度、Profile 或组织结构。
 
 一次高峰不能证明 Agent 过载，低 Token 也不能证明 Agent 没价值。指标只能帮助提出更好的问题。
+
+同样，Agent idle、队列为空、Message delivered、Topic resolved 或没有 Needs You 都不是独立健康证据。特别是 Codex tool approval 走单独 pending-approval 路径；Overview 需要与 Thread、required Message、waiting、permission stop、provider receipt 和事实新鲜度一起解释。

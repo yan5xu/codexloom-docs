@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 5
 doc_type: tutorial
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: start.what-is-codexloom
 next_page_id: start.first-real-work
 related_page_ids:
@@ -202,3 +202,11 @@ Profile 不会自动授予工具、凭证、文件写入、发布或对外行动
 - **Scope**：核验公开来源、记录变化和不确定性、维护待跟进问题；不主动购买、不对外发布、不把传闻当结论。
 
 它第一次不需要覆盖整个行业。下一页会把一项真实工作交给它，用结果验证这个长期责任是否可工作。
+
+<a id="current-create-contract"></a>
+## 当前创建合同
+
+- WebUI 只列出已配置且凭据就绪的 Provider：优先 OpenAI；若 OpenAI 不可创建，则选择第一个可创建 Provider。
+- OpenAI 的空 model 表示 Codex default；custom Provider 必须有明确 model，UI 默认使用其目录第一项。DeepSeek 省略 model 时收敛到当前唯一的 `deepseek-v4-flash`。
+- Agent name 必须匹配 `[a-zA-Z0-9_-]+`，当前不支持中文名称。
+- WebUI 要求 cwd 为绝对路径；CLI 会把输入归一化为绝对路径。Hub 没有独立的“存在且绝对”schema preflight，不可用 cwd 可能在 Codex Thread 启动时使创建失败。

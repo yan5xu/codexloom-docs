@@ -9,8 +9,8 @@ nav_group: team
 nav_order: 16
 doc_type: tutorial
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: team.organization-and-collaboration
 next_page_id: team.messages-and-topics
 related_page_ids:

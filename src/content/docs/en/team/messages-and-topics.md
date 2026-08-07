@@ -9,8 +9,8 @@ nav_group: team
 nav_order: 17
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: team.first-collaboration
 next_page_id: team.needs-you
 related_page_ids:
@@ -89,3 +89,5 @@ After creating the Topic, use Messages with `--topic TOPIC_ID` to send bounded r
 ## One-line memory
 
 > If you only need “who to ask, what to request, and what to return,” use a Message. If you need “who owns the whole, where it is, what it waits for, and when it is complete,” use a Topic.
+
+Topic is now present in current main and the running build. It is a thin shared coordination record: one Responsible, bounded Participants, purpose and completion boundary, a versioned brief, waiting, evidence, and activity. It does not own the Agent execution lifecycle or replace a Thread, Goal, or project system. Resolving a Topic does not cascade to Messages, Goals, Triggers, or Needs You.

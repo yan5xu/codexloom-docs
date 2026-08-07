@@ -9,8 +9,8 @@ nav_group: reference
 nav_order: 40
 doc_type: faq
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: reference.current-limitations
 related_page_ids:
   - docs.index
@@ -29,7 +29,7 @@ If every task is one-time, unrelated, and needs no long-term responsibility, rev
 
 Yes. CodexLoom is built on Codex CLI / app-server and neither includes nor replaces Codex.
 
-The V1 supported path is to install Codex CLI, sign in with a ChatGPT identity, and confirm:
+The default OpenAI supported path is to install Codex CLI, sign in with a ChatGPT identity, and confirm:
 
 ```sh
 codex --version
@@ -37,6 +37,8 @@ codex login status
 ```
 
 CodexLoom documentation does not ask you to give an OpenAI API key to CodexLoom.
+
+With a custom Provider whose `requires_openai_auth=false`, the actual Turn uses that Provider's own credential and does not need another OpenAI sign-in; the Codex CLI and app-server remain hard dependencies. The create dialog lists only Providers that are configured and credential-ready.
 
 <a id="installer"></a>
 ## Is there a downloadable client or installer?
@@ -114,12 +116,16 @@ Configure and verify the Provider first, then switch the Agent's Provider/model:
 
 The Provider binding belongs to the Agent's primary Thread and is not selected independently for each Turn. A switch is not transparent hot switching. Wait for the Agent, Approvals, Goal, and deliveries to stop safely, then accept it with a small reviewable task.
 
+A custom-Provider model ID remains opaque and case-sensitive. Loom projects a local configuration error only for a non-managed custom Provider whose explicit no-channel or model-not-found error exactly cites the current model ID. A custom-to-OpenAI switch cold-resumes the same Thread, but compatibility handling may clear plaintext content from incompatible reasoning items; do not promise that complete reasoning history remains byte-for-byte unchanged.
+
 <a id="group-bot"></a>
 ## Can CodexLoom run a group Q&A bot?
 
 It can be an External use case, but begin with a long-lived Agent that has a clear boundary. Then configure the platform Connection, Agent Address, and a separate Conversation Membership for each group or channel.
 
 Enable only one test group first and use structured mentions, `reply_only`, and minimum permissions. Do not put an internal high-authority Agent in a public group. A group Bot cannot bypass Sandbox, Approval, credentials, or outbound authorization.
+
+The current External messaging adapters are Feishu/Lark, Slack, and Parall; there is no Microsoft Teams messaging adapter. GitHub is a separate delivered Trigger provider and is not part of this messaging-adapter list.
 
 <a id="cost"></a>
 ## How can I control Tokens or model cost?

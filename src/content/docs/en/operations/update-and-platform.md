@@ -9,8 +9,8 @@ nav_group: operations
 nav_order: 33
 doc_type: operations
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: operations.data-and-backup
 next_page_id: troubleshooting.index
 related_page_ids:
@@ -95,11 +95,13 @@ Confirm:
 - `restart required` no longer appears;
 - dataDir, Agent count, and Thread history are correct;
 - the WebUI uses current embedded assets;
-- managed Gateways return to connected;
+- for every enabled managed Gateway, read back the exact Connection state, lastError, provider receipt, and Inbox/Outbox; accept only an actual return to `connected`, not merely a started process or successful restart;
 - Schedules, Triggers, Messages, Inbox/Outbox show no abnormal duplication or loss;
 - one low-risk business smoke test passes.
 
 health ok, version match, and process startup cannot individually prove that all business behavior is correct.
+
+Gateway state is a fact about a deployment instance, not an inherent property of a commit. Re-read it with an observed_at timestamp before and after the update. If it remains `disconnected` or `degraded`, retain the incident and rollback entry instead of promising that restart must restore connected service.
 
 <a id="rollback"></a>
 ## Roll back

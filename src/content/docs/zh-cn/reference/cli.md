@@ -9,8 +9,8 @@ nav_group: reference
 nav_order: 38
 doc_type: reference
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: reference.glossary
 next_page_id: reference.current-limitations
 related_page_ids:
@@ -81,12 +81,16 @@ Provider 切换不是无中断热切换；先让 Agent、Approval、Goal 与投�
 ./bin/loom thread history research --count 10
 ./bin/loom turn get TURN_ID --json
 ./bin/loom thread interrupt research
+./bin/loom compact research
+./bin/loom thread compact research
 
 ./bin/loom artifact publish --from research \
   --file /absolute/path/result.pdf
 ```
 
 `thread watch` 只是观察；退出 watch 不停止 Turn。interrupt 不回滚已发生副作用。Artifact publish 发布到受管 Thread，不等于公开或外部发送。
+
+`loom compact <agent>` 是主 CLI 入口，`loom thread compact <agent>` 是兼容 alias；Agent Thread 内还可用 `/compact`。压缩只在 Turn 间执行，并拒绝 active Turn、pending approval、active Goal 与 provider-switch state。
 
 Approval：
 
@@ -192,6 +196,13 @@ Goal、Schedule 与 Trigger 只是持续或恢复工作的机制。每次恢复�
 ```sh
 ./bin/loom integration list
 ./bin/loom integration status CONNECTION_ID
+./bin/loom integration archive ADDRESS_ID --dry-run --expected-version N --confirm ADDRESS_ID
+./bin/loom integration restore ADDRESS_ID --dry-run --expected-version N --confirm ADDRESS_ID
+./bin/loom integration delete-address ADDRESS_ID --dry-run --expected-version N --confirm ADDRESS_ID
+./bin/loom integration transfer ADDRESS_ID --to-agent TARGET_AGENT --dry-run --expected-version N --confirm ADDRESS_ID
+./bin/loom integration rollback-transfer OPERATION_ID --dry-run --expected-version N --confirm OPERATION_ID
+./bin/loom integration operations ADDRESS_ID
+./bin/loom integration operation OPERATION_ID
 
 ./bin/loom conversation discover research --all
 ./bin/loom conversation list research
@@ -214,6 +225,8 @@ Goal、Schedule 与 Trigger 只是持续或恢复工作的机制。每次恢复�
 ```
 
 主动发送必须使用已启用且允许 proactive 的 Membership，不能直接传 provider conversation ID 绕过治理。
+
+Address archive、restore、delete 与 transfer 不是同一种可逆性：archive 保留 identity 与快照、restore 只恢复对应 archive 前状态、delete-address 是无 restore 的 terminal tombstone，transfer 保持同一 Address ID 与关联状态；rollback-transfer 只在没有目标侧新活动和版本漂移等 preflight 通过时成立。先运行 `--dry-run`，再用精确 expected version 与 confirm。
 
 <a id="operations"></a>
 ## Remote、备份与恢复前检查

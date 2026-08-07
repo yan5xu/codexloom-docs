@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 27
 doc_type: concept
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.when-to-integrate
 next_page_id: external.feishu
 related_page_ids:
@@ -124,3 +124,13 @@ Membership 是版本化对象。某个 Turn 使用的是消息被领取时的 Me
 - allowlist 与 trust domain 是治理标签，不是完整隔离；
 - Profile 与 Membership 冲突时采用更严格边界，必要时交给 Owner；
 - 不同组织、隐私域或监管域使用不同 Agent。
+
+<a id="address-lifecycle"></a>
+## Address 生命周期不是一种可逆性
+
+- `archive` 保留 canonical identity、Address ID、历史引用和 Membership 快照；普通 enable 不能恢复，只能使用显式 managed restore。
+- `restore` 只恢复对应 archive receipt 之前的 Address／Membership enabled 状态，并要求 version、identity 与 in-flight preflight 通过。
+- `delete-address` 创建 terminal tombstone：保留 Address ID 与历史 Inbox／Outbox 审计引用，但释放 canonical identity，且没有 restore。
+- `transfer` 保持同一 Address ID、Connection／cursor、Membership 与 enabled 状态；`rollback-transfer` 只在目标侧没有新活动、没有版本漂移等 preflight 通过时成立。
+
+这些动作都不会自动授权外部发送，也不能被笼统描述为“全部 preserve identity”。

@@ -9,8 +9,8 @@ nav_group: operations
 nav_order: 31
 doc_type: security
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.parall
 next_page_id: operations.data-and-backup
 related_page_ids:
@@ -45,12 +45,14 @@ Profile、Organization、Collaboration、Membership 和 Topic 都不能授予文
 ## 凭据只进入受保护的运行边界
 
 - Codex 登录留在 Codex Runtime；
-- Integration token、App Secret 与 Agent key 使用 Keychain、环境变量或受限 env file；
+- 当前 Connection 只接受／回读 `env:` 与 `keychain:` opaque credentialRef；onboarding 使用 Keychain，Slack／Parall Gateway 仍会通过普通环境变量把 secret 交给 Node；
 - 不把凭据放进 Profile、Membership guidance、Thread、Artifact、截图或 Bug 报告；
 - `CODEX_LOOM_ADMIN_TOKEN` 和 Connector token 只保护对应的管理或 Gateway 操作，不等于普通 Hub 已具备完整用户认证；
 - 发现泄漏时先撤销或轮换凭据，再处理文档和日志副本。
 
 Membership、trust domain 与 allow/block 是治理信息，不是加密、远程 ACL 或秘密存储。
+
+`managed:<credential-id>`、新 onboarding 默认 managed、pipe／FD 交付与逐 Connection migrate／rollback 是 #42 已接受但尚未进入 current main 的方向。普通 backup 也可能包含 dataDir 或 Codex `config.toml` 中的 secret；必须按 owner-only 敏感数据保护。当前同样没有 per-Agent MCP server 隔离或多 Hub federation。
 
 <a id="remote"></a>
 ## Remote 是实验性 Codex 能力

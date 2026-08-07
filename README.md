@@ -49,21 +49,17 @@ The site validates:
 
 ## Baselines
 
-- Batch 1 product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Batch 2 product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Batch 3 product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Batch 4 product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Batch 5A product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Batch 5B product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Batch 5C product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Batch 5D product facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Installation facts: yan5xu/codexloom@0d835e419388e71e49a44e79bfb8511d26072912
-- Site bootstrap: codexloom.ai@d2b240fdaf27523d6c13772b79477259391401d2
+- Current product facts:
+  `yan5xu/codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8`
+- Mutable External observation:
+  `2026-08-07T04:06:36Z` (`2026-08-07 12:06:36+08:00`)
+- Site bootstrap: `codexloom.ai@d2b240fdaf27523d6c13772b79477259391401d2`
 
-The authoritative locale files and their SHA-256 values are recorded in
-[`content/CONTENT_BASELINE.md`](content/CONTENT_BASELINE.md). Content checks fail
-if a page differs from that frozen baseline or if the English and Chinese page
-contracts diverge.
+The current 40-page/80-file contract is described in
+[`content/CONTENT_BASELINE.md`](content/CONTENT_BASELINE.md). Exact SHA-256
+values are enforced by `scripts/check-docs-content.mjs`; checks fail if a
+page differs from that candidate or if the English and Chinese page contracts
+diverge.
 
 ## Commands
 

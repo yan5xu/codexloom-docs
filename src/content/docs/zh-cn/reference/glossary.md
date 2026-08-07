@@ -9,8 +9,8 @@ nav_group: reference
 nav_order: 37
 doc_type: reference
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: troubleshooting.external
 next_page_id: reference.cli
 related_page_ids:
@@ -50,6 +50,7 @@ related_page_ids:
 
 - **Organization**：长期上下级责任关系。一个 Agent 最多一个直接上级，关系拒绝环路。
 - **Collaboration**：独立 Domain 之间长期交换输入和结果的横向关系。
+- **Collaboration Group**：多个长期主体之间的持久协作集合；member-only 投影合法，不自动产生 pairwise Relationship 或权限。
 - **Relationship**：Organization 或 Collaboration 的持久责任表达；不是 ACL、授权或自动消息路由。
 - **Message**：一个 Agent 向另一个 Agent 发出的有界请求与因果回复。
 - **Topic**：跨 Turn、跨 Agent 的轻量共享协调对象，包含 Responsible（负责人）、Participants（参与方）、purpose（目的）、completion boundary（完成边界）、brief（当前说明）、waiting（等待条件）与 evidence（证据）。
@@ -69,6 +70,8 @@ related_page_ids:
 ## External
 
 - **Connection**：Loom 用哪个平台 App/Bot 连接外部组织。
+- **Connection state**：精确为 `disconnected | connecting | connected | degraded`；`enabled`／`archived` 是独立状态，不存在 canonical `online`。
+- **credentialRef**：Connection 保存的 opaque 凭据引用；当前只接受／回读 `env:` 与 `keychain:`，不返回 secret。
 - **Agent Address**：平台外部身份绑定到哪个长期 Agent。
 - **Conversation Candidate**：provider 观察到外部身份已加入、但 Loom 尚未治理的会话；不是授权。
 - **Conversation Membership**：Agent 在具体群、channel 或 DM 中的 purpose（目的）、role（角色）、guidance（行为准则）与触发/回复/外发边界；不是 ACL。

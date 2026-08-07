@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 29
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.feishu
 next_page_id: external.parall
 related_page_ids:
@@ -42,9 +42,9 @@ related_page_ids:
 仓库当前的 Slack App manifest 不包含 `files:write`。如果要发送附件，需要在 Slack 手动补齐该 Bot scope，并重新安装 App 到 Workspace。以后每次增加 scope 也都要重新安装，旧 token 不会自动获得新权限。CodexLoom 使用 Socket Mode，不要求公网域名或 webhook。
 
 <a id="add-integration"></a>
-## 在 CodexLoom 添加 Integration
+## 在 CodexLoom 添加 External integration
 
-在 WebUI 打开 **Integrations → Add integration → Slack**：
+在 WebUI 打开 **External → Add integration → Slack**：
 
 1. 输入 Bot token 与 App token；
 2. 等待 Bot、Workspace、Socket Mode 与 scope 检查通过；
@@ -52,9 +52,9 @@ related_page_ids:
 4. 选择 Bot 已加入的测试 channel，或先建立仅私聊连接；
 5. 写清 channel 的 purpose、Agent role 与 guidance；
 6. 先复核 Membership，再显式启用；
-7. 确认 Connection online/connected。
+7. 确认 Connection 为 `connected`；`enabled`／`archived` 是独立状态。
 
-Token 应进入操作系统 Keychain 等受保护的凭据存储，不应出现在 Thread、文档、截图、配置文件或进程参数中。
+当前 onboarding 把 Token 写入操作系统 Keychain，Slack Gateway 仍会通过普通环境变量把 secret 交给 Node。Connection 只保存 opaque `credentialRef`；不要把 Token 写入 Thread、文档、截图、配置文件或进程参数。受管文件 backend 尚未进入 current main。
 
 <a id="channel-boundary"></a>
 ## Channel 消息边界

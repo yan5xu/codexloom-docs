@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 3
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: install.build-and-run
 next_page_id: start.what-is-codexloom
 related_page_ids:
@@ -108,7 +108,7 @@ git rev-parse HEAD
 本页核验的 commit 是：
 
 ```text
-0d835e419388e71e49a44e79bfb8511d26072912
+bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8
 ```
 
 然后重新运行：
@@ -265,3 +265,8 @@ CodexLoom 当前普通 HTTP API 没有统一认证，且正常模式实际监听
 - [返回安装与启动教程](/getting-started/install-and-run/)
 
 如果问题涉及未公开数据或凭证，请不要直接发布；先提供经过清理的最小复现信息。
+
+<a id="provider-auth-branches"></a>
+## Provider 与认证分支
+
+默认 OpenAI 路径需要 Codex 认证；`requires_openai_auth=false` 的 custom Provider 使用自己的凭据，不需要另一份 OpenAI 登录。创建对话框只显示已配置且凭据就绪的 Provider。若 custom Provider 返回 no-channel 或 model-not-found，Loom 只会在错误精确引用当前大小写敏感 model ID、且 Provider 不属于受管目录时，把它投影为本地配置错误；managed／builtin Provider 保留原始 Provider 错误。

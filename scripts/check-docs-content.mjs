@@ -11,11 +11,11 @@ const locales = [
 ];
 const errors = [];
 const currentProductBaseline =
-  "codexloom@0d835e419388e71e49a44e79bfb8511d26072912";
+  "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8";
 const externalProductBaseline =
-  "codexloom@0d835e419388e71e49a44e79bfb8511d26072912";
+  "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8";
 const installationProductBaseline =
-  "codexloom@0d835e419388e71e49a44e79bfb8511d26072912";
+  "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8";
 
 const expectedPages = new Map([
   [
@@ -49,7 +49,7 @@ const expectedPages = new Map([
     {
       pageId: "install.troubleshooting",
       navOrder: 3,
-      sectionCount: 12,
+      sectionCount: 13,
       codeFenceLines: 30,
       verifiedAgainst: installationProductBaseline,
       previous: "install.build-and-run",
@@ -75,7 +75,7 @@ const expectedPages = new Map([
     {
       pageId: "start.create-first-agent",
       navOrder: 5,
-      sectionCount: 9,
+      sectionCount: 10,
       codeFenceLines: 6,
       verifiedAgainst: currentProductBaseline,
       previous: "start.what-is-codexloom",
@@ -153,7 +153,7 @@ const expectedPages = new Map([
     {
       pageId: "agents.thread-and-context",
       navOrder: 11,
-      sectionCount: 6,
+      sectionCount: 7,
       codeFenceLines: 2,
       verifiedAgainst: currentProductBaseline,
       previous: "agents.workspace-and-runtime",
@@ -179,7 +179,7 @@ const expectedPages = new Map([
     {
       pageId: "agents.model-provider",
       navOrder: 13,
-      sectionCount: 8,
+      sectionCount: 9,
       codeFenceLines: 4,
       verifiedAgainst: currentProductBaseline,
       previous: "agents.durable-knowledge",
@@ -369,7 +369,7 @@ const expectedPages = new Map([
       pageId: "external.conversation-model",
       navGroup: "external",
       navOrder: 27,
-      sectionCount: 8,
+      sectionCount: 9,
       codeFenceLines: 8,
       verifiedAgainst: externalProductBaseline,
       previous: "external.when-to-integrate",
@@ -481,7 +481,7 @@ const expectedPages = new Map([
       pageId: "troubleshooting.agent-runtime",
       navGroup: "troubleshooting",
       navOrder: 35,
-      sectionCount: 9,
+      sectionCount: 10,
       codeFenceLines: 10,
       verifiedAgainst: externalProductBaseline,
       previous: "troubleshooting.index",
@@ -495,7 +495,7 @@ const expectedPages = new Map([
       pageId: "troubleshooting.external",
       navGroup: "troubleshooting",
       navOrder: 36,
-      sectionCount: 9,
+      sectionCount: 10,
       codeFenceLines: 8,
       verifiedAgainst: externalProductBaseline,
       previous: "troubleshooting.agent-runtime",
@@ -564,323 +564,323 @@ const expectedPages = new Map([
 const frozenHashes = new Map([
   [
     "en/index.md",
-    "906336f2a0a3db17809afcce5b741a1522dbb238b895c318fc6e53afe2aee1df",
+    "ca1784df45b6dbaf2e02942eedb3c17ad684a40382fc62ac777f47d37393853b",
   ],
   [
     "en/getting-started/install-and-run.md",
-    "92c10fc494b40448fce05cf70a4155f339e0cfc588f012d7152a299a7b342a95",
+    "82dd3d76a6e9f9f79da034f2e509a50e605691b62287cd3ccfa8c0e822a2412c",
   ],
   [
     "en/getting-started/troubleshooting.md",
-    "e2be9c6c056f0b0e065ff924ab9b0d7ca5d88e7b085f9abeeaa8a5bb259fe89d",
+    "ccaf2441ac1703101728bdfcf2eb1e5520e24ad76b21c1fb7072ddde86394e9e",
   ],
   [
     "en/getting-started/what-is-codexloom.md",
-    "415f69b0a81717ecf2d928fc0a46feb8a98f5fb39314602113da75d70a193619",
+    "e42bb8f10b4dcf942a7f1155ab46662134d6fe6c0dbb450869a7eb5c2c09af76",
   ],
   [
     "en/getting-started/create-first-agent.md",
-    "4da5761f86cdd75aa43d9f5e6103eb6f151fadb94667c6862795b28ce93c7ecf",
+    "da5949429005c7821aa9ded65437f7723ae346adf1960a8e8dd1ff592d221081",
   ],
   [
     "en/getting-started/first-real-work.md",
-    "a6e62e8c2f809f3388e7fdcb322c8292e7deabff5e53b2108d9df2cecd76ae02",
+    "eb1ea5eb5a3c9ff20505d3df331f9e685573f9fe6ebb6bc915f506657dfc4739",
   ],
   [
     "en/getting-started/continue-and-review.md",
-    "0224175eb124ffc15fff069fac568eb38e606aabcce9208905fdbfb5faee5bb3",
+    "597d1a282d6caccbb93f7d4f2190965a326ee225054e1eae1e78fbe7d6abfc23",
   ],
   [
     "en/agents/long-lived-agent.md",
-    "c66e29548feb2dfb9fa606693befd7f4933bc8cdf33d2985a905581d11072d10",
+    "c62af86ecde35683d7531f8beb637ff4bbb453c289a6a73b97902db7d151fbc8",
   ],
   [
     "en/agents/profile.md",
-    "371e4c46a6070b702a7ac0da458c8e2893058f181606a5b07ca1ace9446e8d60",
+    "754c9376b4617d1b006495232bf29105c713a5af6eed53238b290d0176d63ab8",
   ],
   [
     "en/agents/workspace-and-runtime.md",
-    "c115b281764411fd7c631d172efba81479055db7538822df53d8c69c9c6c2eea",
+    "859445e88311eb6b1193d9195e26e24ca469c8b26f2cd8efd3bc385014e242b7",
   ],
   [
     "en/agents/thread-and-context.md",
-    "9d2a86bea09cd81ea493bf12f9807aeada7bec1a5da0748680f71cf65772a813",
+    "cb6a0f1b36f0d579c549299a222804314bed0031fa4e244e6110e94e44127edf",
   ],
   [
     "en/agents/durable-knowledge.md",
-    "f456c4ef17761c2a39b20b37457335a4ada2861e4c6c2881a5e01901b5476718",
+    "21419fe210df5a7fa6ef53fa9ac5af098770311af49fcc1bf9cf79975c963117",
   ],
   [
     "en/agents/model-and-provider.md",
-    "29f4b0b543238860a653f9aca7a1891683c1e8266f833ad8aca508a7e3f57172",
+    "554d8d8994799543db752bba81115f3c788882d0d12528e3acf0732f206ac26b",
   ],
   [
     "en/team/add-a-second-agent.md",
-    "eaaf9999159ccfb068629ac3b88111b47e9d5ff7e1a021d7bf59a8a3e88e9368",
+    "bc71121dd76434bebb13cdcde9c666c6fa450853a31a3d2cef272aa2c48a8e95",
   ],
   [
     "en/team/organization-and-collaboration.md",
-    "cd572a2e3c146db7730dcfcaee58ce0b05f0c27834c4b57b41aaab55ccaa9a8f",
+    "7395138c963103ea116dd141efc3e15efe22cbfa993fc411f9a4e536bd538dfc",
   ],
   [
     "en/team/first-collaboration.md",
-    "e8a46bd9d40e09e1e525f242b5b1185f1039095a0a79797c940bdd7780d51a90",
+    "dd00893856cc1835d15bffe4f6e141fa8c935f5b40ea33b69fab7ae51ab8c181",
   ],
   [
     "en/team/messages-and-topics.md",
-    "4e0cd64115216c4a640f09c5933750f77cfd2edf620cb7f39e65e21e0e80e33b",
+    "1c44dea5297448aa094b5e9e3786c3d52f5275100e02276fd5e507b5cfa2d8df",
   ],
   [
     "en/team/needs-you.md",
-    "93b8a34251fe75066701c6b653ab316f8c4a75f482af7403c7c7952294fca6a5",
+    "1c51f37c5f6ad14d581906c2eb48dacab8452b4b9c3eeb8a642a111f950a9f43",
   ],
   [
     "en/team/owner-role.md",
-    "8a37a7af7dc114873a0ab08f507f5e70f1d7e7ed123354f1ff18be12168f31b0",
+    "4fcb26c309356836b095f5a9222930784d31dc6862a4783a827c079df89beea9",
   ],
   [
     "en/continuous-work/goals.md",
-    "79773d258c9940978eba299af8d566c593fd905ba501c29f1aec34ee485a9382",
+    "3eb6bc2aba80a3a194ec4dd5938660fb35d53a4eb3de9757fc3fb9a63525c2e3",
   ],
   [
     "en/continuous-work/schedules-and-triggers.md",
-    "5b5b6f96b66de9e5b1af17a390789a013d63afdacafe415af4b64d468eab9795",
+    "52c247ffaee790be6f7ca624e23a8408e8228e66fd6dc71361fcc849baf0b56d",
   ],
   [
     "en/continuous-work/control-and-recovery.md",
-    "6c3d883857b435416edf431f0ea24990693eeb37191543bfd2b7c04f3afcd0ff",
+    "29bf921c98795ee07e2de45f395888401be7be54117b51cea2060824aa565b7d",
   ],
   [
     "en/results/files-and-artifacts.md",
-    "b3e331eb85be93c070e7f737c9e68fd83ad035509b024460a40040c8717408ce",
+    "d59fd555e4b476d2ff79cfc1928afd35bfa8c3cd54d3aded0326313df2b20fc9",
   ],
   [
     "en/results/audit-tools-and-results.md",
-    "934c4c0d0d1c1ede40ba53ae224a832778008abcddf7677decc257237354479c",
+    "2807636d95a2d52917ceaaa714ba0ea5e45727259f5f5ebd22d2140580868480",
   ],
   [
     "en/observe/overview.md",
-    "c4f30dcff549df9731ee16be73e52bfbccfc84a85c7a3113a9edc6cc889fff40",
+    "45691a53ff100064b4b8e5d1e59b6418142d75048450777a0e414867fc1b81c8",
   ],
   [
     "en/external/when-to-integrate.md",
-    "1934f139e97ef52847867543dc74f8b797c9bca339269ac6a3cf9e3a90009a40",
+    "959650ad14661e529cc2931775ea4441dad3665df7fc2a724de4bac148246f86",
   ],
   [
     "en/external/conversation-model.md",
-    "0a23662ea0834efb97c1fc167a0b5853e63683ff6fc8802f0c529d17c9c2cc99",
+    "9b3ceaa24cc11c1aa1bb77c4aa128600113c6f876ac69259a7a527be309df68a",
   ],
   [
     "en/external/feishu.md",
-    "b071a4fa2973cf678830694607ebb85d27f18102e9d4abd17d7a6cb6c1fe53a7",
+    "f1c2a990e823062296b50c3124969f0d75ea39c259a17f6449695bfff3f688ca",
   ],
   [
     "en/external/slack.md",
-    "c3cadb1635bf6a86958500e65dc17c3c4282cd3a32f2aa972be39a54b0d4c16f",
+    "6af5227f74d9f6b4bdb0f62b5a576918164b2b2504e64e8820260165b78faa10",
   ],
   [
     "en/external/parall.md",
-    "7187606bd81ca7e10da49b0c82d7b4c8aa6f497d6379e467f6e51ae7ac6db64d",
+    "b67c4223042f96d345ea35d6614ca4d3f3b0c50ebc6323c60d59846e5de26074",
   ],
   [
     "en/operations/security-and-remote.md",
-    "9f13d5c841e15333a39627c1454a710f236efa5cde8ca8f6369a5dbd72fbcce2",
+    "36c7ea2321d75376f83c80f12eb367c20d05cb5cfb84367acba870dcceb0b4f8",
   ],
   [
     "en/operations/data-and-backup.md",
-    "e8285a4265e018f5adf9584579b1325eec3624dfc1c71a0eea7bcd38fc000a6f",
+    "c5dd5ad83a275f368f3fd8a6b195dabc0ca61f3b91a6ffbc1d48a6a5af3aaecc",
   ],
   [
     "en/operations/update-and-platform.md",
-    "fed5d0a928c3cd3d82c5b4249ff02fa88047f745c5b6fcc12e04e8f04d41f4d9",
+    "fe4cf73ce8c90439d3caab7f002f6d41160d9a538f4e5d99b59546386196db48",
   ],
   [
     "en/troubleshooting/index.md",
-    "b7ccf170a2136f1efe9abbc1dd88445b15a5f9fcb664edf79a5d4b2dd918ecc4",
+    "ce0069e994bc49b6ea7563dbd33e1659e473e5b3aa578854ad6b5b29df50c591",
   ],
   [
     "en/troubleshooting/agent-and-runtime.md",
-    "065784a80b3545891c247b2fa2fd50550f7a7ae6edddc185f42db7fed4f18945",
+    "ff3dacb836ea407ab0ddfdc53bb0437d27316968e7740038e9fb544005498bb0",
   ],
   [
     "en/troubleshooting/external.md",
-    "880151010c7f358a06f89109ae46582bee9fc1c47f6523f2689c940de8a89cef",
+    "b4fecc3f1b201f6663e6f3f6f1d6f2a0c06f5b512b69467bf320455a778169a2",
   ],
   [
     "en/reference/glossary.md",
-    "d276c0bf00d1685ca720efa26e9b830aef26b811db82886e612e88d98b782542",
+    "53f9ba98c955090a31ac8f88ea1b91a9ecfdc08bd78917b3e3ec18210c72fe51",
   ],
   [
     "en/reference/cli.md",
-    "acf4f5de5f628b80d6c14c82a5802d25125d6da6f25df9f142099f163cd45146",
+    "ebb3b6b267b7d398354fddb397a6d007d2052c616692f3d5b0b46c51797dc2c0",
   ],
   [
     "en/reference/current-limitations.md",
-    "dc43080ed7335478281edefe11bd15b6d597565dd7e3b2e0eb5d9013c6bc28a3",
+    "0ecdaf0ccc02e1e1ebae7b0871094c70fd4b8e81562fa254153e1a37ec8482e9",
   ],
   [
     "en/reference/faq.md",
-    "4884e25983693a2af2bba6a088d0199d529879826c550309a35432fa0d0727b3",
+    "457398895ac265bae6987f71f6ef8ba9f998df30881dcbb805982b85fd30530e",
   ],
   [
     "zh-cn/index.md",
-    "eec0411e0e4bed336c0e39397281fb2c983db6468aee47e47a9d0626c8a74d28",
+    "411e8b44f37eae64bd5065ba9aa2a94fce9c44ed05bc2fc1904860365a0aea43",
   ],
   [
     "zh-cn/getting-started/install-and-run.md",
-    "badce8115a7df9e3885ba27f87f6c5d64e5da470ad082039a0dea206f73655c4",
+    "41558321409d6fd863cb2bb90213893bff994a4c389a2f0ff11269d2bd0d5393",
   ],
   [
     "zh-cn/getting-started/troubleshooting.md",
-    "3347057688a2676509168e99234256f9250f801b4574b01eff4d6d5e56c7af9e",
+    "b047cd1e3ddc9d101f9c83c7e093c1abc852213bf7ab79aa87928dd918c362d5",
   ],
   [
     "zh-cn/getting-started/what-is-codexloom.md",
-    "e275ea7cfe4a72bbd7a0c799f603355b0d0496b5df253197c60ae772b6cbaf54",
+    "36252f1261628b7ce0aacdc53a4862e552b842c19bf021ab18403b70708b475e",
   ],
   [
     "zh-cn/getting-started/create-first-agent.md",
-    "2f896f7be8ccd87ad30f5b59e24de2f581cffb87c1f7680aeb5a7ec491769deb",
+    "dbaf801b5da7cb4d50f52c344a2a4c9482b90e3930fc8c63b0e3322d5f7a78b7",
   ],
   [
     "zh-cn/getting-started/first-real-work.md",
-    "6c1fc73691de967bb10c34f074ada2a3b7f33f2d5fd0a623e3d332bbd15f34a0",
+    "874940cfb3b2d996236b5af6d4916b1beaaf0a74c4df1efa501924a34af96200",
   ],
   [
     "zh-cn/getting-started/continue-and-review.md",
-    "d5a35d4c199e2b906ba6f72529c82dfb2aaafd42fe4ce87a7306e30700c363c4",
+    "9ece2bded1bf56a3b0e3dd761b0d8b1711a862e89a2dd043301503522c9432ba",
   ],
   [
     "zh-cn/agents/long-lived-agent.md",
-    "8d764ec48c160af1897c0ea0ecd462c58372ccb8663a4eadd4e7b04e26a687ef",
+    "dd8f5eab042d6cfd3ebd96b8054734d22b3794dd0f1ca5119e3c89c36ba4b82f",
   ],
   [
     "zh-cn/agents/profile.md",
-    "42ce5b982b93b4743603015cc58362969fb749434dfe27f88122563e77918319",
+    "a6a6d8e400b286a4f39d001044f5ad0a6d0a19847e01afaa07bc52f9ba772b9a",
   ],
   [
     "zh-cn/agents/workspace-and-runtime.md",
-    "db3d51559720185b024467ee067d63a60ac516f26d56230fc8a29160eeabf099",
+    "5cbf00a82ea98f3c6ed7c0e1784ce138b747a38d5ea9388e847140bb12537f88",
   ],
   [
     "zh-cn/agents/thread-and-context.md",
-    "613669481c8ed0db2fdedea53c8dfddc6d6bfed834f777ccae00d0db4f8aad1c",
+    "d1cde4b6245a6067ee29fea1d903da8b1cdb86f48b3cf65f71cfd0dd493ce1b7",
   ],
   [
     "zh-cn/agents/durable-knowledge.md",
-    "326205bd566348411dd562a49e3f245e3d77435d87ef935e8a0179c6f17d7a8b",
+    "245d7d9ef1fe5e0cd374732ac193031f5458ebce309d099b599397eeac1c636b",
   ],
   [
     "zh-cn/agents/model-and-provider.md",
-    "dfef2ee49c6f512a94d7ba4f7fa797b879586010e0901d4c010291904c8110df",
+    "223eb8704c19a8d62607ad43c604cfc740e18f954964619a04c11ab14bcf54e2",
   ],
   [
     "zh-cn/team/add-a-second-agent.md",
-    "7b8e0210c8557821331adc854cbbb32cb87f5dc4e9867dd6322c086e48400488",
+    "91ae557ea3093c75de992b1ee4479258173605b25d07b9dbd45b4da9dcd00957",
   ],
   [
     "zh-cn/team/organization-and-collaboration.md",
-    "dfab2bcefd80698d446a1d91de6f49e80f7973717d23b4437a3e73d4ba36636b",
+    "535240cc1f736e39d148ecf24253fcf4e045454fbcdc8d8a2df39abe75a345f6",
   ],
   [
     "zh-cn/team/first-collaboration.md",
-    "bc35d04bcca7b6891650bc8ce9d1caf563111c7f5677578cead64774b629a1c7",
+    "f8204c2df9a9912db372afc27def3c5b26b2a5b4007519ca041e2936ca12a283",
   ],
   [
     "zh-cn/team/messages-and-topics.md",
-    "dd59306294f93ab9c1b9f1c37f60eeaf2237ea109b030044212d119f181f47cd",
+    "cd4eb0e4f56473f6047672e059801ce53653dffebc18e4d90ad3853348f3d843",
   ],
   [
     "zh-cn/team/needs-you.md",
-    "2507faa41cd4a90e5e745ecc63c0890d0384ebb9e19412ae18dfc9476d4ffe62",
+    "1745c49913c022b45fce11c646953843a25708dd8c7859cb94143ad40c4069df",
   ],
   [
     "zh-cn/team/owner-role.md",
-    "5eab48d87db4d7f79f3470bf377c9ad29d6eb42b44c349fec405a243e907121f",
+    "bd77671f73a06b5cfe7dbcd9cb3e65ef5f6827ef23920c88f4f57e85ceb7b6b5",
   ],
   [
     "zh-cn/continuous-work/goals.md",
-    "400d331f52629533cd2669cb8b66fb20dab79a0cb2f5c2cbc8f1db400f13b739",
+    "68c8c6fa593e22b44410caec54fecd3bae104b3c6b5c17292f5f279246251c2a",
   ],
   [
     "zh-cn/continuous-work/schedules-and-triggers.md",
-    "b8dfdee83a5a49c117ea5a1b70e5ee45ca8794a90d8b6a0f2303781196b414e3",
+    "c78e701e4e998c6ec9d0e946cb2bec665eaed623e48b7f4e35e0932698e7788f",
   ],
   [
     "zh-cn/continuous-work/control-and-recovery.md",
-    "8ffbdbe754001cfb26263df60c9617c2e80d776aab67fec4fa53350e9488a13b",
+    "eaeb6d456e8732ce080fb848a1223ba0c81035c1283b25d0ff8d7e5c7f74337e",
   ],
   [
     "zh-cn/results/files-and-artifacts.md",
-    "ba006b8727475bc1c99a177d59cdeaf7123292cc0e8c3c3e3d515e951e8e0cb3",
+    "039b737ce3aabeca9bc188918cf7de1c88146c39200e31528ba6a1ea03e78a8b",
   ],
   [
     "zh-cn/results/audit-tools-and-results.md",
-    "25d30fc02aeacc6616035139d10d0ce4df2c6cf11eef438983364c1612b08c95",
+    "14c28bf47c8ea7d0129066aca958a64ad7d9a2db405c97d2818d2b4baabe8af3",
   ],
   [
     "zh-cn/observe/overview.md",
-    "9352bab52e5d1f4a5c0b48658e6e8469f81a5bd8a9ccac633edafd7d2166f4e6",
+    "aec8d9568d193c3a7e3d69c87a20fbec1bfbf6956aca623e041d1ebb800ed173",
   ],
   [
     "zh-cn/external/when-to-integrate.md",
-    "51a7ad1a672d5a71d0dbdb119ba26ec9b4f80e7b528c7f9e70275f97885203cd",
+    "93479864a587e5bff093143f02223e19890475668636a9dfdac53b1fb13d6af4",
   ],
   [
     "zh-cn/external/conversation-model.md",
-    "130a33b4fcb3c9b8dae9f319a687db9b9d75236b8c62ff41f863bd40db5a5cd0",
+    "6b72c3a4ce3e4c90550c26fa4fa24896b7fca4920ea6ac67d5386a5c30ef8792",
   ],
   [
     "zh-cn/external/feishu.md",
-    "bda9b9cb6912dbdf330d6ea737d79fe46708982f000c20ce8071aac2905a40de",
+    "9dc4e07d1cb37f8acbfdc7e7d575def8f24cbe02e5e1a141c80c2eb180b2e405",
   ],
   [
     "zh-cn/external/slack.md",
-    "98ebcb2201992f7ca945dcfc785f762db934107808803e8561562f5608f72089",
+    "660ad7256729215a682e77a34d7e82c4b10f16748e7e78b7b11de251b1a122b3",
   ],
   [
     "zh-cn/external/parall.md",
-    "348dce036d67688e040bef99a779fb0924a4a90047f3abf27b9af226cee11a1a",
+    "8f8ea9f59ff4897588137dc7f4de8a428e04989fdc45295f63e65af6e2c566c8",
   ],
   [
     "zh-cn/operations/security-and-remote.md",
-    "f757a58c7f3fd5ffd3145e44e5e72f0b99154059cb33111e9966acbc6fe45272",
+    "d9cbdf73a576d08d272effb105164757cf9e1331a69574f4bd2783f7fff37220",
   ],
   [
     "zh-cn/operations/data-and-backup.md",
-    "e4f28e2b383bc8473edeec001a00e944067d6c5b787771a5ff48c40ad6963117",
+    "b112818e210f5c8d04224c67ceeef0f42725316bf47e2aef71878ea00642932f",
   ],
   [
     "zh-cn/operations/update-and-platform.md",
-    "c52104b544fa74a05fb03e13fac64fa75306b74fcfc0889493b7fe43c97e9a49",
+    "9cf97cffb734aeba454d8870537bc363e32e8a6d5f08b20be430adc2d4b50e76",
   ],
   [
     "zh-cn/troubleshooting/index.md",
-    "a6de04c6f2c6cd7d1020aa4aa09fb8e9efde783795cef04cee5fca81b84f9ee0",
+    "7d7813c54bcb63ef333f3761e8e76764166daf02919d411b6b64b1e9e2b38c37",
   ],
   [
     "zh-cn/troubleshooting/agent-and-runtime.md",
-    "3fa79d08700d4ce6433da8cb15041ce2e59e4942da637c86c71c65a2bb5dbb4e",
+    "a2ccfeeb20f2a96501be08e0cd2ad1fc956c699f4ab0ae0b52823c8e9beabb75",
   ],
   [
     "zh-cn/troubleshooting/external.md",
-    "49172466750cfaa37ee4838890371d104fea433e69a792b02e8ebb49231a65ed",
+    "15bd42fb0c36ba95e3ab40eb29ef80d2925eafd1738c0beb918235ec9deac867",
   ],
   [
     "zh-cn/reference/glossary.md",
-    "5a3c6ffb1e3c5b8e10d9f7d14137bc740a40171c3b0e54f5e1d642ef619dd779",
+    "0feb179353dfbfb8ee33a971c58def6a4c82f706d13a905c954037e49f15be42",
   ],
   [
     "zh-cn/reference/cli.md",
-    "40b356d73051e2ea926891e3bf3e56244263d7957c590c906d88ca28ca2babdf",
+    "9d9aa3d7025fa00cb97db440ccd869dc9f246725c9fdcfeb1440012acb302847",
   ],
   [
     "zh-cn/reference/current-limitations.md",
-    "29cc71cc0275a77e71b086dcd7be91d87c28e1a0fa656dc035c86ba2d9136953",
+    "8ed0fd476963b04d725731aba3677fd38df288f209b2bdf75e00b4b03464f065",
   ],
   [
     "zh-cn/reference/faq.md",
-    "7c24129b38ff5f39ee56a959f03a356709101cb167bea64c718e6c5618f44298",
+    "70386ba6b2f2023a0b68e37b77aab8bbe402e3c9d89de81a17e464fd8bbe372b",
   ],
 ]);
 
@@ -1108,12 +1108,12 @@ for (const [label, pages] of [
   );
   if (
     batch1Pages.length !== 5 ||
-    sectionCount !== 38 ||
+    sectionCount !== 39 ||
     codeFenceLines !== 12
   ) {
     errors.push(
       label +
-        ": Batch 1 must contain 5 pages, 38 section ids, and 12 code fence lines",
+        ": Batch 1 must contain 5 pages, 39 section ids, and 12 code fence lines",
     );
   }
 
@@ -1130,12 +1130,12 @@ for (const [label, pages] of [
   );
   if (
     batch2Pages.length !== 6 ||
-    batch2SectionCount !== 44 ||
+    batch2SectionCount !== 46 ||
     batch2CodeFenceLines !== 18
   ) {
     errors.push(
       label +
-        ": Batch 2 must contain 6 pages, 44 section ids, and 18 code fence lines",
+        ": Batch 2 must contain 6 pages, 46 section ids, and 18 code fence lines",
     );
   }
 
@@ -1196,12 +1196,12 @@ for (const [label, pages] of [
   );
   if (
     batch5aPages.length !== 5 ||
-    batch5aSectionCount !== 38 ||
+    batch5aSectionCount !== 39 ||
     batch5aCodeFenceLines !== 24
   ) {
     errors.push(
       label +
-        ": Batch 5A must contain 5 pages, 38 section ids, and 24 code fence lines",
+        ": Batch 5A must contain 5 pages, 39 section ids, and 24 code fence lines",
     );
   }
 
@@ -1240,12 +1240,12 @@ for (const [label, pages] of [
   );
   if (
     batch5cPages.length !== 3 ||
-    batch5cSectionCount !== 25 ||
+    batch5cSectionCount !== 27 ||
     batch5cCodeFenceLines !== 22
   ) {
     errors.push(
       label +
-        ": Batch 5C must contain 3 pages, 25 section ids, and 22 code fence lines",
+        ": Batch 5C must contain 3 pages, 27 section ids, and 22 code fence lines",
     );
   }
 
@@ -1287,5 +1287,5 @@ if (errors.length > 0) {
 console.log(
   "Docs content contract OK: " +
     allPaths.size +
-    " paired logical pages, 2 locales; Batch 1 = 5 pages / 38 section ids / 12 code fence lines; Batch 2 = 6 pages / 44 section ids / 18 code fence lines; Batch 3 = 6 pages / 40 section ids / 12 code fence lines; Batch 4 = 6 pages / 41 section ids / 18 code fence lines; Batch 5A = 5 pages / 38 section ids / 24 code fence lines; Batch 5B = 3 pages / 21 section ids / 18 code fence lines; Batch 5C = 3 pages / 25 section ids / 22 code fence lines; Batch 5D = 4 pages / 43 section ids / 34 code fence lines per locale.",
+    " paired logical pages, 2 locales; Batch 1 = 5 pages / 39 section ids / 12 code fence lines; Batch 2 = 6 pages / 46 section ids / 18 code fence lines; Batch 3 = 6 pages / 40 section ids / 12 code fence lines; Batch 4 = 6 pages / 41 section ids / 18 code fence lines; Batch 5A = 5 pages / 39 section ids / 24 code fence lines; Batch 5B = 3 pages / 21 section ids / 18 code fence lines; Batch 5C = 3 pages / 27 section ids / 22 code fence lines; Batch 5D = 4 pages / 43 section ids / 34 code fence lines per locale.",
 );

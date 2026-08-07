@@ -9,8 +9,8 @@ nav_group: troubleshooting
 nav_order: 36
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: troubleshooting.agent-runtime
 next_page_id: reference.glossary
 related_page_ids:
@@ -113,3 +113,10 @@ A platform reaction, reading, ack, or provider receipt proves only the correspon
 Provide Connection ID, Address ID, Membership ID/version, Inbox/Outbox ID, Agent/Turn ID, stable platform Conversation/thread IDs, time, a redacted last error, and expected versus actual behavior.
 
 Remove tokens, App Secrets, Agent keys, private message content, member identities, and unrelated Conversations. Rotate potentially leaked credentials before continuing troubleshooting.
+
+<a id="live-observation"></a>
+## Current deployment observation
+
+As of `2026-08-07T04:06:36Z` (Asia/Shanghai `2026-08-07 12:06:36+08:00`), this deployment was running bf7c201: enabled Lark, Slack, and Parall Connections were `disconnected` with `connector command stream closed`; GitHub Connections were `connected`, and #41 and #42 remained OPEN. Repeated launchd starts do not prove provider delivery is usable. This is a time-anchored observation of this deployment, not behavior inherent to bf7c201. Re-read it before content freeze and production publication, and update or remove this block if #42 has merged, is running, or the Gateways have recovered.
+
+The current backend remains `env:`/`keychain:`. Do not treat restart or kickstart as guaranteed recovery, bypass the managed path, or ask users to re-enter secrets by default. `managed:<credential-id>` remains an unshipped #42 direction.

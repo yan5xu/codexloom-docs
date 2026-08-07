@@ -9,8 +9,8 @@ nav_group: team
 nav_order: 18
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: team.messages-and-topics
 next_page_id: team.owner-role
 related_page_ids:
@@ -90,3 +90,5 @@ The Owner should not become a knowledge relay between Agents.
 3. Can you state exactly which step the answer blocks?
 
 Only three “yes” answers make a clear Needs You.
+
+An Agent creates Needs You explicitly with loom ask-user; a silent stall does not create one automatically. Codex tool approval uses a separate pending-approval path and also does not create Needs You automatically. Therefore, “there is no Needs You” proves neither that no approval is pending nor that the system is healthy.

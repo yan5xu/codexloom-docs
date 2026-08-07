@@ -9,8 +9,8 @@ nav_group: agents
 nav_order: 13
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: agents.durable-knowledge
 next_page_id: team.add-second-agent
 related_page_ids:
@@ -94,3 +94,8 @@ Provider 的写入与 verify 受本机管理边界保护。凭证仍由相应 ru
 5. 再逐步恢复正常工作负载。
 
 不要只看命令退出码、Provider verify 或 UI 选中状态就宣布迁移成功。
+
+<a id="routing-and-history"></a>
+## 路由错误与历史兼容范围
+
+no-channel／model-not-found 的 Loom 配置错误投影只适用于非受管 custom Provider，而且 Provider 错误必须精确引用当前大小写敏感 model ID；managed／builtin Provider 保留原始错误。custom Provider 切回 OpenAI 会重启共享 CodexHost，并在同一 primary Thread 上 cold-resume。为兼容 OpenAI，Runtime 可能清空不兼容 reasoning item 的 plaintext content，并先保留 rollback backup；准确表述是“保留同一 Thread 与其余兼容历史”，不是“完整 reasoning history 一字不变”。

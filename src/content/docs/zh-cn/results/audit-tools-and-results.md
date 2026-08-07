@@ -9,8 +9,8 @@ nav_group: results
 nav_order: 24
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: results.files-and-artifacts
 next_page_id: observe.overview
 related_page_ids:

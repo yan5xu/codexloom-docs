@@ -9,8 +9,8 @@ nav_group: continuous-work
 nav_order: 22
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: continuous-work.schedules-and-triggers
 next_page_id: results.files-and-artifacts
 related_page_ids:
@@ -90,3 +90,5 @@ retry 不天然幂等。恢复前先确认是否已经发生文件、网络或�
 5. interrupt 后等待 terminal event；
 6. 检查 history、文件、Message/Inbox/Outbox 与 provider 当前状态；
 7. 按来源选择 retry、Web Continue 或新的 continuation。
+
+thread/resume 或 thread/inject_items 等可变 Thread RPC 超时时，timeout 只证明本地没有收到终态，不证明远端 effect 未发生。当前 Runtime 会把该 Thread 在同一 CodexHost generation 内 fail closed；冷重建后沿原 Message ID、Topic、source Turn 与 reply path 恢复，避免创建重复 root、重复上下文或命中后继 Turn。没有安全 fence 时，应停在 indeterminate 并先 reconciliation，不要盲目 retry。

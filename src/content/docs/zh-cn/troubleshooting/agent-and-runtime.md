@@ -9,8 +9,8 @@ nav_group: troubleshooting
 nav_order: 35
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: troubleshooting.index
 next_page_id: troubleshooting.external
 related_page_ids:
@@ -109,3 +109,10 @@ retry 不天然幂等。原动作可能已经在 provider 成功，只是回执�
 ## 仍无法恢复时
 
 保留 Agent ID、threadId、turnId、状态时间线、Approval/Goal、Provider/model、去敏短错误、最小文件 diff 与恢复尝试。不要删除 Agent、清空数据目录或新建同名 Agent 来掩盖问题。
+
+<a id="current-runtime-corrections"></a>
+## 当前 Runtime 纠正
+
+- custom Provider 的 model ID 是 opaque、大小写敏感值；只有非受管 custom Provider 的明确 no-channel／model-not-found、且精确引用当前 model ID，才投影为本地配置失败。
+- thread/inject_items 或 thread/resume timeout 是 indeterminate effect，不是“肯定失败”。同一 CodexHost generation 会按 Thread fail closed；冷重建后只沿原 Message ID 恢复一次，并保留 Topic、source Turn 与 reply lineage。
+- 静默阻塞不会自动创建 Needs You；Codex tool approval 使用单独 pending-approval 路径。

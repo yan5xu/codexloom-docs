@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 27
 doc_type: concept
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.when-to-integrate
 next_page_id: external.feishu
 related_page_ids:
@@ -124,3 +124,13 @@ For troubleshooting and audit, inspect the Inbox, the Membership version used by
 - allowlists and trust domains are governance labels, not complete isolation;
 - when Profile and Membership conflict, apply the stricter boundary and involve the Owner when needed;
 - use different Agents for different organizations, privacy domains, or regulatory domains.
+
+<a id="address-lifecycle"></a>
+## Address lifecycle does not have one kind of reversibility
+
+- `archive` preserves the canonical identity, Address ID, historical references, and a Membership snapshot. Ordinary enable cannot restore it; use explicit managed restore.
+- `restore` restores only the Address and Membership enabled state from before the corresponding archive receipt, subject to version, identity, and in-flight preflight.
+- `delete-address` creates a terminal tombstone. It keeps the Address ID and historical Inbox/Outbox audit references but releases the canonical identity and has no restore.
+- `transfer` keeps the same Address ID, Connection/cursor, Memberships, and enabled state. `rollback-transfer` works only when preflight confirms no new target-side activity, no version drift, and the other safety conditions.
+
+None of these actions grants external-send authority, and they cannot all be summarized as “preserving identity.”

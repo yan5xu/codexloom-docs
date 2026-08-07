@@ -9,8 +9,8 @@ nav_group: observe
 nav_order: 25
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: results.audit-work
 next_page_id: external.when-to-integrate
 related_page_ids:
@@ -75,3 +75,5 @@ Before comparing execution shares or wait percentiles, check how many Agents are
 5. combine Domain boundaries, real incidents, and Owner cost to decide whether to adjust methods, scheduling, Profiles, or organization structure.
 
 One spike does not prove an Agent is overloaded, and low Token usage does not prove an Agent has no value. Metrics only help you ask better questions.
+
+Likewise, Agent idle, an empty queue, Message delivered, Topic resolved, or no Needs You is not independent evidence of health. Codex tool approval in particular uses a separate pending-approval path. Interpret Overview together with Threads, required Messages, waiting conditions, permission stops, provider receipts, and evidence freshness.

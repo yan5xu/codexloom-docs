@@ -9,8 +9,8 @@ nav_group: external
 nav_order: 28
 doc_type: how-to
 status: experimental
-verified_against: "codexloom@0d835e419388e71e49a44e79bfb8511d26072912"
-last_reviewed: "2026-08-02"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: external.conversation-model
 next_page_id: external.slack
 related_page_ids:
@@ -42,9 +42,9 @@ One Feishu App identity binds to one Agent. The same Agent can enter multiple gr
 CodexLoom receives events through a long connection, so the Bot does not need a public domain or webhook. A custom group-bot webhook with send-only capability cannot replace a bidirectional application Bot.
 
 <a id="add-integration"></a>
-## Add the Integration in CodexLoom
+## Add the External integration in CodexLoom
 
-In the WebUI, open **Integrations → Add integration → Feishu/Lark**:
+In the WebUI, open **External → Add integration → Feishu/Lark**:
 
 1. Enter the App ID and App Secret;
 2. wait for identity and connection checks to pass;
@@ -52,9 +52,9 @@ In the WebUI, open **Integrations → Add integration → Feishu/Lark**:
 4. select the test group or enable only DMs first;
 5. write purpose, role, and guidance for the target Conversation;
 6. save it paused first, then enable it after reviewing the rules;
-7. confirm that the Connection is online/connected.
+7. confirm that the Connection is `connected`; `enabled` and `archived` are separate states.
 
-The App Secret belongs in protected credential storage such as the operating-system Keychain, not in a Thread, document, screenshot, or ordinary configuration file.
+Current onboarding writes the App Secret to the operating-system Keychain and stores only an opaque `credentialRef` on the Connection. Do not place the Secret in a Thread, document, screenshot, or ordinary configuration file. `managed:<credential-id>` is an accepted #42 direction, not a current capability.
 
 <a id="group-boundary"></a>
 ## Group-message boundaries
@@ -105,6 +105,8 @@ Only body or attachment data that actually passes through the Outbox and Gateway
 ```
 
 Images are sent as native image messages and other attachments as native file messages. Before sending, check the recipient, Conversation, file version, sensitive content, and actual authorization. To add a reply to an existing Feishu thread, use a governed Membership and provide the corresponding message ID and thread ID.
+
+That is an outbound attachment capability. For inbound group image messages, the current path retains and exposes only the `image_key`; it does not provide the Agent with a governed binary download.
 
 <a id="verify"></a>
 ## Check status
