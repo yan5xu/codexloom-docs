@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 2
 doc_type: tutorial
 status: experimental
-verified_against: "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7"
-last_reviewed: "2026-07-31"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 prerequisites:
   - macOS arm64
   - Git
@@ -19,8 +19,9 @@ prerequisites:
   - "Node.js ^20.19.0 or >=22.12.0"
   - npm
   - "Codex CLI（clean-run 使用 0.144.1；仓库未固定最低版本）"
-  - ChatGPT 登录
+  - "默认 OpenAI 路径：ChatGPT 登录；custom Provider 路径：对应 Provider 凭据"
 previous_page_id: docs.index
+next_page_id: install.troubleshooting
 related_page_ids:
   - install.troubleshooting
 ---
@@ -42,10 +43,9 @@ related_page_ids:
 <a id="current-support"></a>
 ## 当前支持边界
 
-本教程已在 macOS arm64 上以全新 clone 完整验证。
+macOS arm64 已在本机实测；本教程当前基线 bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8 尚未重新记录一次全新 clone 的端到端验证。
 
-- Linux 和其他 macOS 架构：代码具备部分可移植性，但目前没有端到端 CI、完整安装说明或正式支持合同；
-- Native Windows 和 WSL：目前没有公开支持合同；
+- 其他 macOS 架构、Linux、WSL 与 Native Windows：目前均未验证，也没有公开支持合同；
 - 安装方式：当前只有源码构建，没有稳定 release、预编译二进制、Homebrew 包或官方安装器；
 - 硬件：当前没有最低或推荐配置。
 
@@ -63,7 +63,7 @@ node --version
 npm --version
 ```
 
-Node.js 需要满足当前构建依赖的有效下限：`^20.19.0 || >=22.12.0`。也就是说，Node 20 至少使用 20.19.0；Node 22 至少使用 22.12.0。更新的兼容版本也可以使用。
+Node.js 版本需要满足当前构建依赖的下限：`^20.19.0 || >=22.12.0`。也就是 Node 20 至少要用 20.19.0，Node 22 至少要用 22.12.0；更新的兼容版本也可以。
 
 按 OpenAI 官方 npm 入口安装 Codex CLI：
 
@@ -72,7 +72,7 @@ npm i -g @openai/codex
 codex --version
 ```
 
-首次使用时，通过 ChatGPT 身份登录：
+默认 OpenAI 路径首次使用时，通过 ChatGPT 身份登录：
 
 ```sh
 codex login
@@ -84,7 +84,7 @@ codex login
 codex login status
 ```
 
-继续前，请确认输出表示已经登录。Codex CLI 还支持其他认证方式，但它们不属于 CodexLoom 首版文档的支持路径；这篇教程不会要求或收集你的 OpenAI API key。
+继续默认路径前，请确认输出表示已经登录。这篇教程不会要求或收集你的 OpenAI API key。若随后在 CodexLoom 中选择 requires_openai_auth=false 的 custom Provider，则实际 Turn 使用该 Provider 自己的凭据，不需要再提供一份 OpenAI 登录；但 Codex CLI／app-server 仍必须可用。
 
 <a id="toolchain-prerequisites"></a>
 ## 2. 检查构建工具
@@ -107,7 +107,7 @@ codex login status
 - Go 至少为 1.25；本轮 clean-run 使用 1.25.8，首版推荐沿用 1.25.x，更新版本未纳入本轮验证；
 - Node.js 满足 `^20.19.0 || >=22.12.0`；
 - `codex --version` 正常返回；公开仓库当前没有固定最低 Codex CLI 版本；
-- `codex login status` 表示已经通过 ChatGPT 身份登录。
+- 默认 OpenAI 路径中，`codex login status` 表示已经通过 ChatGPT 身份登录；custom Provider 路径改为核验对应 Provider 凭据。
 
 “已经安装”不等于当前 shell 能运行。例如 Go 可能已经存在于磁盘上，但没有加入 `PATH`。以上命令必须实际成功，才能继续。
 
@@ -119,17 +119,17 @@ codex login status
 ```sh
 git clone https://github.com/yan5xu/codexloom.git
 cd codexloom
-git checkout --detach 218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+git checkout --detach bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8
 git rev-parse HEAD
 ```
 
 最后一条命令应输出：
 
 ```text
-218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8
 ```
 
-这里使用 detached checkout，是为了让构建结果与本教程的核验基线一致。以后如改为跟随最新 `main`，请记录 `git rev-parse HEAD` 的实际结果，不要继续假定自己运行的是本页版本。
+这里使用 detached checkout，是为了让构建结果和本教程的核验基线一致。以后如果改成跟随最新 `main`，请以 `git rev-parse HEAD` 的实际结果为准，不要再假定自己运行的是本页版本。
 
 <a id="build"></a>
 ## 4. 构建 CodexLoom
@@ -174,7 +174,7 @@ bin/loom
 
 也可以使用环境变量 `CODEX_LOOM_PORT` 和 `CODEX_LOOM_DATA`。
 
-> 安全提醒：普通模式实际监听所有网络接口。不要把 4870 端口直接暴露到公网、局域网或 tunnel；当前 HTTP API 没有统一认证。日志中出现 `localhost` 不等于服务只监听本机。
+> 安全提醒：普通模式实际监听所有网络接口。不要把 4870 端口直接暴露到公网、局域网或隧道（tunnel）；当前 HTTP API 没有统一认证。日志中出现 `localhost` 不等于服务只监听本机。
 
 <a id="verify"></a>
 ## 6. 验证运行实例
@@ -202,7 +202,7 @@ curl -fsS http://127.0.0.1:4870/api/version
 
 - `/api/health` 返回 HTTP 200，并包含 `"ok": true`；
 - `/api/version` 中的版本为 `0.1.0-dev`；
-- commit 与 checkout／build 的 `218dc4bf5c95...` 一致；
+- commit 与 checkout／build 的 `bf7c2017cc86...` 一致；
 - `dataDir` 是你预期使用的目录；
 - `pid`、`startedAt`、`os` 和 `arch` 与当前进程和环境一致。
 
@@ -224,13 +224,13 @@ health 中的 Agent 或 Session 数量是本机状态，没有固定的“正确
 CODEX_LOOM_URL=http://127.0.0.1:14870 ./bin/loom doctor
 ```
 
-### 6.4 再次确认 Codex 登录
+### 6.4 再次确认默认 OpenAI 路径的 Codex 登录
 
 ```sh
 codex login status
 ```
 
-这一步和 health 检查回答不同问题：health 证明 CodexLoom 进程与 store 已打开；`codex login status` 证明 Codex Runtime 有可用认证。两者都通过，仍不代表某次 Agent Turn 或业务结果一定正确。
+这一步和前面的健康检查回答的是不同问题：健康检查证明 CodexLoom 进程和本地存储已打开；`codex login status` 证明默认 OpenAI 路径有可用登录。custom Provider 路径应改为核验对应 Provider 的凭据与真实 Turn。任何一种检查通过，都不代表某次 Agent Turn 或业务结果一定正确。
 
 <a id="stop-and-restart"></a>
 ## 7. 停止和重新启动

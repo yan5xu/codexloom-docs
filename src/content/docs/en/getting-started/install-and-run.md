@@ -9,8 +9,8 @@ nav_group: getting-started
 nav_order: 2
 doc_type: tutorial
 status: experimental
-verified_against: "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7"
-last_reviewed: "2026-07-31"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 prerequisites:
   - macOS arm64
   - Git
@@ -19,8 +19,9 @@ prerequisites:
   - "Node.js ^20.19.0 or >=22.12.0"
   - npm
   - "Codex CLI (clean run used 0.144.1; the repository does not pin a minimum version)"
-  - ChatGPT sign-in
+  - "Default OpenAI path: ChatGPT sign-in; custom Provider path: that Provider's credential"
 previous_page_id: docs.index
+next_page_id: install.troubleshooting
 related_page_ids:
   - install.troubleshooting
 ---
@@ -42,10 +43,9 @@ When you finish, you will have a locally accessible CodexLoom instance whose ver
 <a id="current-support"></a>
 ## Current support boundary
 
-This tutorial has been fully verified from a clean clone on macOS arm64.
+macOS arm64 has been tested on a local machine; the tutorial's current baseline bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8 does not yet have an end-to-end verification recorded from a fresh clone.
 
-- Linux and other macOS architectures: parts of the code are portable, but there is no end-to-end CI, complete installation guide, or formal support contract yet.
-- Native Windows and WSL: there is currently no public support contract.
+- Other macOS architectures, Linux, WSL, and Native Windows: all remain unverified and have no public support contract.
 - Installation: source build only. There is no stable release, prebuilt binary, Homebrew package, or official installer.
 - Hardware: there is no minimum or recommended hardware specification yet.
 
@@ -72,7 +72,7 @@ npm i -g @openai/codex
 codex --version
 ```
 
-The first time you use it, sign in with your ChatGPT identity:
+For the default OpenAI path, sign in with your ChatGPT identity the first time:
 
 ```sh
 codex login
@@ -84,7 +84,7 @@ The command guides you through the browser sign-in flow. When it finishes, verif
 codex login status
 ```
 
-Before continuing, confirm that the output says you are signed in. The Codex CLI supports other authentication methods, but they are outside the supported path for CodexLoom V1. This tutorial will not ask for or collect your OpenAI API key.
+Before continuing on the default path, confirm that the output says you are signed in. This tutorial will not ask for or collect your OpenAI API key. If you later choose a custom Provider with requires_openai_auth=false, the actual Turn uses that Provider's own credential and does not require a second OpenAI sign-in; the Codex CLI and app-server must still be available.
 
 <a id="toolchain-prerequisites"></a>
 ## 2. Check the build tools
@@ -107,7 +107,7 @@ Check each result:
 - Go must be at least 1.25. The clean run used 1.25.8; V1 recommends staying on 1.25.x, and newer versions were not covered by this verification.
 - Node.js must satisfy `^20.19.0 || >=22.12.0`.
 - `codex --version` must return normally. The public repository currently does not pin a minimum Codex CLI version.
-- `codex login status` must show that you are signed in with your ChatGPT identity.
+- on the default OpenAI path, `codex login status` must show a ChatGPT sign-in; on a custom-Provider path, verify that Provider's credential instead.
 
 "Installed" does not necessarily mean the current shell can run a tool. For example, Go may exist on disk without being included in `PATH`. Every command above must actually succeed before you continue.
 
@@ -119,14 +119,14 @@ Clone the public repository and check out the revision verified for this tutoria
 ```sh
 git clone https://github.com/yan5xu/codexloom.git
 cd codexloom
-git checkout --detach 218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+git checkout --detach bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8
 git rev-parse HEAD
 ```
 
 The final command should output:
 
 ```text
-218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8
 ```
 
 This tutorial uses a detached checkout so that the build matches its verified baseline. If you later choose to follow the latest `main`, record the actual result of `git rev-parse HEAD` and do not assume you are still running the version documented here.
@@ -202,7 +202,7 @@ Check that:
 
 - `/api/health` returns HTTP 200 and includes `"ok": true`.
 - `/api/version` reports version `0.1.0-dev`.
-- The commit matches the checked-out and built `218dc4bf5c95...` revision.
+- The commit matches the checked-out and built `bf7c2017cc86...` revision.
 - `dataDir` is the directory you intend to use.
 - `pid`, `startedAt`, `os`, and `arch` match the current process and environment.
 
@@ -224,13 +224,13 @@ If you use a non-default port such as 14870:
 CODEX_LOOM_URL=http://127.0.0.1:14870 ./bin/loom doctor
 ```
 
-### 6.4 Confirm the Codex sign-in again
+### 6.4 Confirm the default OpenAI-path sign-in again
 
 ```sh
 codex login status
 ```
 
-This check and the health endpoint answer different questions: health proves that the CodexLoom process and store are open, while `codex login status` proves that the Codex Runtime has usable authentication. Even when both pass, they do not guarantee that a particular Agent Turn or business result is correct.
+This check and the health endpoint answer different questions: health proves that the CodexLoom process and store are open, while `codex login status` proves that the default OpenAI path has usable authentication. For a custom Provider, verify that Provider's credential and a real Turn instead. Passing either path still does not guarantee that a particular Agent Turn or business result is correct.
 
 <a id="stop-and-restart"></a>
 ## 7. Stop and restart
@@ -284,4 +284,3 @@ You can consider the V1 installation goal complete when all of these are true:
 - `./bin/loom doctor` confirms that the CLI and running service match.
 
 If any check fails, go to [Troubleshoot installation and startup](/getting-started/troubleshooting/) and start with the layer where the failure occurred.
-

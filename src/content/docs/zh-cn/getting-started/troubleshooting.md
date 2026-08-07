@@ -9,9 +9,10 @@ nav_group: getting-started
 nav_order: 3
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7"
-last_reviewed: "2026-07-31"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: install.build-and-run
+next_page_id: start.what-is-codexloom
 related_page_ids:
   - install.build-and-run
 ---
@@ -107,7 +108,7 @@ git rev-parse HEAD
 本页核验的 commit 是：
 
 ```text
-218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8
 ```
 
 然后重新运行：
@@ -116,7 +117,7 @@ git rev-parse HEAD
 make build
 ```
 
-常见前门包括：
+常见原因包括：
 
 - 无法访问 GitHub、npm registry 或 Go module source；
 - Node 低于当前 Vite 的 engine 下限；
@@ -176,7 +177,7 @@ curl -i http://127.0.0.1:4870/api/health
 - curl 正常但浏览器异常：确认浏览器访问的是同一端口，再尝试无缓存刷新；
 - 使用了非默认端口：浏览器、curl 和 `CODEX_LOOM_URL` 必须全部指向同一端口。
 
-关闭浏览器不会停止 Hub。反过来，页面曾经打开也不能证明当前进程仍在运行。
+关闭浏览器不会停止 Hub。另外，页面曾经打开过，也不代表当前进程仍在运行。
 
 <a id="version-does-not-match"></a>
 ## 运行版本与构建版本不一致
@@ -264,3 +265,8 @@ CodexLoom 当前普通 HTTP API 没有统一认证，且正常模式实际监听
 - [返回安装与启动教程](/getting-started/install-and-run/)
 
 如果问题涉及未公开数据或凭证，请不要直接发布；先提供经过清理的最小复现信息。
+
+<a id="provider-auth-branches"></a>
+## Provider 与认证分支
+
+默认 OpenAI 路径需要 Codex 认证；`requires_openai_auth=false` 的 custom Provider 使用自己的凭据，不需要另一份 OpenAI 登录。创建对话框只显示已配置且凭据就绪的 Provider。若 custom Provider 返回 no-channel 或 model-not-found，Loom 只会在错误精确引用当前大小写敏感 model ID、且 Provider 不属于受管目录时，把它投影为本地配置错误；managed／builtin Provider 保留原始 Provider 错误。

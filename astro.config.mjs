@@ -56,6 +56,189 @@ export default defineConfig({
             {
               slug: "getting-started/troubleshooting",
             },
+            {
+              slug: "getting-started/what-is-codexloom",
+            },
+            {
+              slug: "getting-started/create-first-agent",
+            },
+            {
+              slug: "getting-started/first-real-work",
+            },
+            {
+              slug: "getting-started/continue-and-review",
+            },
+          ],
+        },
+        {
+          label: "Agents",
+          translations: {
+            "zh-cn": "长期 Agent",
+          },
+          items: [
+            {
+              slug: "agents/long-lived-agent",
+            },
+            {
+              slug: "agents/profile",
+            },
+            {
+              slug: "agents/workspace-and-runtime",
+            },
+            {
+              slug: "agents/thread-and-context",
+            },
+            {
+              slug: "agents/durable-knowledge",
+            },
+            {
+              slug: "agents/model-and-provider",
+            },
+          ],
+        },
+        {
+          label: "Agent Team",
+          translations: {
+            "zh-cn": "最小 Team",
+          },
+          items: [
+            {
+              slug: "team/add-a-second-agent",
+            },
+            {
+              slug: "team/organization-and-collaboration",
+            },
+            {
+              slug: "team/first-collaboration",
+            },
+            {
+              slug: "team/messages-and-topics",
+            },
+            {
+              slug: "team/needs-you",
+            },
+            {
+              slug: "team/owner-role",
+            },
+          ],
+        },
+        {
+          label: "Continuous work",
+          translations: {
+            "zh-cn": "持续工作",
+          },
+          items: [
+            {
+              slug: "continuous-work/goals",
+            },
+            {
+              slug: "continuous-work/schedules-and-triggers",
+            },
+            {
+              slug: "continuous-work/control-and-recovery",
+            },
+          ],
+        },
+        {
+          label: "Results",
+          translations: {
+            "zh-cn": "结果与证据",
+          },
+          items: [
+            {
+              slug: "results/files-and-artifacts",
+            },
+            {
+              slug: "results/audit-tools-and-results",
+            },
+          ],
+        },
+        {
+          label: "Observe",
+          translations: {
+            "zh-cn": "观察与调整",
+          },
+          items: [
+            {
+              slug: "observe/overview",
+            },
+          ],
+        },
+        {
+          label: "External",
+          translations: {
+            "zh-cn": "External 接入",
+          },
+          items: [
+            {
+              slug: "external/when-to-integrate",
+            },
+            {
+              slug: "external/conversation-model",
+            },
+            {
+              slug: "external/feishu",
+            },
+            {
+              slug: "external/slack",
+            },
+            {
+              slug: "external/parall",
+            },
+          ],
+        },
+        {
+          label: "Operations",
+          translations: {
+            "zh-cn": "安全与运维",
+          },
+          items: [
+            {
+              slug: "operations/security-and-remote",
+            },
+            {
+              slug: "operations/data-and-backup",
+            },
+            {
+              slug: "operations/update-and-platform",
+            },
+          ],
+        },
+        {
+          label: "Troubleshooting",
+          translations: {
+            "zh-cn": "排障",
+          },
+          items: [
+            {
+              slug: "troubleshooting",
+            },
+            {
+              slug: "troubleshooting/agent-and-runtime",
+            },
+            {
+              slug: "troubleshooting/external",
+            },
+          ],
+        },
+        {
+          label: "Reference",
+          translations: {
+            "zh-cn": "参考",
+          },
+          items: [
+            {
+              slug: "reference/glossary",
+            },
+            {
+              slug: "reference/cli",
+            },
+            {
+              slug: "reference/current-limitations",
+            },
+            {
+              slug: "reference/faq",
+            },
           ],
         },
       ],

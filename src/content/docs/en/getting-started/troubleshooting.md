@@ -9,9 +9,10 @@ nav_group: getting-started
 nav_order: 3
 doc_type: troubleshooting
 status: experimental
-verified_against: "codexloom@218dc4bf5c95b4c514475e471bc1acf3c0e31ab7"
-last_reviewed: "2026-07-31"
+verified_against: "codexloom@bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8"
+last_reviewed: "2026-08-07"
 previous_page_id: install.build-and-run
+next_page_id: start.what-is-codexloom
 related_page_ids:
   - install.build-and-run
 ---
@@ -107,7 +108,7 @@ git rev-parse HEAD
 This page was verified against:
 
 ```text
-218dc4bf5c95b4c514475e471bc1acf3c0e31ab7
+bf7c2017cc8669bf8d3383773c48d0a6edfeb8a8
 ```
 
 Then run the build again:
@@ -264,3 +265,8 @@ Do not report only that "the page will not open," and do not provide only a comm
 - [Return to the installation and startup tutorial](/getting-started/install-and-run/)
 
 If the problem involves non-public data or credentials, do not publish them directly. Share only a sanitized minimal reproduction.
+
+<a id="provider-auth-branches"></a>
+## Provider and authentication branches
+
+The default OpenAI path needs Codex authentication. A custom Provider with `requires_openai_auth=false` uses its own credential and does not need another OpenAI sign-in. The create dialog only lists Providers that are configured and credential-ready. If a custom Provider returns no-channel or model-not-found, Loom projects it as a local configuration error only when the error exactly cites the current case-sensitive model ID and the Provider is outside the managed catalog; managed and builtin Providers retain the original Provider error.
